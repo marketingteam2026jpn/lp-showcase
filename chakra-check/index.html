@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>無料チャクラ診断｜14問のセルフチェックで、今気にかけたいチャクラを見つける｜人生工学</title>
+<meta name="description" content="14問・約1分の無料チャクラ診断。今の気分や体の感覚から、7つのチャクラのうち今いちばん気にかけたいテーマを見つけ、そのチャクラの整え方とチャクラ瞑想のやり方を紹介します。登録不要。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--purple:#5b43a8;--navy:#1f2a44;--teal:#0f766e;--bg:#f2f4f7;--line:#d4d8df}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Noto Sans JP",sans-serif;font-size:18px;line-height:1.8;color:var(--navy);background:#fff}
+.mockbar{background:#fff7d6;border-bottom:1px solid #e8d98a;font-size:14px;padding:8px 16px;text-align:center}
+header{border-bottom:1px solid var(--line);padding:14px 16px}
+header .logo{font-weight:700;font-size:18px;color:var(--navy);max-width:760px;margin:0 auto}
+main{max-width:760px;margin:0 auto;padding:24px 16px 64px}
+.crumb{font-size:14px;color:#5a6275;margin-bottom:8px}
+h1{font-size:28px;line-height:1.45;margin:0 0 16px}
+.lead{margin:0 0 12px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
+.meta span{background:var(--bg);border-radius:999px;padding:4px 14px;font-size:15px}
+.note{background:var(--bg);border-left:4px solid var(--teal);padding:12px 16px;font-size:16px;margin:0 0 28px}
+.q{border:1px solid var(--line);border-radius:12px;padding:16px;margin:0 0 14px}
+.q p{margin:0 0 10px;font-weight:700}
+.q .num{color:var(--purple);margin-right:6px}
+.opts{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.opts label{display:block;text-align:center;border:1px solid var(--line);border-radius:8px;padding:10px 4px;font-size:15px;line-height:1.4;cursor:pointer;background:#fff}
+.opts input{position:absolute;opacity:0}
+.opts input:checked+span{color:#fff}
+.opts label:has(input:checked){background:var(--purple);border-color:var(--purple);color:#fff}
+.opts input:focus-visible+span{outline:2px solid var(--purple);outline-offset:4px}
+.progress{position:sticky;top:0;background:#fff;padding:8px 0;z-index:2;font-size:15px}
+.bar{height:8px;background:var(--bg);border-radius:4px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--purple);transition:width .2s}
+.btn{display:block;width:100%;border:0;border-radius:12px;padding:18px;font-size:20px;font-weight:700;font-family:inherit;cursor:pointer;text-align:center;text-decoration:none}
+.btn-main{background:var(--purple);color:#fff}
+.btn-main[disabled]{background:#b9b0d9;cursor:not-allowed}
+.btn-cta{background:#dd3737;color:#fff;margin-top:12px}
+.hint{font-size:15px;color:#5a6275;text-align:center;margin:8px 0 0}
+#result{display:none;margin-top:32px;scroll-margin-top:72px}
+.res-head{border-radius:16px;padding:24px;color:#fff;margin-bottom:20px}
+.res-head small{display:block;font-size:15px;opacity:.9}
+.res-head h2{margin:4px 0 6px;font-size:26px;line-height:1.4}
+.res-head p{margin:0}
+h3{font-size:21px;margin:28px 0 10px;border-left:5px solid var(--purple);padding-left:10px;line-height:1.5}
+.scores{list-style:none;padding:0;margin:0}
+.scores li{display:grid;grid-template-columns:9.5em 1fr 2.5em;align-items:center;gap:8px;font-size:15px;margin:6px 0}
+.scores .track{height:12px;background:var(--bg);border-radius:6px;overflow:hidden}
+.scores .track i{display:block;height:100%}
+.box{border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:0 0 14px}
+.box a{color:var(--purple);font-weight:700}
+.links{padding-left:1.2em;margin:0}
+.share{display:flex;gap:10px;margin-top:14px}
+.share a{flex:1;text-align:center;border:1px solid var(--navy);border-radius:10px;padding:12px;color:var(--navy);text-decoration:none;font-weight:700;font-size:16px}
+.mail{background:var(--bg);border:2px dashed #9aa3b5;border-radius:12px;padding:16px;font-size:16px}
+.cta{background:#f6f3fd;border:1px solid #d9d0f2;border-radius:16px;padding:20px;margin:28px 0}
+.cta p{margin:0 0 4px}
+.sup{display:flex;gap:16px;align-items:flex-start;border:1px solid var(--line);border-radius:12px;padding:18px;margin-top:36px}
+.sup .ic{width:72px;height:72px;border-radius:50%;background:var(--purple);color:#fff;flex:none;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:700}
+.sup p{margin:0;font-size:16px}
+.sup b{font-size:18px}
+@media (max-width:560px){h1{font-size:23px}.opts{grid-template-columns:repeat(2,1fr)}.scores li{grid-template-columns:7.5em 1fr 2.2em}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="mockbar">モック（確認用）です。本番では人生工学（lifeengineering.jp/chakra-check/）の固定ページに入ります</div>
+<header><div class="logo">人生工学</div></header>
+<main>
+<div class="crumb">ホーム ＞ スピリチュアル ＞ チャクラ</div>
+<h1>無料チャクラ診断｜14問のセルフチェックで、今気にかけたいチャクラを見つける</h1>
+<p class="lead">最近なんとなく落ち着かない、気持ちが動かない、言いたいことを飲み込んでしまう。そんな今の感覚を、7つのチャクラの言葉で整理するセルフチェックです。答えると、今いちばん気にかけたいチャクラと、その日からできる整え方が分かります。</p>
+<div class="meta"><span>14問</span><span>約1分</span><span>登録不要</span><span>無料</span></div>
+<div class="note">このチェックは医療や占いではありません。今の気分や体の感覚を、チャクラという昔からある言葉で整理するためのものです。体や心のつらさが続く時は、医療機関にご相談ください。</div>
+
+<div class="progress"><span id="count">0</span> / 14問　回答済み<div class="bar"><i id="bar"></i></div></div>
+<form id="quiz"></form>
+<button class="btn btn-main" id="go" disabled>結果を見る</button>
+<p class="hint" id="hint">すべての質問に答えると、結果を見られます</p>
+
+<section id="result" aria-live="polite">
+  <div class="res-head" id="resHead"></div>
+  <h3>今のあなたのテーマ</h3>
+  <p id="resTheme"></p>
+  <h3>今日からできる1分の整え方</h3>
+  <div class="box" id="resPractice"></div>
+  <h3>7つのチャクラ別の結果</h3>
+  <ul class="scores" id="scores"></ul>
+  <p class="hint" style="text-align:left">棒が長いほど、今気にかけたいテーマです（各0〜6点）</p>
+  <h3>もっと知りたい方へ</h3>
+  <div class="box"><ul class="links" id="resLinks"></ul></div>
+  <div class="mail">【ここに7日間瞑想チャレンジのメール登録欄が入ります】名簿の受け取り口（メール）ができたら、「結果に合わせた7日間の瞑想を、毎朝メールで受け取る」登録欄をここに置きます。</div>
+  <div class="share"><a id="shareX" href="#" target="_blank" rel="noopener">結果をXでシェア</a></div>
+  <div class="cta">
+    <p><b>ひとりで続けるのが難しいと感じたら</b></p>
+    <p>瞑想塾では、塾長が1対1で今の状態を聞き、あなたに合う瞑想のやり方を一緒に決めます。まずは無料カウンセリングでご相談ください。</p>
+    <a class="btn btn-cta" id="ctaLp" href="#" target="_blank" rel="noopener">瞑想塾の無料カウンセリングを見る</a>
+  </div>
+</section>
+
+<div class="cta" id="ctaBottom">
+  <p><b>チャクラの整え方を、瞑想で身につける</b></p>
+  <p>チャクラに注意を向ける練習は、瞑想の基本そのものです。瞑想塾の無料カウンセリングで、続けられるやり方を相談できます。</p>
+  <a class="btn btn-cta" href="https://marketingteam2026jpn.github.io/lp-showcase/meisoujuku/?utm_source=lifeengineering&utm_medium=referral&utm_campaign=article&utm_content=chakra-check-bottom" target="_blank" rel="noopener">瞑想塾の無料カウンセリングを見る</a>
+</div>
+
+<div class="sup">
+  <div class="ic">吉</div>
+  <div><p>このページの監修者</p><b>吉河 幸祈富（よしかわ ゆきと）</b><p>人生工学者・瞑想塾塾長。東京大学経済学部卒。インド・ペルーで瞑想修行を積み、国内DL数トップの瞑想アプリでCMOを務めた後、瞑想塾を主宰。延べ100人以上の1対1瞑想コーチングと3万人の心理分析をもとに、瞑想を脳科学・心理学の言葉で体系化する「人生工学」を提唱。</p></div>
+</div>
+</main>
+
+<script>
+const BASE="https://lifeengineering.jp";
+const LP="https://marketingteam2026jpn.github.io/lp-showcase/meisoujuku/?utm_source=lifeengineering&utm_medium=referral&utm_campaign=article&utm_content=chakra-check-";
+const CH=[
+ {k:"root",name:"第1チャクラ（ルートチャクラ）",short:"第1 ルート",color:"#c0392b",place:"背骨の付け根",
+  theme:"生活の土台と安心感。お金・住まい・仕事など、足元のことで気持ちが落ち着かない時に、まず気にかけたいチャクラです。",
+  practice:"立ったまま、足の裏が床に触れている感覚に1分だけ注意を向けます。かかと、指の付け根、足の外側と、順に感じる場所を移していきます。",
+  url:"/spirituality/root-chakra/"},
+ {k:"sacral",name:"第2チャクラ（セイクラルチャクラ）",short:"第2 セイクラル",color:"#d35400",place:"下腹部",
+  theme:"気持ちと楽しむ力。楽しいと感じることが減った、自分の気持ちがよく分からない時に、気にかけたいチャクラです。",
+  practice:"下腹に手を当てて、今の気持ちに「もやもや」「そわそわ」など一言で名前をつけます。良い悪いは決めず、名前をつけるだけで十分です。",
+  url:"/spirituality/sacral-chakra/"},
+ {k:"solar",name:"第3チャクラ（マニプーラ）",short:"第3 マニプーラ",color:"#b7950b",place:"みぞおち",
+  theme:"自分で決める力と自信。小さなことでも決められない、人の目が気になって意見を引っ込めがちな時に、気にかけたいチャクラです。",
+  practice:"みぞおちに手を当て、3回ゆっくり息をはいてから、今日の小さなこと（飲み物・帰り道など）を1つ自分で決めます。",
+  url:"/spirituality/solar-plexus-chakra/"},
+ {k:"heart",name:"第4チャクラ（ハートチャクラ）",short:"第4 ハート",color:"#1e8449",place:"胸の中央",
+  theme:"人とのつながりと受け取ること。人に頼るのが苦手、誰かを許せない気持ちを抱えている時に、気にかけたいチャクラです。",
+  practice:"胸の真ん中に手を当てて、手のあたたかさを1分感じます。最後に、今日ありがたかったことを1つ思い出します。",
+  url:"/spirituality/heart-chakra/"},
+ {k:"throat",name:"第5チャクラ（ヴィシュッダ）",short:"第5 喉",color:"#2471a3",place:"喉",
+  theme:"伝えること。言いたいことを飲み込む、本音と違うことを言ってしまう時に、気にかけたいチャクラです。",
+  practice:"喉の力を抜き、はく息に合わせて小さく「あー」と声を出します。声の響きが喉に伝わる感覚に注意を向けます。",
+  url:"/spirituality/throat-chakra/"},
+ {k:"third",name:"第6チャクラ（アージュニャー）",short:"第6 第三の目",color:"#4a3b9c",place:"眉間",
+  theme:"直感と見通し。考えが頭の中で回り続ける、自分の直感を信じられない時に、気にかけたいチャクラです。",
+  practice:"目を閉じて、眉間のあたりの力をふっとゆるめます。考えが浮かんだら「考え」と心の中でつぶやき、また眉間に戻ります。",
+  url:"/spirituality/third-eye-chakra/"},
+ {k:"crown",name:"第7チャクラ（サハスラーラ）",short:"第7 クラウン",color:"#7d3c98",place:"頭頂",
+  theme:"自分より大きなものとのつながり。毎日が作業のように感じる、頭を空っぽにする時間がない時に、気にかけたいチャクラです。",
+  practice:"頭のてっぺんから力が抜けていくところを思い浮かべながら、1分だけ何もしない時間をとります。",
+  url:"/spirituality/crown-chakra/"}
+];
+const Q=[
+ [0,"お金・住まい・仕事など、生活の土台のことで最近落ち着かない"],
+ [1,"楽しいと感じることが、前より減っている"],
+ [2,"小さなことでも、なかなか自分で決められない"],
+ [3,"人に頼ったり、好意を素直に受け取ったりするのが苦手だ"],
+ [4,"言いたいことを飲み込んでしまうことが多い"],
+ [5,"考えが頭の中でぐるぐる回って、止まらないことがある"],
+ [6,"毎日が作業のようで、何のためにやっているのか分からなくなる"],
+ [0,"足元がふわふわして、地に足がついていない感じがする"],
+ [1,"自分の気持ちがよく分からない、または感じないようにしている"],
+ [2,"人の目が気になり、自分の意見を引っ込めがちだ"],
+ [3,"最近、誰かを許せない気持ちを抱えている"],
+ [4,"話していて、本音と違うことを言ってしまうことがある"],
+ [5,"自分の直感やひらめきを、あまり信じられない"],
+ [6,"一人で頭を空っぽにする時間が、ほとんどない"]
+];
+const OPT=[["そう思う",3],["やや思う",2],["あまり思わない",1],["思わない",0]];
+const f=document.getElementById("quiz");
+Q.forEach((q,i)=>{
+  const d=document.createElement("div");d.className="q";
+  d.innerHTML='<p><span class="num">Q'+(i+1)+'</span>'+q[1]+'</p><div class="opts" role="radiogroup">'+
+   OPT.map(o=>'<label><input type="radio" name="q'+i+'" value="'+o[1]+'"><span>'+o[0]+'</span></label>').join("")+'</div>';
+  f.appendChild(d);
+});
+const go=document.getElementById("go");
+f.addEventListener("change",()=>{
+  const n=f.querySelectorAll("input:checked").length;
+  document.getElementById("count").textContent=n;
+  document.getElementById("bar").style.width=(n/14*100)+"%";
+  go.disabled=n<14;
+  document.getElementById("hint").style.display=n<14?"block":"none";
+});
+go.addEventListener("click",e=>{
+  e.preventDefault();
+  const s=[0,0,0,0,0,0,0];
+  Q.forEach((q,i)=>{s[q[0]]+=+f.querySelector('input[name="q'+i+'"]:checked').value;});
+  const max=Math.max(...s);
+  const top=s.indexOf(max); // 同点は下のチャクラ（土台）を優先
+  const c=CH[top];
+  const calm=max<=2;
+  document.getElementById("resHead").style.background=calm?"#0f766e":c.color;
+  document.getElementById("resHead").innerHTML=calm
+   ?'<small>あなたの結果</small><h2>今は、7つのチャクラがどれも落ち着いています</h2><p>大きく気になるテーマはありません。チャクラ瞑想で、この状態を確かめる時間をとってみてください。</p>'
+   :'<small>今いちばん気にかけたいのは</small><h2>'+c.name+'</h2><p>場所：'+c.place+'</p>';
+  document.getElementById("resTheme").textContent=calm?"7つのチャクラを順に感じるチャクラ瞑想が、今の状態を確かめるのに向いています。":c.theme;
+  document.getElementById("resPractice").textContent=calm?"背骨の付け根から頭頂まで、7つの場所に10秒ずつ注意を向けていきます。":c.practice;
+  document.getElementById("scores").innerHTML=CH.map((x,i)=>'<li><span>'+x.short+'</span><span class="track"><i style="width:'+(s[i]/6*100)+'%;background:'+x.color+'"></i></span><span>'+s[i]+'点</span></li>').join("");
+  document.getElementById("resLinks").innerHTML=
+   (calm?'':'<li><a href="'+BASE+c.url+'" target="_blank" rel="noopener">'+c.name+'とは？場所・意味・色と整え方</a></li>')+
+   '<li><a href="'+BASE+'/meditation/chakra-meditation/" target="_blank" rel="noopener">チャクラ瞑想のやり方｜7つのチャクラを順に整える手順</a></li>'+
+   '<li><a href="'+BASE+'/spirituality/what-is-chakra/" target="_blank" rel="noopener">チャクラとは？7つの位置と意味</a></li>';
+  document.getElementById("ctaLp").href=LP+"result-"+(calm?"calm":c.k);
+  const txt=calm?"無料チャクラ診断の結果：今は7つのチャクラがどれも落ち着いていました":"無料チャクラ診断の結果：今いちばん気にかけたいのは「"+c.name+"」でした";
+  document.getElementById("shareX").href="https://x.com/intent/post?text="+encodeURIComponent(txt)+"&url="+encodeURIComponent(BASE+"/chakra-check/");
+  const r=document.getElementById("result");r.style.display="block";r.scrollIntoView({behavior:"smooth"});
+  document.getElementById("ctaBottom").style.display="none";
+  // 本番：gtag('event','chakra_check_complete',{result:c.k}) ／ 共有・LPクリックも同様に送る
+});
+</script>
+</body>
+</html>
