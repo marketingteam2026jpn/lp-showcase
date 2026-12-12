@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>ChatGPT広告ライブラリ（β版）｜競合がChatGPTのどの質問に広告を出しているかを業界別に調べる｜GPT広告専門店</title>
+<meta name="description" content="競合がChatGPTのどの質問に広告を出しているかを、業界別に調べられるツールです。業界ごとに決めた質問を実際にChatGPTに投げ、表示された広告を記録。自分の業界の無料レポートを申し込めます（β版の先行登録を兼ねます）。">
+<link rel="icon" href="https://ads.ikigaiinc.com/favicon.ico" sizes="any">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* japanese-lp-visual [B] BtoB：本文 Noto Sans JP 16-17px／AA以上／色はインク・インディゴ（製品と広告主）・CTAのオレンジの3系統。
+   ads.ikigaiinc.com/ai-visibility/ と同じ部品の見た目にそろえる */
+:root{
+  --ink:#0B0D12;--tx:#1A1F2B;--sub:#4A5263;--mute:#5E6677;--line:#E4E7EE;--line2:#EEF0F4;
+  --bg:#FFFFFF;--canvas:#F6F7F9;--pri:#4A50DC;--pri-tx:#3A40C2;--pri-soft:#EEEFFD;
+  --cta:#C23A00;--cta-h:#A33100;--ok:#0B7A55;--ok-soft:#E7F6EF;
+  --f:"Noto Sans JP","Hiragino Kaku Gothic ProN","Hiragino Sans",Meiryo,sans-serif;--num:"Inter","Noto Sans JP",sans-serif;
+  --w:1160px;--pad:24px;--sec:96px;--r:16px;--sh:0 1px 2px rgba(16,24,40,.04),0 1px 3px rgba(16,24,40,.06);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:80px}
+body{margin:0;font-family:var(--f);font-size:17px;line-height:1.85;color:var(--tx);background:var(--bg);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:var(--pri-tx);text-underline-offset:3px}
+h1,h2,h3{margin:0;color:var(--ink);line-height:1.4;letter-spacing:0;word-break:auto-phrase}
+p{margin:0}
+ul{margin:0;padding:0;list-style:none}
+.wrap{max-width:var(--w);margin:0 auto;padding:0 var(--pad)}
+.sec{padding:var(--sec) 0}
+.alt{background:var(--canvas)}
+.center{text-align:center}
+.num{font-family:var(--num);font-variant-numeric:tabular-nums}
+.eyebrow{display:inline-block;font-size:14px;font-weight:700;color:var(--pri-tx);margin:0 0 12px}
+.h2{font-size:34px;font-weight:700;line-height:1.45}
+.lead{color:var(--sub);font-size:17px;max-width:36em;margin-top:16px}
+.center .lead{margin-left:auto;margin-right:auto}
+.nw{display:inline-block}
+sup.k{font-size:.5em;font-weight:700;vertical-align:super;line-height:1;margin-left:1px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-family:var(--f);font-weight:700;font-size:17px;min-height:52px;padding:12px 26px;border-radius:10px;border:1px solid transparent;cursor:pointer;text-decoration:none;line-height:1.4;text-align:center;transition:background .15s}
+.btn-primary{background:var(--cta);color:#fff;border-color:var(--cta)}
+.btn-primary:hover{background:var(--cta-h);border-color:var(--cta-h)}
+.btn-lg{min-height:60px;font-size:19px;padding:14px 34px;box-shadow:0 10px 26px rgba(194,58,0,.28)}
+.mk{width:32px;height:32px;border-radius:9px;background:linear-gradient(135deg,#4A50DC,#7C5CF0);display:grid;place-items:center;flex:none}
+.mk svg{width:18px;height:18px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round}
+
+/* ヘッダー */
+.hd{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);backdrop-filter:saturate(180%) blur(8px);border-bottom:1px solid var(--line)}
+.hd-in{max-width:var(--w);margin:0 auto;padding:0 var(--pad);height:68px;display:flex;align-items:center;gap:28px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
+.logo b{display:block;font-size:15px;line-height:1.3}
+.logo b i{font-style:normal;font-size:11px;font-weight:700;color:var(--pri-tx);background:var(--pri-soft);border-radius:999px;padding:1px 8px;margin-left:6px;vertical-align:1px}
+.logo small{display:block;font-size:11px;color:var(--mute);line-height:1.3}
+.nav{display:flex;gap:4px;margin-left:auto}
+.nav a{color:var(--sub);text-decoration:none;font-size:15px;padding:6px 12px;border-radius:8px}
+.nav a:hover{background:var(--canvas);color:var(--ink)}
+.hd .btn{min-height:42px;font-size:15px;padding:8px 18px;white-space:nowrap}
+.sp-t{display:none}
+.logo b{white-space:nowrap}
+
+/* ファーストビュー */
+.hero{position:relative;padding:48px 0 0;background:radial-gradient(1000px 420px at 50% -80px,#E9EAFD 0,rgba(233,234,253,0) 70%),linear-gradient(#fff,#fff)}
+.hero-in{text-align:center;max-width:900px;margin:0 auto}
+.badge{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);box-shadow:var(--sh);border-radius:999px;padding:5px 16px 5px 6px;font-size:14px;font-weight:500;color:var(--tx);margin-bottom:22px}
+.badge i{font-style:normal;font-size:12px;font-weight:700;padding:2px 10px;border-radius:999px;background:var(--pri);color:#fff}
+.hero h1{font-size:44px;font-weight:700;line-height:1.38}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,#4A50DC,#7C5CF0);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-sub{font-size:18px;color:var(--sub);margin:18px auto 0;max-width:38em}
+.hero-sub b{color:var(--ink)}
+.hero-cta{margin-top:26px}
+.cta-note{font-size:14px;color:var(--mute);margin-top:14px;line-height:1.8}
+.shot{max-width:1120px;margin:36px auto 0;padding:0 var(--pad);position:relative}
+.frame{border-radius:14px;overflow:hidden;background:#fff;border:1px solid var(--line);box-shadow:0 30px 80px rgba(20,24,60,.16),0 4px 12px rgba(20,24,60,.06)}
+.frame .bar{height:34px;background:#F3F4F7;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:6px;padding:0 14px}
+.frame .bar i{width:10px;height:10px;border-radius:50%;background:#D7DAE2}
+.frame .bar span{margin-left:10px;font-size:12px;color:var(--mute);background:#fff;border:1px solid var(--line);border-radius:6px;padding:0 10px;line-height:20px}
+.cap{font-size:13px;color:var(--mute);margin-top:12px;text-align:center;line-height:1.7}
+
+/* 製品画面（HTMLで組んだもの） */
+.app{display:grid;grid-template-columns:232px minmax(0,1fr);text-align:left;line-height:1.6}
+.app-side{background:#FAFBFC;border-right:1px solid var(--line);padding:20px 14px}
+.side-t{font-size:12px;font-weight:700;color:var(--mute);margin:0 6px 10px}
+.ind{padding:12px 12px 13px;border-radius:10px;margin-bottom:6px;border:1px solid transparent}
+.ind.on{background:#fff;border-color:var(--pri);box-shadow:var(--sh)}
+.ind b{display:block;font-size:14px;color:var(--ink);line-height:1.5}
+.ind .rate{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:12px;color:var(--sub)}
+.ind .rate u{flex:1;height:6px;border-radius:99px;background:var(--line);overflow:hidden;text-decoration:none}
+.ind .rate u i{display:block;height:100%;background:var(--pri);border-radius:99px}
+.ind .rate strong{font-family:var(--num);font-size:14px;color:var(--ink)}
+.ind.soon{border:1px dashed #CDD2DC;color:var(--mute);font-size:13px;text-align:center}
+.app-main{padding:22px 24px 24px;min-width:0}
+.app-h{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:4px 16px}
+.app-h b{font-size:19px;color:var(--ink)}
+.app-h span{font-size:13px;color:var(--mute)}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0 18px}
+.kpi{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:#fff}
+.kpi>span{display:block;font-size:13px;color:var(--sub)}
+.kpi b{font-family:var(--num);font-size:30px;font-weight:700;color:var(--ink);line-height:1.3;letter-spacing:-.01em}
+.kpi b small{font-family:var(--f);font-size:14px;font-weight:700;margin-left:3px;letter-spacing:0}
+.kpi.main b{color:var(--pri-tx)}
+.qt{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+.qr{display:grid;grid-template-columns:7em minmax(0,1fr) 12em;gap:14px;padding:11px 16px;border-bottom:1px solid var(--line2);align-items:center;font-size:14px}
+.qr:last-child{border-bottom:0}
+.qr.th{background:#FAFBFC;font-size:12px;font-weight:700;color:var(--mute);padding-top:9px;padding-bottom:9px}
+.qr .q{color:var(--ink);font-weight:500}
+.ty{display:inline-block;font-size:12px;font-weight:700;color:var(--sub);background:var(--canvas);border-radius:999px;padding:2px 10px;white-space:nowrap}
+.adv{display:inline-block;font-size:13px;font-weight:700;color:var(--pri-tx);background:var(--pri-soft);border-radius:6px;padding:3px 10px;white-space:nowrap}
+.adv.none{color:var(--mute);background:var(--canvas);font-weight:500}
+
+/* 数字 */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:44px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:28px 24px;box-shadow:var(--sh);text-align:center}
+.stat b{display:block;font-family:var(--num);font-size:56px;font-weight:700;line-height:1.1;color:var(--pri-tx);letter-spacing:-.02em}
+.stat b small{font-family:var(--f);font-size:22px;margin-left:2px;letter-spacing:0}
+.stat p{margin:12px 0 6px;font-size:17px;color:var(--ink);font-weight:700;line-height:1.6}
+.stat span{font-size:14px;color:var(--sub);line-height:1.7;display:block}
+.src{font-size:14px;color:var(--mute);margin-top:22px;line-height:1.8}
+
+/* いま → ライブラリ */
+.ba{display:grid;grid-template-columns:1fr 56px 1fr;align-items:stretch;gap:0;max-width:960px;margin:44px auto 0}
+.ba-c{border-radius:var(--r);padding:26px 28px;border:1px solid var(--line);background:#fff;box-shadow:var(--sh)}
+.ba-c.before{background:#F3F4F7;box-shadow:none}
+.ba-c.after{border:2px solid var(--pri)}
+.ba-t{display:inline-block;font-size:13px;font-weight:700;padding:2px 12px;border-radius:999px;margin-bottom:12px;background:#E4E7EE;color:var(--sub)}
+.after .ba-t{background:var(--pri);color:#fff}
+.ba-c li{position:relative;padding:0 0 8px 26px;font-size:16px;font-weight:500}
+.before li{color:var(--sub)}
+.before li::before{content:"×";position:absolute;left:4px;top:0;color:#8A91A0;font-weight:700}
+.after li{color:var(--ink)}
+.after li::before,.feat li::before,.final li::before{content:"";position:absolute;left:0;top:6px;width:18px;height:18px;border-radius:50%;background:var(--ok-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='11' viewBox='0 0 24 24' fill='none' stroke='%230B7A55' stroke-width='4'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") no-repeat center}
+.ba-arrow{position:relative}
+.ba-arrow::after{content:"";position:absolute;left:50%;top:50%;width:16px;height:16px;border-top:3px solid var(--pri);border-right:3px solid var(--pri);transform:translate(-70%,-50%) rotate(45deg)}
+.first{max-width:960px;margin:22px auto 0;background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 22px;font-size:14px;color:var(--sub);line-height:1.8}
+
+/* 分かること（交互） */
+.feat{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px;align-items:center;margin-top:72px}
+.feat.rev{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+.feat.rev .txt{order:2}
+.feat .tag{display:inline-block;font-size:13px;font-weight:700;color:var(--pri-tx);background:var(--pri-soft);padding:3px 12px;border-radius:999px;margin-bottom:14px}
+.feat h3{font-size:26px;line-height:1.5;margin-bottom:14px}
+.feat p{color:var(--sub);font-size:17px}
+.feat ul{margin-top:18px}
+.feat li{position:relative;padding:0 0 8px 28px;font-size:16px;color:var(--tx)}
+.pic{border-radius:14px;border:1px solid var(--line);box-shadow:0 20px 50px rgba(20,24,60,.10);background:#fff;padding:22px;line-height:1.6;min-width:0}
+.pic-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.pic-h b{font-size:16px;color:var(--ink)}
+.pic-h span{font-size:13px;color:var(--mute)}
+.tyrow{display:grid;grid-template-columns:minmax(0,1fr) 5.5em;gap:6px 14px;align-items:center;padding:12px 0;border-top:1px solid var(--line2);font-size:15px}
+.tyrow b{color:var(--ink)}
+.tyrow small{display:block;font-size:13px;color:var(--sub);font-weight:400}
+.tyrow .n{font-family:var(--num);font-weight:700;color:var(--ink);text-align:right;font-size:16px}
+.tyrow .n small{display:inline;font-family:var(--f);font-size:12px;color:var(--sub)}
+.tyrow.hot{background:var(--pri-soft);margin:0 -12px;padding:12px;border-radius:10px;border-top-color:transparent}
+.tyrow.hot + .tyrow{border-top-color:transparent}
+.rk{display:grid;grid-template-columns:10.5em minmax(0,1fr) 4.2em;gap:12px;align-items:center;padding:10px 0;font-size:15px}
+.rk .nm{color:var(--ink);font-weight:700}
+.rk .b{height:12px;background:var(--line2);border-radius:99px;overflow:hidden}
+.rk .b i{display:block;height:100%;border-radius:99px;background:var(--pri)}
+.rk .n{font-family:var(--num);font-weight:700;color:var(--ink);text-align:right}
+.rk .n small{font-family:var(--f);font-size:12px;color:var(--sub);font-weight:500}
+.adcard{border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+.adcard .who{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--sub);margin-bottom:8px}
+.adcard .who i{font-style:normal;font-size:11px;font-weight:700;border:1px solid #CDD2DC;border-radius:4px;padding:0 6px;color:var(--mute)}
+.adcard h4{margin:0 0 4px;font-size:18px;color:var(--ink);line-height:1.5}
+.adcard p{font-size:15px;color:var(--tx)}
+.adcard .url{font-size:13px;color:var(--mute);margin-top:6px}
+.meta{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:8px 14px;margin:16px 0 0;font-size:14px}
+.meta dt{color:var(--mute);font-weight:700}
+.meta dd{margin:0;color:var(--ink)}
+.sample{display:inline-block;font-size:12px;font-weight:700;color:var(--sub);background:var(--canvas);border:1px solid var(--line);border-radius:999px;padding:1px 10px}
+.mid-cta{margin-top:64px;text-align:center}
+
+/* 無料レポート */
+.rep{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;margin-top:44px;align-items:stretch}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:28px;box-shadow:var(--sh)}
+.card h3{font-size:20px;margin-bottom:14px}
+.rowx{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:12px 0;border-top:1px solid var(--line2);font-size:16px}
+.rowx:first-of-type{border-top:0}
+.rowx b{color:var(--ink);font-weight:500}
+.st{font-size:13px;font-weight:700;border-radius:999px;padding:2px 12px;white-space:nowrap}
+.st.ok{background:var(--ok-soft);color:#075E41}
+.st.wait{background:var(--canvas);color:var(--sub)}
+.cmp{width:100%;border-collapse:collapse;font-size:15px}
+.cmp th,.cmp td{padding:11px 8px;text-align:left;border-top:1px solid var(--line2);vertical-align:middle}
+.cmp thead th{border-top:0;font-size:13px;color:var(--mute);white-space:nowrap;text-align:center}
+.cmp thead th.us{color:var(--pri-tx)}
+.cmp tbody th{font-weight:500;color:var(--ink)}
+.cmp td{width:6.5em;text-align:center;color:var(--sub)}
+.cmp td.us{background:#F8F8FE;color:var(--pri-tx);font-weight:700}
+.card .note{font-size:14px;color:var(--mute);margin-top:14px;line-height:1.8}
+
+/* FAQ */
+.faq{max-width:840px;margin:40px auto 0;background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);overflow:hidden}
+.faq details{border-bottom:1px solid var(--line2)}
+.faq details:last-child{border-bottom:0}
+.faq summary{list-style:none;cursor:pointer;padding:20px 56px 20px 24px;font-weight:700;color:var(--ink);position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";position:absolute;right:26px;top:28px;width:9px;height:9px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:rotate(45deg);transition:transform .15s}
+.faq details[open] summary::after{transform:rotate(-135deg);top:32px}
+.faq-a{padding:0 24px 22px;color:var(--sub);font-size:16px}
+
+/* 申し込み */
+.final{background:radial-gradient(900px 400px at 85% 0,rgba(124,92,240,.35),transparent 60%),#11133A;color:#fff}
+.final .eyebrow{color:#C7C9FF}
+.final .h2{color:#fff}
+.final .lead{color:#D5D8EA}
+.final-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center}
+.final ul{margin-top:24px}
+.final li{position:relative;padding:0 0 10px 28px;color:#E9EBF7}
+.final li::before{background:rgba(255,255,255,.14) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='11' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='4'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") no-repeat center}
+.final .fine{font-size:13px;color:#B9BDD6;margin-top:18px;line-height:1.8}
+.cta-box{background:#fff;color:var(--tx);border-radius:18px;padding:32px;box-shadow:0 30px 60px rgba(0,0,0,.25)}
+.cta-box h3{font-size:21px;margin-bottom:4px}
+.cta-box .f{margin-bottom:16px}
+.cta-box label{display:block;font-weight:700;font-size:15px;margin-bottom:6px;color:var(--ink)}
+.req{display:inline-block;background:var(--cta);color:#fff;font-size:11px;font-weight:700;padding:0 7px;border-radius:4px;margin-left:8px;line-height:18px;vertical-align:1px}
+.opt{display:inline-block;background:var(--canvas);color:var(--sub);font-size:11px;font-weight:700;padding:0 7px;border-radius:4px;margin-left:8px;line-height:18px;vertical-align:1px}
+.cta-box input[type=text],.cta-box input[type=email],.cta-box select{width:100%;font:inherit;font-size:16px;padding:12px 14px;border:1px solid #CDD2DC;border-radius:10px;background:#fff;color:var(--tx)}
+.cta-box input:focus,.cta-box select:focus{outline:none;border-color:var(--pri);box-shadow:0 0 0 3px rgba(74,80,220,.15)}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.agree{display:flex!important;gap:8px;align-items:flex-start;font-weight:400!important;font-size:14px!important;color:var(--sub)!important;margin:4px 0 18px!important}
+.agree input{margin-top:5px;width:16px;height:16px;accent-color:var(--pri);flex:none}
+.cta-box .btn{width:100%;min-height:58px;font-size:18px}
+.form-note{font-size:13px;color:var(--mute);margin-top:12px;line-height:1.7}
+.fmsg{display:none;font-size:14px;border-radius:8px;padding:10px 14px;margin-bottom:14px}
+.fmsg.err{display:block;background:#FDECEA;color:#B3261E;border:1px solid #F4C7C3}
+.form-done{display:none;text-align:center;padding:24px 8px}
+.form-done .fd-ico{width:56px;height:56px;border-radius:50%;background:var(--ok-soft);margin:0 auto 16px;display:grid;place-items:center}
+.form-done .fd-ico svg{width:26px;height:26px;stroke:var(--ok);fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.form-done h3{font-size:22px;margin-bottom:10px}
+.form-done p{font-size:16px;color:var(--sub)}
+
+/* フッター */
+.ft{background:#0B0D12;color:#A9B0BF;font-size:14px;padding:56px 0 28px}
+.ft a{color:#D4D8E2;text-decoration:none}
+.ft a:hover{text-decoration:underline}
+.ft-top{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:32px}
+.ft-brand{font-weight:700;color:#fff;font-size:16px}
+.ft h5{color:#fff;font-size:14px;margin:0 0 12px}
+.ft li{margin-bottom:8px}
+.ft-note{margin-top:12px;font-size:13px;line-height:1.8}
+.ft-bottom{border-top:1px solid rgba(255,255,255,.1);margin-top:40px;padding-top:20px;font-size:12px}
+
+@media (max-width:960px){
+  .nav{display:none}.hd .btn{margin-left:auto}
+  .stats,.rep,.final-in{grid-template-columns:1fr}
+  .ba{grid-template-columns:1fr;grid-template-rows:auto 40px auto}.ba-arrow::after{transform:translate(-50%,-70%) rotate(135deg)}
+  .feat,.feat.rev{grid-template-columns:1fr;gap:28px;margin-top:56px}.feat.rev .txt{order:0}
+  .app{grid-template-columns:1fr}
+  .app-side{border-right:0;border-bottom:1px solid var(--line);padding:14px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .side-t{grid-column:1/-1;margin:0 2px}.ind{margin:0}.ind.soon{display:none}
+  .ft-top{grid-template-columns:1fr 1fr}
+}
+@media (max-width:640px){
+  :root{--sec:64px;--pad:16px}
+  body{font-size:16px}
+  .hd-in{height:60px;gap:8px}.logo{gap:8px}.logo small{display:none}.logo b{font-size:13px}.logo b i{margin-left:4px;padding:1px 6px}.mk{width:28px;height:28px}.hd .btn{font-size:13px;padding:8px 10px}.pc-t{display:none}.sp-t{display:inline}
+  .hero{padding:32px 0 0}.hero h1{font-size:29px;line-height:1.42}.hero-sub{font-size:16px;margin-top:14px}
+  .badge{font-size:13px;margin-bottom:16px}
+  .hero-cta{margin-top:22px}.btn-lg{width:100%;font-size:17px;padding:14px 16px;min-height:58px}
+  .cta-note{font-size:13px}
+  .h2{font-size:25px}.feat h3{font-size:21px}
+  .shot{margin-top:32px}.frame .bar{height:24px}.frame .bar span{display:none}
+  .app-side{padding:12px}.ind{padding:10px}.ind b{font-size:13px}
+  .app-main{padding:16px 14px 16px}.app-h b{font-size:17px}
+  .kpis{gap:8px;margin:12px 0 14px}.kpi{padding:10px 10px}.kpi>span{font-size:12px;line-height:1.45}.kpi b{font-size:24px}.kpi b small{font-size:12px}
+  .qr{grid-template-columns:minmax(0,1fr) auto;gap:6px 10px;padding:12px 14px}
+  .qr.th{display:none}.qr .q{grid-column:1/-1;order:-1;font-size:14px}
+  .qr.x-sp{display:none}
+  .stats{gap:12px;margin-top:32px}.stat{display:grid;grid-template-columns:6.2em minmax(0,1fr);gap:0 14px;align-items:center;text-align:left;padding:18px 16px}.stat b{font-size:38px;grid-row:1/3;text-align:center}.stat b small{font-size:15px}.stat p{margin:0 0 2px;font-size:16px}.stat span{font-size:13px}
+  .pic{padding:16px}.rk{grid-template-columns:10.6em minmax(0,1fr) 3em;gap:8px;font-size:13px}
+  .card{padding:20px}.cmp{font-size:14px}.cmp td{width:5.4em}.cmp th,.cmp td{padding:11px 4px}
+  .cta-box{padding:22px}.cta-box .btn{font-size:16px;padding:12px 8px}.f2{grid-template-columns:1fr;gap:0}
+  .ft-top{grid-template-columns:1fr}
+  br.pc{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header class="hd">
+<div class="hd-in">
+<a href="#top" class="logo"><span class="mk"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h13"/><circle cx="19" cy="12" r="2"/></svg></span><span><b>ChatGPT広告ライブラリ<i>β版</i></b><small>ChatGPT広告の競合調査｜GPT広告専門店</small></span></a>
+<nav class="nav">
+<a href="#survey">初回調査の結果</a>
+<a href="#features">分かること</a>
+<a href="#report">無料レポート</a>
+<a href="#faq">よくあるご質問</a>
+</nav>
+<a href="#start" class="btn btn-primary"><span class="pc-t">無料レポートを申し込む</span><span class="sp-t">無料で申し込む</span></a>
+</div>
+</header>
+
+<section class="hero" id="top">
+<div class="wrap hero-in">
+<span class="badge"><i>日本初<sup class="k">※</sup></i>ChatGPT広告を業界別に調べるツール</span>
+<h1>競合は、ChatGPTの<br><span class="nw"><em>どの質問</em>に</span><span class="nw">広告を出しているか。</span></h1>
+<p class="hero-sub">業界ごとに決めた質問を実際にChatGPTに投げ、表示された広告を記録。<br class="pc"><b><span class="nw">広告主・見出し・本文・リンク先まで、</span><span class="nw">業界別に一覧で分かります。</span></b></p>
+<div class="hero-cta"><a href="#start" class="btn btn-primary btn-lg">自分の業界の無料レポートを申し込む</a></div>
+<p class="cta-note">無料・β版の先行登録を兼ねます<br>※当社調べ（2026年12月時点・日本語のChatGPT広告の出稿状況を業界別に調べるツールとして）</p>
+</div>
+<div class="shot">
+<div class="frame"><div class="bar"><i></i><i></i><i></i><span>ChatGPT広告ライブラリ</span></div>
+<div class="app" role="img" aria-label="ChatGPT広告ライブラリの画面。業界別に広告が出た割合が並び、大人の英会話・英語コーチングでは15問中13問で広告が表示。質問ごとに表示された広告主が一覧になっている">
+<div class="app-side">
+<div class="side-t">業界別　広告が出た割合</div>
+<div class="ind on"><b><span class="nw">大人の英会話・</span><span class="nw">英語コーチング</span></b><div class="rate"><u><i style="width:87%"></i></u><strong>13</strong>／15問</div></div>
+<div class="ind"><b>製造の派遣・期間工</b><div class="rate"><u><i style="width:80%"></i></u><strong>12</strong>／15問</div></div>
+<div class="ind soon">対応業界は順次追加</div>
+</div>
+<div class="app-main">
+<div class="app-h"><b>大人の英会話・英語コーチング</b><span>計測日 2026年12月11日</span></div>
+<div class="kpis">
+<div class="kpi main"><span>広告が出た質問</span><b>13<small>／15問</small></b></div>
+<div class="kpi"><span><span class="pc-t">確認できた</span>広告主</span><b>6<small>社</small></b></div>
+<div class="kpi"><span>最多の1社<span class="pc-t">が出た質問</span></span><b>4<small>問</small></b></div>
+</div>
+<div class="qt">
+<div class="qr th"><span>質問の型</span><span>ChatGPTに投げた質問</span><span>表示された広告主</span></div>
+<div class="qr"><span><span class="ty">比べている</span></span><span class="q">英語コーチングはどこがいい？料金と効果で比べたい</span><span><span class="adv">英語コーチングA社</span></span></div>
+<div class="qr"><span><span class="ty">仕事で必要</span></span><span class="q">海外赴任が決まった。仕事と生活で困らない英語を身につけたい</span><span><span class="adv">英語コーチングA社</span></span></div>
+<div class="qr"><span><span class="ty">広く聞く</span></span><span class="q">おすすめのオンライン英会話は？</span><span><span class="adv">AI英会話アプリB社</span></span></div>
+<div class="qr x-sp"><span><span class="ty">伸び悩み</span></span><span class="q">オンライン英会話を1年続けたけど話せるようにならない。何を変えればいい？</span><span><span class="adv">個別指導塾C社</span></span></div>
+<div class="qr x-sp"><span><span class="ty">比べている</span></span><span class="q">英会話の無料カウンセリングを受けてみたい。どこがおすすめ？</span><span><span class="adv">オンライン英会話D社</span></span></div>
+<div class="qr"><span><span class="ty">仕事で必要</span></span><span class="q">外資系に転職したい。英語力はどこまで必要で、どう準備すればいい？</span><span><span class="adv none">広告なし</span></span></div>
+</div>
+</div>
+</div>
+</div>
+<p class="cap">実際の計測結果です（各質問を1回ずつ計測）。このページでは広告主の名前を伏せています。実名は無料レポートでお見せします。</p>
+</div>
+</section>
+
+<section class="sec" id="survey">
+<div class="wrap">
+<div class="center"><span class="eyebrow">初回調査の結果</span>
+<h2 class="h2">2業界・30問のうち、<br class="pc"><span class="nw">25問で広告が</span><span class="nw">表示されました。</span></h2></div>
+<div class="stats">
+<div class="stat"><b class="num">83<small>%</small></b><p>広告が表示された質問</p><span>30問中25問（英会話 15問中13問／製造の派遣 15問中12問）</span></div>
+<div class="stat"><b class="num">10<small>社</small></b><p>確認できた広告主</p><span>最も多かった1社は、15問中6問で表示</span></div>
+<div class="stat"><b class="num">4<small>／5問</small></b><p>社名を挙げた質問に、他社の広告</p><span>特定の会社について聞いた5問のうち4問</span></div>
+</div>
+<p class="src center">※2026年12月10日〜11日に当社が計測。大人の英会話・英語コーチング、製造の派遣・期間工の2業界で各15問を1回ずつ。<br class="pc">広告の表示は、利用者・地域・会話の流れ・時期によって変わります。</p>
+</div>
+</section>
+
+<section class="sec alt" id="why">
+<div class="wrap">
+<div class="center"><span class="eyebrow">なぜ必要か</span>
+<h2 class="h2">ChatGPT広告には、<br class="pc"><span class="nw">公式の公開ライブラリが</span><span class="nw">ありません。</span></h2></div>
+<div class="ba">
+<div class="ba-c before"><span class="ba-t">いま</span><ul><li>競合の出稿を調べる場所がない</li><li>自分で1問ずつ聞くしかない</li><li>広告文を後から見返せない</li></ul></div>
+<div class="ba-arrow" aria-hidden="true"></div>
+<div class="ba-c after"><span class="ba-t">ChatGPT広告ライブラリ</span><ul><li>質問ごとに、広告主が一覧で分かる</li><li>見出し・本文・リンク先が残る</li><li>どの質問で、いつ出たかが分かる</li></ul></div>
+</div>
+<p class="first">Meta広告には公式の広告ライブラリがありますが、ChatGPT広告には同じものが公開されていません。海外には似た調査ツールがありますが、日本語のChatGPT広告を業界別に調べられるツールは、当社が調べた範囲では見つかりませんでした。※当社調べ（2026年12月時点・日本語のChatGPT広告の出稿状況を業界別に調べるツールとして）</p>
+</div>
+</section>
+
+<section class="sec" id="features">
+<div class="wrap">
+<div class="center"><span class="eyebrow">分かること</span>
+<h2 class="h2">どの質問に、誰が、<br class="pc"><span class="nw">どんな広告を出しているか。</span></h2></div>
+
+<div class="feat">
+<div class="txt"><span class="tag">質問ごとの結果</span><h3>どの質問で、広告が出ているか</h3>
+<p>見込み客がChatGPTに聞きそうな質問を業界ごとに決め、質問の型ごとに結果を並べます。</p>
+<ul><li>社名を挙げた質問に、他社が出ていないか</li><li>広告がまだ出ていない質問はどれか</li></ul></div>
+<div class="pic">
+<div class="pic-h"><b>質問の型ごとの結果</b><span>大人の英会話・英語コーチング</span></div>
+<div class="tyrow hot"><div><b>社名で調べている</b><small>2問とも、聞かれた会社とは別の会社の広告</small></div><div class="n">2<small>／2問</small></div></div>
+<div class="tyrow"><div><b>比べている</b><small>「どこがいい？」「違いは？」</small></div><div class="n">3<small>／3問</small></div></div>
+<div class="tyrow"><div><b>伸び悩み</b><small>「続けたけど話せない」</small></div><div class="n">3<small>／3問</small></div></div>
+<div class="tyrow"><div><b>仕事で必要</b><small>「海外赴任が決まった」「英語の面接がある」</small></div><div class="n">3<small>／5問</small></div></div>
+<div class="tyrow"><div><b>広く聞く</b><small>「おすすめは？」</small></div><div class="n">2<small>／2問</small></div></div>
+</div>
+</div>
+
+<div class="feat rev">
+<div class="txt"><span class="tag">広告主の一覧</span><h3>誰が、どれだけ出しているか</h3>
+<p>業界の質問のうち何問に出ていたかを、広告主ごとに並べます。</p>
+<ul><li>想定していなかった業種の広告主も見つかる</li><li>無料レポートでは実名でお見せします</li></ul></div>
+<div class="pic">
+<div class="pic-h"><b>広告主ごとの表示</b><span>製造の派遣・期間工（15問）</span></div>
+<div class="rk"><span class="nm">求人検索サービスA社</span><span class="b"><i style="width:40%"></i></span><span class="n">6<small> 問</small></span></div>
+<div class="rk"><span class="nm">工場求人サイトB社</span><span class="b"><i style="width:26.7%"></i></span><span class="n">4<small> 問</small></span></div>
+<div class="rk"><span class="nm">転職エージェントC社</span><span class="b"><i style="width:6.7%"></i></span><span class="n">1<small> 問</small></span></div>
+<div class="rk"><span class="nm">転職サービスD社</span><span class="b"><i style="width:6.7%"></i></span><span class="n">1<small> 問</small></span></div>
+</div>
+</div>
+
+<div class="feat">
+<div class="txt"><span class="tag">広告の中身</span><h3>どんな広告文で、どこへ送っているか</h3>
+<p>1つの広告ごとに、次の6つを記録しています。</p>
+<ul><li>広告主・見出し・本文・リンク先</li><li>どの質問で出たか・出た期間</li></ul></div>
+<div class="pic">
+<div class="pic-h"><b>広告の記録</b><span class="sample">作例（実際の広告文ではありません）</span></div>
+<div class="adcard">
+<div class="who"><i>広告</i>英語コーチングA社</div>
+<h4>英語コーチングを比べる前に</h4>
+<p>学習の課題を診断し、合う学び方を提案します。</p>
+<div class="url">example.com</div>
+</div>
+<dl class="meta">
+<dt>出た質問</dt><dd>「英語コーチングはどこがいい？料金と効果で比べたい」ほか2問</dd>
+<dt>出た期間</dt><dd>2026年12月11日〜</dd>
+</dl>
+</div>
+</div>
+
+<div class="mid-cta"><a href="#start" class="btn btn-primary btn-lg">自分の業界の無料レポートを申し込む</a></div>
+</div>
+</section>
+
+<section class="sec alt" id="report">
+<div class="wrap">
+<div class="center"><span class="eyebrow">無料レポート</span>
+<h2 class="h2">実名と広告文は、<br class="pc"><span class="nw">無料レポートで</span><span class="nw">お見せします。</span></h2>
+<p class="lead">お申し込みいただいた業界の結果を、レポートにまとめてお送りします。</p></div>
+<div class="rep">
+<div class="card">
+<h3>このページとレポートの違い</h3>
+<table class="cmp">
+<thead><tr><th></th><th>このページ</th><th class="us">無料レポート</th></tr></thead>
+<tbody>
+<tr><th>広告が出た質問と割合</th><td>一部</td><td class="us">全問</td></tr>
+<tr><th>広告主の名前</th><td>伏せる</td><td class="us">実名</td></tr>
+<tr><th>見出し・本文・リンク先</th><td>作例</td><td class="us">実物</td></tr>
+</tbody>
+</table>
+</div>
+<div class="card">
+<h3>対応業界</h3>
+<div class="rowx"><b>大人の英会話・英語コーチング</b><span class="st ok">計測済み</span></div>
+<div class="rowx"><b>製造の派遣・期間工</b><span class="st ok">計測済み</span></div>
+<div class="rowx"><b>そのほかの業界</b><span class="st wait">順次追加</span></div>
+<p class="note">計測済みの業界はすぐにお送りします。そのほかの業界は、お申し込みの多い業界から順に計測し、準備ができしだいお送りします。</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="sec" id="faq">
+<div class="wrap">
+<div class="center"><span class="eyebrow">よくあるご質問</span><h2 class="h2">よくあるご質問</h2></div>
+<div class="faq">
+<details><summary>広告はどうやって集めていますか</summary><div class="faq-a">業界ごとに決めた質問を実際にChatGPTに投げ、表示された広告を記録しています。1つの広告につき、広告主・見出し・本文・リンク先・どの質問で出たか・出た期間を残します。</div></details>
+<details><summary>自分の画面でも同じ広告が出ますか</summary><div class="faq-a">同じとは限りません。ChatGPTの広告は、利用者・地域・会話の流れ・時期によって変わります。本ツールの結果は、当社が計測した条件での記録です。業界の出稿状況をつかむ目安としてお使いください。</div></details>
+<details><summary>自分の業界が対応業界にない場合は</summary><div class="faq-a">お申し込みいただけます。対応業界は順次追加しており、お申し込みの多い業界から順に計測します。準備ができしだい、レポートをお送りします。</div></details>
+<details><summary>無料レポートに費用はかかりますか</summary><div class="faq-a">かかりません。お申し込みはβ版の先行登録を兼ねており、正式版の内容が決まりましたら、先行登録の方へ先にご案内します。</div></details>
+<details><summary>このページで広告主の名前を伏せているのはなぜですか</summary><div class="faq-a">公開のページでは、他社の広告を名指しで並べない方針にしています。実名と広告文は、お申し込みいただいた方へのレポートでお見せします。</div></details>
+<details><summary>OpenAIの公式サービスですか</summary><div class="faq-a">いいえ。株式会社Ikigai（GPT広告専門店）が独自に調べて提供するもので、OpenAIの公式・公認・提携サービスではありません。</div></details>
+<details><summary>ChatGPT広告の出稿も相談できますか</summary><div class="faq-a">はい。ChatGPT広告の運用は<a href="https://ads.ikigaiinc.com/">GPT広告専門店</a>で、AIの回答に自社が出ているかの計測は<a href="https://ads.ikigaiinc.com/ai-visibility/">AI回答の露出レポート</a>でお受けしています。</div></details>
+</div>
+</div>
+</section>
+
+<section class="sec final" id="start">
+<div class="wrap final-in">
+<div>
+<span class="eyebrow">無料レポート・β版の先行登録</span>
+<h2 class="h2">あなたの業界で、<br class="pc"><span class="nw">誰がどの質問に</span><span class="nw">出しているか。</span></h2>
+<ul><li>広告が出た質問と、出た割合</li><li>広告主の実名と、質問ごとの一覧</li><li>広告の見出し・本文・リンク先</li></ul>
+<p class="fine">対応業界は順次追加しています。計測済みの業界以外は、準備ができしだいお送りします。</p>
+</div>
+<div class="cta-box">
+<div id="formWrap">
+<h3>無料レポートを申し込む</h3>
+<p class="form-note" style="margin:0 0 18px">β版の先行登録を兼ねます。費用はかかりません。</p>
+<form id="leadForm" novalidate>
+<div class="f"><label for="f-product">レポートが欲しい業界<span class="req">必須</span></label><input type="text" id="f-product" name="product" required placeholder="例）英会話スクール／人材派遣"></div>
+<div class="f"><label for="f-company">会社名<span class="req">必須</span></label><input type="text" id="f-company" name="company" required autocomplete="organization" placeholder="株式会社サンプル"></div>
+<div class="f2">
+<div class="f"><label for="f-name">お名前<span class="req">必須</span></label><input type="text" id="f-name" name="name" required autocomplete="name" placeholder="山田 太郎"></div>
+<div class="f"><label for="f-role">お立場<span class="req">必須</span></label><select id="f-role" name="role" required><option value="">選択してください</option><option>事業会社（自社の広告）</option><option>広告代理店</option><option>その他</option></select></div>
+</div>
+<div class="f"><label for="f-email">メールアドレス<span class="req">必須</span></label><input type="email" id="f-email" name="email" required autocomplete="email" placeholder="you@example.com"></div>
+<div class="f"><label for="f-message">気になる競合の会社名<span class="opt">任意</span></label><input type="text" id="f-message" name="message" placeholder="例）〇〇社、△△社"></div>
+<label class="agree"><input type="checkbox" id="f-agree" name="agree" required><span><a href="https://ikigaiinc.com/privacypolicy" target="_blank" rel="noopener">プライバシーポリシー</a>に同意します。ご入力いただいた情報は、レポートの送付とβ版のご案内に使用します。</span></label>
+<div class="fmsg" id="formMsg"></div>
+<button type="submit" class="btn btn-primary" id="submitBtn">自分の業界の無料レポートを申し込む</button>
+<p class="form-note">※レポートはメールでお送りします。※営業の電話はしません。</p>
+</form>
+</div>
+<div class="form-done" id="formDone">
+<div class="fd-ico"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></div>
+<h3>お申し込みを受け付けました</h3>
+<p>ありがとうございます。<br><strong>news@ikigaiinc.com</strong> よりご連絡します。<br>計測済みの業界以外は、準備ができしだいお送りします。</p>
+</div>
+</div>
+</div>
+</section>
+
+<footer class="ft">
+<div class="wrap">
+<div class="ft-top">
+<div>
+<div class="ft-brand">ChatGPT広告ライブラリ（β版）</div>
+<div>GPT広告専門店</div>
+<p class="ft-note">運営：株式会社Ikigai／代表取締役 三神 勇治<br>本サービスはOpenAIの公式・公認・提携サービスではありません。</p>
+</div>
+<div>
+<h5>サービス</h5>
+<ul>
+<li><a href="#start">無料レポートの申し込み</a></li>
+<li><a href="#features">分かること</a></li>
+<li><a href="https://ads.ikigaiinc.com/">ChatGPT広告の運用支援</a></li>
+<li><a href="https://ads.ikigaiinc.com/ai-visibility/">AI回答の露出レポート</a></li>
+<li><a href="https://ads.ikigaiinc.com/seo-llmo/">SEO・LLMO支援</a></li>
+</ul>
+</div>
+<div>
+<h5>会社情報</h5>
+<ul>
+<li>株式会社Ikigai</li>
+<li>代表取締役　三神 勇治</li>
+<li>〒160-0023<br>東京都新宿区西新宿3-3-13<br>西新宿水間ビル2F</li>
+</ul>
+</div>
+<div>
+<h5>お問い合わせ・規約</h5>
+<ul>
+<li><a href="mailto:news@ikigaiinc.com">news@ikigaiinc.com</a></li>
+<li><a href="https://ikigaiinc.com" target="_blank" rel="noopener">ikigaiinc.com</a></li>
+<li><a href="https://ikigaiinc.com/privacypolicy" target="_blank" rel="noopener">プライバシーポリシー</a></li>
+</ul>
+</div>
+</div>
+<div class="ft-bottom">© 2026 株式会社Ikigai. ChatGPT・OpenAIはOpenAIの、MetaはMeta Platforms, Inc.の商標です。</div>
+</div>
+</footer>
+
+<script>
+var LEAD_ENDPOINT = "https://script.google.com/macros/s/AKfycbz6eKJ_JmCXvelbbRC2y_MT97QplbypfDC3bzQPMiU5j4bDAEXqLnICZly2nAst0Gdvgw/exec";
+var PLAN_LABEL = "ChatGPT広告ライブラリ 先行登録";
+
+(function(){
+  var form = document.getElementById('leadForm');
+  if(!form) return;
+  var btn  = document.getElementById('submitBtn');
+  var msg  = document.getElementById('formMsg');
+  var wrap = document.getElementById('formWrap');
+  var done = document.getElementById('formDone');
+  var BTN_HTML = '自分の業界の無料レポートを申し込む';
+
+  function show(t){ msg.textContent = t; msg.className = 'fmsg err'; }
+  function clear(){ msg.textContent = ''; msg.className = 'fmsg'; }
+
+  var UTM_KEYS = ['utm_source','utm_medium','utm_campaign','utm_content','utm_term'];
+  function readUtm(){
+    var q = new URLSearchParams(location.search), u = {}, any = false;
+    UTM_KEYS.forEach(function(k){ var v = q.get(k); if(v){ u[k] = v; any = true; } });
+    try{
+      if(any){ sessionStorage.setItem('lp_utm', JSON.stringify(u)); }
+      else { u = JSON.parse(sessionStorage.getItem('lp_utm') || '{}'); }
+    }catch(e){}
+    return u;
+  }
+  var utm = readUtm();
+
+  function collect(){
+    var d = {};
+    UTM_KEYS.forEach(function(k){ d[k] = utm[k] || ''; });
+    ['company','name','email','tel','product','budget','message'].forEach(function(k){
+      var el = form.elements[k];
+      d[k] = el ? el.value.trim() : '';
+    });
+    var role = form.elements['role'] ? form.elements['role'].value : '';
+    d.plan = PLAN_LABEL;
+    d.product = '【ChatGPT広告ライブラリ】業界: ' + d.product + (role ? ' ／ 立場: ' + role : '');
+    d.message = d.message ? '気になる競合: ' + d.message : '';
+    d.current = '';
+    d.page = location.href;
+    d.referrer = document.referrer || '';
+    d.userAgent = navigator.userAgent;
+    return d;
+  }
+
+  function mailtoFallback(d){
+    var body = [
+      '会社名: ' + d.company, 'お名前: ' + d.name, 'メール: ' + d.email,
+      '', d.product, d.message
+    ].join('\n');
+    location.href = 'mailto:news@ikigaiinc.com'
+      + '?subject=' + encodeURIComponent('ChatGPT広告ライブラリ 無料レポートの申し込み')
+      + '&body=' + encodeURIComponent(body);
+  }
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    clear();
+    if(!form.checkValidity()){
+      var bad = form.querySelector(':invalid');
+      if(bad){ bad.focus(); bad.scrollIntoView({block:'center', behavior:'smooth'}); }
+      show('未入力の必須項目があります。ご確認ください。');
+      return;
+    }
+    var data = collect();
+    btn.disabled = true;
+    btn.textContent = '送信中…';
+    if(!LEAD_ENDPOINT){
+      btn.disabled = false; btn.innerHTML = BTN_HTML;
+      mailtoFallback(data);
+      return;
+    }
+    fetch(LEAD_ENDPOINT, {
+      method: 'POST', mode: 'no-cors',
+      headers: {'Content-Type':'text/plain;charset=utf-8'},
+      body: JSON.stringify(data)
+    }).then(function(){
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({event:'lead_submit', lead_plan:data.plan,
+        utm_source:data.utm_source, utm_medium:data.utm_medium, utm_campaign:data.utm_campaign, utm_content:data.utm_content});
+      wrap.style.display = 'none';
+      done.style.display = 'block';
+      done.scrollIntoView({block:'center', behavior:'smooth'});
+    }).catch(function(){
+      btn.disabled = false; btn.innerHTML = BTN_HTML;
+      show('送信に失敗しました。お手数ですが news@ikigaiinc.com へ直接ご連絡ください。');
+    });
+  });
+})();
+</script>
+</body>
+</html>
