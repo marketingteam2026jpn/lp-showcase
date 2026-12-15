@@ -356,7 +356,7 @@ h1,h2,h3,h4{color:var(--ink)}
 .fld .req{background:var(--warn);border-radius:0}
 .fld .opt{border-radius:0}
 .fld input,.fld textarea{border-radius:0;border-color:#A9B4C1;padding:10px 12px}
-.fld textarea{min-height:66px}
+.fld textarea{min-height:96px}
 .wish{margin-bottom:11px}
 .wish .opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .wish label{border-radius:0;border-color:#A9B4C1;margin:0;padding:9px 10px;font-size:14px;gap:8px;letter-spacing:0;white-space:nowrap}
@@ -996,12 +996,6 @@ p,li,dd,blockquote,.faq .a{text-wrap:pretty}
         <p class="f-sub">無料です。<span class="nw">通常2営業日以内に</span>ご連絡します。</p>
       </div>
       <form class="lp-form" novalidate>
-        <fieldset class="fld wish"><legend>ご希望<span class="req">必須</span></legend>
-          <div class="opts">
-            <label><input type="radio" name="wish" value="今の依頼先の見積もりと比べたい" required checked>見積もりを比べる</label>
-            <label><input type="radio" name="wish" value="費用の目安を知りたい">費用の目安を知る</label>
-          </div>
-        </fieldset>
         <div class="fld"><label for="f-company">会社名<span class="req">必須</span></label><input id="f-company" name="company" required autocomplete="organization" placeholder="例：株式会社〇〇"></div>
         <div class="fld-row">
           <div class="fld"><label for="f-last">姓<span class="req">必須</span></label><input id="f-last" name="lastname" required autocomplete="family-name"></div>
@@ -1011,6 +1005,7 @@ p,li,dd,blockquote,.faq .a{text-wrap:pretty}
           <div class="fld"><label for="f-email">会社のメール<span class="req">必須</span></label><input id="f-email" name="email" type="email" required autocomplete="email"></div>
           <div class="fld"><label for="f-phone">電話番号<span class="req">必須</span></label><input id="f-phone" name="phone" type="tel" required autocomplete="tel" placeholder="03-1234-5678"></div>
         </div>
+        <div class="fld"><label for="f-msg">いまの状況<span class="opt">任意</span></label><textarea id="f-msg" name="message" placeholder="例：自社のSaaS（Web画面とAPI）。&#10;今の見積もりは主要な画面だけ。&#10;同じ範囲で比べたい"></textarea></div>
         <button class="btn" type="submit" style="width:100%"><span class="lb">無料で見積もりを依頼する</span></button>
         <p class="form-err" hidden></p>
         <p class="form-pp">送信内容は<a href="https://issuehunt.jp/policy" target="_blank" rel="noopener">プライバシーポリシー</a>に<span class="nw">沿って取り扱います。</span></p>
@@ -1224,12 +1219,6 @@ p,li,dd,blockquote,.faq .a{text-wrap:pretty}
         <p class="f-sub">無料です。<span class="nw">通常2営業日以内に</span>ご連絡します。</p>
       </div>
       <form class="lp-form" novalidate>
-        <fieldset class="fld wish"><legend>ご希望<span class="req">必須</span></legend>
-          <div class="opts">
-            <label><input type="radio" name="wish" value="今の依頼先の見積もりと比べたい" required checked>見積もりを比べる</label>
-            <label><input type="radio" name="wish" value="費用の目安を知りたい">費用の目安を知る</label>
-          </div>
-        </fieldset>
         <div class="fld"><label for="f2-company">会社名<span class="req">必須</span></label><input id="f2-company" name="company" required autocomplete="organization" placeholder="例：株式会社〇〇"></div>
         <div class="fld-row">
           <div class="fld"><label for="f2-last">姓<span class="req">必須</span></label><input id="f2-last" name="lastname" required autocomplete="family-name"></div>
@@ -1239,7 +1228,7 @@ p,li,dd,blockquote,.faq .a{text-wrap:pretty}
           <div class="fld"><label for="f2-email">会社のメール<span class="req">必須</span></label><input id="f2-email" name="email" type="email" required autocomplete="email"></div>
           <div class="fld"><label for="f2-phone">電話番号<span class="req">必須</span></label><input id="f2-phone" name="phone" type="tel" required autocomplete="tel" placeholder="03-1234-5678"></div>
         </div>
-        <div class="fld"><label for="f2-msg">対象のサービス・今のお見積もり<span class="opt">任意</span></label><textarea id="f2-msg" name="message" placeholder="例：自社のSaaS（Web画面とAPI）&#10;今の見積もりは主要な画面だけ"></textarea></div>
+        <div class="fld"><label for="f2-msg">いまの状況<span class="opt">任意</span></label><textarea id="f2-msg" name="message" placeholder="例：自社のSaaS（Web画面とAPI）。&#10;今の見積もりは主要な画面だけ。&#10;同じ範囲で比べたい"></textarea></div>
         <button class="btn" type="submit" style="width:100%"><span class="lb">無料で見積もりを依頼する</span></button>
         <p class="form-err" hidden></p>
         <p class="form-pp">送信内容は<a href="https://issuehunt.jp/policy" target="_blank" rel="noopener">プライバシーポリシー</a>に<span class="nw">沿って取り扱います。</span></p>
