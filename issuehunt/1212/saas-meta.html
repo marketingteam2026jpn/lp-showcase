@@ -258,7 +258,7 @@ html{scroll-padding-top:72px}
 /* 同じ地の色の段が続くときは罫線で区切り、上の余白を詰める（実例の段を外した版など） */
 .sec.bg+.sec.bg,.sec:not(.bg)+.sec:not(.bg){border-top:1px solid var(--rule);padding-top:56px}
 
-/* ここからこのLPだけ。見た目の手本はブロードバンドセキュリティ（12/11 夜 瀧場さん。手本は見た目だけで、構成は当方のLPの型）。
+/* ここからこのLPだけ。見た目の手本はブロードバンドセキュリティ（手本は見た目だけで、構成は当方のLPの型）。
    ゴシックだけ。文字は墨、面は白と薄い灰青、ボタン・ラベルは青、見出しの印だけ赤。黒はヘッダーの箱と最初の画面の帯だけ */
 :root{--blue:#1B5FAA;--blue-d:#154C8A;--navy:#1E3250;--box:#2B2B2B;--bar:#D2373C;--ink:#262626;--gray:#59626D;--rule:#D3DAE2;--sub:#F3F5F8;--sub-2:#E8EDF3;--pale:#EAF2FA;
   --main:#1E3250;--main-2:#1B5FAA;--accent:#1B5FAA;--accent-hover:#154C8A;--warn:#C8323A}
@@ -1340,7 +1340,7 @@ p,li,dd,blockquote,.faq .a{text-wrap:pretty}
 
 <div class="fix-cta"><a class="btn" href="#form"><span class="lb">脆弱性診断について無料で相談する</span></a></div>
 <script>
-/* 送信：叶見さんの版と同じ仕組み（biz-dev.net に置いたときだけ HubSpot へ送る。送る項目も同じ）
+/* 送信：既存LPと同じ仕組み（biz-dev.net に置いたときだけ HubSpot へ送る。送る項目も同じ）
    HS_FORM は LP ごとに build.py が差し込む。空のときは送らずに止まる */
 (function(){
   var HS_PORTAL='22268546', HS_FORM='';

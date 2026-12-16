@@ -258,7 +258,7 @@ html{scroll-padding-top:72px}
 /* 同じ地の色の段が続くときは罫線で区切り、上の余白を詰める（実例の段を外した版など） */
 .sec.bg+.sec.bg,.sec:not(.bg)+.sec:not(.bg){border-top:1px solid var(--rule);padding-top:56px}
 
-/* ここからこのLPだけ。見た目は SaaS Meta 版（saas-meta-trust）と同じ型にそろえる（12/12 瀧場さん「SaaS Metaのデザインレベルに追い付いてください」）。
+/* ここからこのLPだけ。見た目は SaaS Meta 版（saas-meta-trust）と同じ型にそろえる。
    手本はブロードバンドセキュリティ。ゴシックだけ、文字は墨、面は白と薄い灰青、ボタン・ラベルは青、見出しの印だけ赤。
    SaaS Meta 版で黒の所（ヘッダーの箱・最初の画面の帯）は、このLPでは紺（白基調・紺の決まり） */
 :root{--blue:#1B5FAA;--blue-d:#154C8A;--navy:#1E3250;--bar:#D2373C;--ink:#262626;--gray:#59626D;--rule:#D3DAE2;--sub:#F3F5F8;--sub-2:#E8EDF3;--pale:#EAF2FA;
@@ -923,7 +923,7 @@ h1,h2,h3,h4{color:var(--ink)}
 
 <div class="fix-cta"><a class="btn" href="#form"><span class="lb">脆弱性診断の資料を無料で受け取る</span></a></div>
 <script>
-/* 送信：叶見さんの版と同じ仕組み（biz-dev.net に置いたときだけ HubSpot へ送る。送る項目も同じ）
+/* 送信：既存LPと同じ仕組み（biz-dev.net に置いたときだけ HubSpot へ送る。送る項目も同じ）
    HS_FORM は LP ごとに build.py が差し込む。空のときは送らずに止まる */
 (function(){
   var HS_PORTAL='22268546', HS_FORM='';
