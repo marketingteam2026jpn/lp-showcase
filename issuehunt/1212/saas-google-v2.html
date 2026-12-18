@@ -956,6 +956,28 @@ p,li,dd,blockquote,.faq .a{text-wrap:pretty}
   .md .logos span,.logos.media span{grid-column:span 2}
   .md .logos span:nth-child(n+4),.logos.media span:nth-child(n+4){grid-column:span 3}
 }
+
+/* 12/18 料金：フォーカス診断（提案資料 12/10版 p10）。フルスコープ診断は載せない（先方FB） */
+.focus{max-width:760px;margin:22px auto 0;border:1px solid var(--rule);border-top:4px solid var(--main);background:#fff}
+.fc-head{background:#eef3fa;padding:14px 20px;text-align:center}
+.fc-for{margin:0;font-size:14px;color:var(--gray);letter-spacing:.04em}
+.fc-name{margin:2px 0 0;font-size:24px;font-weight:700;color:var(--main)}
+.fc-body{display:grid;grid-template-columns:220px 1fr;gap:24px;align-items:center;padding:22px 28px}
+.fc-price{margin:0;text-align:center;color:var(--main);font-weight:700;line-height:1}
+.fc-price em{font-style:normal;font-size:64px}
+.fc-price i{font-style:normal;font-size:24px;margin-left:2px}
+.fc-price small{display:block;margin-top:8px;font-size:14px;color:var(--gray);font-weight:500}
+.fc-dl{margin:0}
+.fc-dl div{display:grid;grid-template-columns:7.5em 1fr;gap:12px;padding:9px 0;border-bottom:1px dotted var(--rule)}
+.fc-dl div:last-child{border-bottom:0}
+.fc-dl dt{font-weight:700;font-size:15px}
+.fc-dl dd{margin:0;font-size:15px;line-height:1.6}
+@media (max-width:767px){
+  .fc-body{grid-template-columns:1fr;gap:10px;padding:18px 16px}
+  .fc-price em{font-size:52px}
+  .fc-dl div{grid-template-columns:6.5em 1fr;gap:8px}
+  .fc-dl dt,.fc-dl dd{font-size:14.5px}
+}
 </style>
 </head>
 <body>
@@ -1044,33 +1066,39 @@ p,li,dd,blockquote,.faq .a{text-wrap:pretty}
     <table class="cmp2">
       <thead><tr><th class="c0"></th><th class="g">一般的な手動の診断</th><th class="i">IssueHuntの脆弱性診断</th></tr></thead>
       <tbody>
-        <tr><th>費用の目安</th><td class="g" data-h="一般的な手動の診断">年2回の診断で<span class="nw">600万〜1,000万円</span>（定価の参考例<sup>※</sup>）</td><td class="i" data-h="IssueHuntの脆弱性診断">年2回の診断で<b class="pr">330万円</b>（Starter・税別）。単発は<b class="pr">80万円</b>から</td></tr>
+        <tr><th>費用の目安</th><td class="g" data-h="一般的な手動の診断">画面やAPIの数で見積もり、範囲を広げるほど高くなる</td><td class="i" data-h="IssueHuntの脆弱性診断">フォーカス診断は1回<b class="pr">100万円</b>（税別）。年間の複数回は割引あり</td></tr>
         <tr><th>診断の範囲</th><td class="g" data-h="一般的な手動の診断">エンドポイントの数で見積もり、予算に合わせて絞ることが多い</td><td class="i" data-h="IssueHuntの脆弱性診断">AIが洗い出した一覧をもとに範囲を決める。同じ予算で、外していた画面まで入れやすい</td></tr>
         <tr><th>対象の準備</th><td class="g" data-h="一般的な手動の診断">診断する対象を事前に選び、一覧にまとめる</td><td class="i" data-h="IssueHuntの脆弱性診断">ソースコードからAIが対象を洗い出し、チェックを入れるだけ</td></tr>
         <tr><th>検査の広さ</th><td class="g" data-h="一般的な手動の診断">診断員の工数に合わせて、見る所を絞る</td><td class="i" data-h="IssueHuntの脆弱性診断">AIで範囲全体を検査し、認可や業務の流れは診断員が手で確かめる</td></tr>
         <tr><th>報告書の中身</th><td class="g" data-h="一般的な手動の診断">診断の結果をPDFで納品。何をどう検査したかは見えにくい</td><td class="i" data-h="IssueHuntの脆弱性診断">診断した対象・攻撃のシナリオ・見つからなかったことまで、報告書とダッシュボードで開示する</td></tr>
       </tbody>
     </table>
-    <p class="note cmp2-note">※一般的な手動の診断の欄は、当社が考える従来の診断の進め方をまとめたものです。費用の参考例は、IssueHuntの提案資料に記載の「他社定価ご参考」（年間2回プラン・エンドポイント100まで）の値で、対象範囲・条件により異なります。</p>
+    <p class="note cmp2-note">※一般的な手動の診断の欄は、当社が考える従来の診断の進め方をまとめたものです。</p>
     <div class="mid-cta" id="mid-cta1" data-hide-fix><p><span class="nw">今のお見積もりと同じ範囲での比較も、</span><span class="nw">無料でご相談いただけます。</span></p><a class="btn" href="#form"><span class="lb">無料で見積もりを依頼する</span></a></div>
   </div>
 </section>
 <section class="sec bg" id="price">
   <div class="wrap">
     <h2 class="h-bar"><span class="nw">料金（税別）</span></h2>
-    <p class="lead-rule"><span><span class="nw">エンドポイント（画面・APIの数）で決まる、</span><span class="nw">分かりやすい料金です。</span></span></p>
-    <p class="price-ttl">単発診断プラン<small>AI×診断員の手動診断・診断1回</small></p>
-    <ul class="price">
-      <li><p class="pl-n">小規模</p><p class="pl-v"><em>80</em><i>万円</i></p><p class="pl-ep">エンドポイント<b>30</b>まで</p></li>
-      <li><p class="pl-n">中規模</p><p class="pl-v"><em>200</em><i>万円</i></p><p class="pl-ep">エンドポイント<b>100</b>まで</p></li>
-      <li><p class="pl-n">大規模</p><p class="pl-v tx">個別見積もり</p><p class="pl-ep">エンドポイント数はご相談</p></li>
-    </ul>
+    <p class="lead-rule"><span><span class="nw">まずはリスクの高いところから。</span><span class="nw">診断1回の料金です。</span></span></p>
+    <div class="focus">
+      <div class="fc-head"><p class="fc-for">＼とりあえず診断したいお客様向け／</p><p class="fc-name">フォーカス診断</p></div>
+      <div class="fc-body">
+        <p class="fc-price"><em>100</em><i>万円</i><small>（税別）</small></p>
+        <dl class="fc-dl">
+          <div><dt>対象の選び方</dt><dd>IssueHuntの専門家が選定</dd></div>
+          <div><dt>診断の深さ</dt><dd><span class="nw">認証・認可や権限の不備など、</span><span class="nw">リスクの高い対象を中心に診断</span></dd></div>
+          <div><dt>レポジトリ</dt><dd>3つまで無料（超える場合は追加料金）</dd></div>
+        </dl>
+      </div>
+    </div>
     <ul class="price-notes">
       <li>再診断（オプション）：診断料金の20%。検知された脆弱性のみを対象に、1か月以内に実施</li>
-      <li>対象は1FQDN・分析対象は3レポジトリまで（超える場合は追加料金）。GraphQLは個別見積もり</li>
+      <li>診断の対象は1アプリケーションごと（例：example.com・admin.example.com・api.example.com で1アプリケーション）。GraphQLは個別見積もり</li>
+      <li>Gunshipのダッシュボードは1年間無料で閲覧できます</li>
     </ul>
     <div class="price-more">
-      <div><p class="pm-h">年間の複数回診断プラン</p><p>初期費用10万円。年2回330万円（エンドポイント100まで／回）〜。再診断は1か月以内に1回無償。<span class="nw">他社定価の参考例：600万〜1,000万円</span></p></div>
+      <div><p class="pm-h">年間の複数回診断</p><p>年に複数回の診断をご希望の場合は、割引を適用します。</p></div>
       <div><p class="pm-h">AI自動診断（Gunship）</p><p>調査費用1万円／レポジトリ＋診断費用5,000円／エンドポイント。最低料金・継続課金なし。</p></div>
     </div>
     <div class="mid-cta" data-hide-fix><p><span class="nw">画面やAPIの数が分かれば、</span><span class="nw">その場で目安をお伝えできます。</span></p><a class="btn" href="#form"><span class="lb">無料で見積もりを依頼する</span></a></div>
@@ -1248,9 +1276,9 @@ p,li,dd,blockquote,.faq .a{text-wrap:pretty}
 /* 確認用：メインコピー10案の切替。URLに ?copy=1〜10 を付ける（本番では消す） */
 (function(){
   var C=[
-    {k:'費用の差',f:'年次の脆弱性診断の、依頼先を見直している方へ',h:'脆弱性診断、<br><span class="q">他社定価の約半額</span>で。',t:'年2回330万円〜（他社定価の参考例 600万〜1,000万円）',s:'精度はそのまま、費用を抑えて。AIが対象を洗い出し、診断員が手で確かめます。'},
+    {k:'費用の差',f:'年次の脆弱性診断の、依頼先を見直している方へ',h:'脆弱性診断を、<br><span class="q">相場より格安</span>に。',t:'フォーカス診断 1回100万円（税別）',s:'精度はそのまま、費用を抑えて。AIが対象を洗い出し、診断員が手で確かめます。'},
     {k:'範囲（現行）',f:'年次の脆弱性診断の、依頼先を見直している方へ',h:'見積もりで削った画面も、<br><span class="q">まとめて</span>診断。',t:'フロンティアAI×診断員による高精度な脆弱性診断',s:'費用は相場対比で格安※。予算の都合で外していた画面やAPIまで、診断の範囲に入れやすくなります。'},
-    {k:'価格の明示',f:'SaaSの脆弱性診断の、費用を調べている方へ',h:'エンドポイント30まで、<br><span class="q">80万円</span>から。',t:'AI×診断員の手動診断・料金は画面とAPIの数で決まります',s:'中規模（100まで）は200万円。画面やAPIの数が分かれば、その場で目安をお伝えします。'},
+    {k:'価格の明示',f:'SaaSの脆弱性診断の、費用を調べている方へ',h:'リスクの高いところから、<br><span class="q">1回100万円</span>で。',t:'AI×診断員のフォーカス診断（税別）',s:'認証・認可や権限の不備など、狙われやすいところを専門家が選んで診断します。年間の複数回は割引があります。'},
     {k:'準備の手間',f:'診断前の対象リスト作りに、時間を取られている方へ',h:'診断対象の一覧、<br><span class="q">作らなくていい</span>。',t:'ソースコードからAIが画面・API・権限を洗い出します',s:'貴社はダッシュボードでチェックを入れるだけ。エクセルでのやり取りはいりません。'},
     {k:'具体的なリスク',f:'人事・経理・請求のSaaSを開発している方へ',h:'他社の給与明細が、<br><span class="q">見えて</span>いませんか。',t:'権限の抜け（IDOR・権限昇格）を、診断員が手で確かめます',s:'ツールでは見つけにくい認可の抜けと業務の流れを、AIで広く調べたうえで診断員が精査します。'},
     {k:'報告書の根拠',f:'「指摘なし」の報告書に、不安が残る方へ',h:'「指摘なし」の<span class="q">根拠</span>まで、<br>報告書に。',t:'診断した対象・試した攻撃・見つからなかったことまで開示',s:'何を、どう調べたかが分かるので、お取引先や監査への説明にそのまま使えます。'},
