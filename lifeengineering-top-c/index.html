@@ -38,8 +38,10 @@ header.site a.read{font-size:15px;font-weight:700;color:var(--navy);border-botto
 .form label{font-weight:700;font-size:15px;display:block;margin-bottom:6px}
 .form input{width:100%;height:56px;border:2px solid #93a5b1;border-radius:8px;padding:0 14px;font-size:17px;font-family:inherit;margin-bottom:12px}
 .form p{font-size:14px;color:var(--sub);margin-top:10px;line-height:1.7}
-.hero-photo{border-radius:12px;aspect-ratio:4/3;object-position:50% 22%;object-fit:cover;width:100%;margin-top:20px}
-.guide{display:grid;grid-template-columns:52px 1fr;gap:12px;align-items:center;margin-top:16px;font-size:14px;line-height:1.6;color:var(--sub)}
+.hp{margin-top:20px}
+.hp figcaption{font-size:13px;color:var(--sub);margin-top:6px;text-align:right}
+.hero-photo{border-radius:12px;aspect-ratio:4/3;object-position:50% 22%;object-fit:cover;width:100%}
+.guide{display:grid;grid-template-columns:52px 1fr;gap:12px;align-items:center;margin-top:20px;padding-top:18px;border-top:1px solid var(--line);font-size:14px;line-height:1.6;color:var(--sub)}
 .guide b{color:var(--ink);font-size:16px}
 .guide .av{width:52px;height:52px;border-radius:50%;border:2px dashed #93a5b1;display:grid;place-items:center;font-size:11px;background:#fff}
 .enter{padding:36px 0 44px;border-bottom:1px solid var(--line)}
@@ -86,6 +88,9 @@ h2{font-size:25px;line-height:1.5;font-weight:900}
 .evgrid a{display:block;background:#fff;border-radius:10px;padding:16px 18px;border:1px solid var(--line)}
 .evgrid .q{display:block;font-size:14px;font-weight:700;color:var(--cta);line-height:1.5}
 .evgrid .t{font-weight:700;line-height:1.6}
+.evlinks{list-style:none;margin-top:14px;border-top:1px solid var(--line)}
+.evlinks a{display:block;padding:13px 2px;border-bottom:1px solid var(--line);line-height:1.65;font-weight:700}
+.evlinks b{color:var(--cta);font-size:14px}
 .safe{border:2px solid var(--line);border-radius:12px;padding:20px;margin-top:20px}
 .safe li{margin-left:1.2em;line-height:1.75;font-size:16px}
 .safe p{font-size:15px;color:var(--sub);margin-top:10px}
@@ -110,7 +115,8 @@ footer .mock{margin-top:20px;font-size:13px;color:#9db0bd;border-top:1px solid #
  header.site a.read{display:none}
  .hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center;padding-top:48px;padding-bottom:52px}
  .hero h1{font-size:44px}
- .hero-photo{margin-top:0;aspect-ratio:4/5;max-height:560px}
+ .hp{margin-top:0}
+ .hero-photo{aspect-ratio:4/5;max-height:540px}
  h2{font-size:32px}
  .whocol{margin-top:0}
  .enter .row{grid-template-columns:repeat(4,1fr)}
@@ -149,9 +155,11 @@ footer .mock{margin-top:20px;font-size:13px;color:#9db0bd;border-top:1px solid #
    <button class="btn" type="submit">無料で受け取る <span class="arrow">▶</span></button>
    <p>登録後すぐに1日目が届きます。配信はいつでも止められます。</p>
   </form>
-  <div class="guide"><span class="av">写真</span><span>案内　<b>吉河 幸祈富</b>（瞑想塾 塾長）<br>「人生工学」監修・著書『人生工学』『5色の幸せ』</span></div>
  </div>
- <img class="hero-photo" src="lifeengineering-top-listen.jpg" alt="居間の床に座り、イヤホンで音声を聞きながら目を閉じる男性" width="1122" height="1402">
+ <figure class="hp">
+  <img class="hero-photo" src="lifeengineering-top-listen.jpg" alt="居間の床に座り、イヤホンで音声を聞きながら目を閉じる男性" width="1122" height="1402">
+  <figcaption>音声を聞いているところ（イメージ）</figcaption>
+ </figure>
 </div></div>
 
 <section class="enter"><div class="wrap">
@@ -177,7 +185,6 @@ footer .mock{margin-top:20px;font-size:13px;color:#9db0bd;border-top:1px solid #
    <li><span class="d">6日目</span><span class="t">寝る前に横になって行う</span><span class="m">5<small>分</small></span></li>
    <li class="last"><span class="d">7日目</span><span class="t">ふり返り、座る時間帯を決める</span><span class="m">7<small>分</small></span></li>
   </ol>
-  <div class="goal">7日目のゴール：「いつ・どこで・何を手がかりに座るか」を1文で決める<span>気分や体の変化を約束するものではありません。続けるための型を作る7日間です。</span></div>
  </div>
  <div class="fit whocol">
   <h2>こんな方に向けています</h2>
@@ -186,7 +193,8 @@ footer .mock{margin-top:20px;font-size:13px;color:#9db0bd;border-top:1px solid #
    <li>やり方が多くて、どれからか迷う</li>
    <li>長い時間は取れないが、数分なら座れる</li>
   </ul>
-  <p class="fitnote">案内は、瞑想塾 塾長の吉河 幸祈富です。</p>
+  <div class="goal">7日目のゴール：「いつ・どこで・何を手がかりに座るか」を1文で決める<span>気分や体の変化を約束するものではありません。続けるための型を作る7日間です。</span></div>
+  <div class="guide"><span class="av">写真</span><span>案内　<b>吉河 幸祈富</b>（瞑想塾 塾長）<br>「人生工学」監修・著書『人生工学』『5色の幸せ』</span></div>
  </div>
 </div></section>
 
@@ -197,10 +205,12 @@ footer .mock{margin-top:20px;font-size:13px;color:#9db0bd;border-top:1px solid #
   <a href="https://lifeengineering.jp/meditation/meditation-benefits/"><span class="q">本当に効果はある？</span><span class="t">瞑想の効果11項目｜脳科学の研究で分かっていることと誤解を根拠別に整理</span></a>
   <a href="https://lifeengineering.jp/meditation/meditation-5min/"><span class="q">数分で意味はある？</span><span class="t">5分瞑想のやり方と効果｜短時間でも脳が変わる理由</span></a>
   <a href="https://lifeengineering.jp/meditation/meditation-cant-focus/"><span class="q">集中できなかったら？</span><span class="t">瞑想ができない・集中できない原因と対処法｜脳の仕組みから解説</span></a>
-  <a href="https://lifeengineering.jp/meditation/meditation-no-effect/"><span class="q">効いている気がしない</span><span class="t">瞑想の効果がないと感じる理由｜やり方・期間・期待値の3つのズレ</span></a>
-  <a href="https://lifeengineering.jp/meditation/mindfulness-risks/"><span class="q">危なくない？</span><span class="t">マインドフルネスは「やばい」？危険性・副作用と安全に行う条件を研究で整理</span></a>
-  <a href="https://lifeengineering.jp/meditation/law-of-attraction-meditation/"><span class="q">引き寄せから来た方へ</span><span class="t">引き寄せ瞑想のやり方｜願いを行動につなげる注意と脳の使い方</span></a>
  </div>
+ <ul class="evlinks">
+  <li><a href="https://lifeengineering.jp/meditation/meditation-no-effect/"><b>効いている気がしない</b>　瞑想の効果がないと感じる理由｜やり方・期間・期待値の3つのズレ</a></li>
+  <li><a href="https://lifeengineering.jp/meditation/mindfulness-risks/"><b>危なくない？</b>　マインドフルネスは「やばい」？危険性・副作用と安全に行う条件を研究で整理</a></li>
+  <li><a href="https://lifeengineering.jp/meditation/law-of-attraction-meditation/"><b>引き寄せから来た方へ</b>　引き寄せ瞑想のやり方｜願いを行動につなげる注意と脳の使い方</a></li>
+ </ul>
  <div class="themes">
   <a href="https://lifeengineering.jp/category/meditation/">瞑想 116本</a>
   <a href="https://lifeengineering.jp/category/goal-achievement/">引き寄せ・願望実現 8本</a>
