@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>人生工学｜瞑想と心のしくみを、研究と原典で確かめるメディア（トップ案B）</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1c1c1a;--sub:#55554f;--line:#d8d5cc;--paper:#f6f3ec;--green:#1f6b57;--green-d:#164e40}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN",sans-serif;color:var(--ink);background:#fff;font-size:17px;line-height:1.85;padding-bottom:76px;-webkit-text-size-adjust:100%}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.serif{font-family:"Noto Serif JP","Hiragino Mincho ProN",serif}
+.top{text-align:center;padding:18px 0 12px;border-bottom:3px double var(--ink)}
+.logo{font-family:"Noto Serif JP",serif;font-weight:700;font-size:30px;letter-spacing:.2em;line-height:1.3}
+.tagline{font-size:14px;color:var(--sub);margin-top:4px;line-height:1.6}
+.gnav{border-bottom:1px solid var(--line);overflow-x:auto;white-space:nowrap;-webkit-overflow-scrolling:touch}
+.gnav .wrap{display:flex;gap:22px;justify-content:flex-start}
+.gnav a{display:inline-block;padding:12px 0;font-weight:700;font-size:15px}
+.gnav a.reg{color:var(--green)}
+.kicker{display:inline-block;font-size:14px;font-weight:700;color:#fff;background:var(--ink);padding:1px 12px;letter-spacing:.1em}
+.lead-story{padding:22px 0 8px}
+.lead-story img{aspect-ratio:3/2;object-fit:cover;width:100%}
+.lead-story h1{font-family:"Noto Serif JP",serif;font-weight:700;font-size:30px;line-height:1.45;margin:14px 0 8px}
+.lead-story .dek{color:var(--sub)}
+.series{list-style:none;margin-top:16px;border-top:1px solid var(--ink)}
+.series a{display:grid;grid-template-columns:5.2em 1fr;gap:12px;padding:13px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.series .w{font-family:"Noto Serif JP",serif;font-weight:700;font-size:19px;line-height:1.4}
+.series .s{font-size:15px;line-height:1.6;color:var(--sub)}
+.textlink{display:inline-block;margin-top:14px;font-weight:700;border-bottom:2px solid var(--ink)}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;background:var(--green);color:#fff;font-weight:700;border-radius:6px;min-height:60px;padding:12px 22px;font-size:18px;line-height:1.4;box-shadow:0 3px 0 var(--green-d);border:0;width:100%;font-family:inherit;cursor:pointer}
+.btn:hover{background:var(--green-d)}
+.btn .arrow{font-size:14px}
+.regbox{background:var(--paper);border:1px solid var(--line);border-top:5px solid var(--green);padding:22px 20px;margin:26px 0 0}
+.regbox .free{font-size:14px;font-weight:700;color:var(--green)}
+.regbox h2{font-size:23px;line-height:1.45;margin:2px 0 10px;font-weight:700}
+.regbox ul{list-style:none;margin-bottom:16px;font-size:16px}
+.regbox li{padding-left:1.2em;text-indent:-1.2em;line-height:1.7}
+.regbox li::before{content:"・"}
+.regbox input{width:100%;height:54px;border:2px solid #a9a698;border-radius:6px;padding:0 14px;font-size:17px;font-family:inherit;margin-bottom:10px;background:#fff}
+.regbox label{font-size:15px;font-weight:700;display:block;margin-bottom:4px}
+.regbox .n{font-size:14px;color:var(--sub);margin-top:10px;line-height:1.7}
+section{padding:44px 0;border-top:1px solid var(--line)}
+.sec-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-bottom:2px solid var(--ink);padding-bottom:8px;margin-bottom:6px}
+.sec-h h2{font-family:"Noto Serif JP",serif;font-size:24px;font-weight:700;line-height:1.4}
+.sec-h a{font-size:15px;font-weight:700;white-space:nowrap}
+.rank{list-style:none;counter-reset:r}
+.rank a{display:grid;grid-template-columns:44px 1fr;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);align-items:start}
+.rank a::before{counter-increment:r;content:counter(r);font-family:"Noto Serif JP",serif;font-weight:700;font-size:30px;line-height:1.1;color:var(--green);text-align:center}
+.rank .c,.cat{font-size:13px;font-weight:700;color:var(--green);display:block;line-height:1.5}
+.rank .t{font-weight:700;line-height:1.6}
+.feature2{display:grid;gap:18px;margin-top:16px}
+.feature2 img{aspect-ratio:3/2;object-fit:cover;width:100%}
+.feature2 h3{font-family:"Noto Serif JP",serif;font-size:24px;line-height:1.5}
+.feature2 p{color:var(--sub);margin-top:6px}
+.plain{list-style:none;margin-top:10px}
+.plain a{display:block;padding:12px 0;border-bottom:1px solid var(--line);font-weight:700;line-height:1.6}
+.shelves{display:grid;gap:30px;margin-top:16px}
+.shelf h3{font-size:19px;border-left:5px solid var(--green);padding-left:10px;line-height:1.4;display:flex;justify-content:space-between;align-items:baseline}
+.shelf h3 span{font-size:14px;color:var(--sub);font-weight:500}
+.shelf .plain a{font-weight:500;font-size:16px}
+.shelf .all{font-size:15px;font-weight:700;color:var(--green);display:inline-block;margin-top:10px}
+.news{list-style:none}
+.news a{display:block;padding:13px 0;border-bottom:1px solid var(--line);line-height:1.65}
+.news .d{font-size:14px;color:var(--sub);margin-right:8px}
+.policy{background:var(--paper);border-top:0}
+.policy .in{display:grid;gap:26px}
+.policy ol{list-style:none;counter-reset:p;display:grid;gap:14px;margin-top:14px}
+.policy li{counter-increment:p;display:grid;grid-template-columns:40px 1fr;gap:10px;font-weight:700;line-height:1.6}
+.policy li::before{content:counter(p);font-family:"Noto Serif JP",serif;font-size:26px;line-height:1.2;color:var(--green);border-top:2px solid var(--green);text-align:center}
+.policy li span{display:block;font-weight:400;font-size:15px;color:var(--sub)}
+.ed{display:grid;grid-template-columns:96px 1fr;gap:16px;align-items:start;background:#fff;border:1px solid var(--line);padding:18px}
+.ph{background:#eceae2;border:2px dashed #a9a698;aspect-ratio:1/1;display:grid;place-items:center;text-align:center;font-size:12px;color:var(--sub);line-height:1.4;padding:4px}
+.ed b{font-size:19px}
+.ed p{font-size:15px;line-height:1.7;margin-top:4px;color:var(--sub)}
+.side-links{display:grid;gap:12px;margin-top:16px}
+.side-links a{display:block;border:1px solid var(--ink);padding:16px 18px;font-weight:700;line-height:1.5}
+.side-links a span{display:block;font-weight:400;font-size:15px;color:var(--sub)}
+footer{background:var(--ink);color:#e6e3da;padding:34px 0 28px;font-size:15px}
+footer .fl{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:12px}
+footer .mock{margin-top:20px;font-size:13px;color:#aaa79c;border-top:1px solid #44443f;padding-top:14px}
+.sticky{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:8px 12px;z-index:10;box-shadow:0 -4px 14px rgba(0,0,0,.08)}
+.sticky .btn{min-height:56px;font-size:17px}
+.pc-only{display:none}
+@media(min-width:900px){
+ body{font-size:18px;padding-bottom:0}
+ .logo{font-size:40px}
+ .tagline{font-size:15px}
+ .gnav .wrap{justify-content:center;gap:38px}
+ .gnav a{font-size:16px}
+ .grid-top{display:grid;grid-template-columns:1fr 340px;gap:44px;align-items:start}
+ .lead-story{padding-top:32px}
+ .lead-in{display:grid;grid-template-columns:1.1fr 1fr;gap:28px;align-items:start}
+ .lead-story h1{font-size:36px;margin-top:10px}
+ .side{padding-top:32px;position:sticky;top:16px}
+ .regbox{margin-top:0}
+ .sp-only{display:none}
+ .pc-only{display:block}
+ .cols{display:grid;grid-template-columns:1fr 1fr;gap:56px}
+ .feature2{grid-template-columns:1fr 1fr;gap:36px;align-items:center}
+ .shelves{grid-template-columns:repeat(4,1fr);gap:28px}
+ .policy .in{grid-template-columns:1.2fr 1fr;gap:56px;align-items:start}
+ .side-links{grid-template-columns:1fr 1fr}
+ .sticky{display:none}
+ section{padding:60px 0}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap">
+ <a class="logo" href="https://lifeengineering.jp/">人生工学</a>
+ <p class="tagline">瞑想と心のしくみを、研究と原典で確かめるメディア　監修 吉河 幸祈富</p>
+</div></div>
+<nav class="gnav"><div class="wrap">
+ <a href="https://lifeengineering.jp/category/meditation/">瞑想</a>
+ <a href="https://lifeengineering.jp/category/goal-achievement/">引き寄せ・願望実現</a>
+ <a href="https://lifeengineering.jp/category/psychology/">心理学・潜在意識</a>
+ <a href="https://lifeengineering.jp/category/spirituality/">チャクラ</a>
+ <a href="https://lifeengineering.jp/category/stress/">ストレス</a>
+ <a href="https://lifeengineering.jp/category/guide/">本・お寺</a>
+ <a class="reg" href="#register">無料の7日間音声</a>
+</div></nav>
+
+<div class="wrap grid-top">
+ <main>
+  <article class="lead-story">
+   <span class="kicker">特集</span>
+   <div class="lead-in">
+    <div>
+     <h1>ふだんの言葉を、<br>原文で読む。</h1>
+     <p class="dek">「油断」も「工夫」も、もとは仏教や禅の言葉。辞典と経典に当たって、意味と由来を確かめる連載です。</p>
+    </div>
+    <img src="lifeengineering-top-old-book.jpg" alt="机の上に開かれた和綴じの本と眼鏡" width="1536" height="1024">
+   </div>
+   <ul class="series">
+    <li><a href="https://lifeengineering.jp/meditation/nichinichi-kore-kojitsu/"><span class="w">日日是好日</span><span class="s">出典の『碧巌録』と雲門の問いを原文で確かめる</span></a></li>
+    <li><a href="https://lifeengineering.jp/meditation/yudan/"><span class="w">油断</span><span class="s">涅槃経の油鉢の話と、注意がそれる心の研究</span></a></li>
+    <li><a href="https://lifeengineering.jp/meditation/taru-wo-shiru/"><span class="w">足るを知る</span><span class="s">『老子』と仏教の「知足」。我慢・あきらめとの違い</span></a></li>
+    <li><a href="https://lifeengineering.jp/meditation/shogyo-mujo/"><span class="w">諸行無常</span><span class="s">雪山偈・三法印・平家物語とのつながり</span></a></li>
+   </ul>
+   <a class="textlink" href="https://lifeengineering.jp/category/meditation/">この連載をもっと読む</a>
+  </article>
+ </main>
+ <aside class="side" id="register">
+  <form class="regbox" onsubmit="return false">
+   <p class="free">無料・メールで届く</p>
+   <h2>はじめての7日間<br>瞑想音声</h2>
+   <ul><li>1日3分から。音声7本（合計33分）</li><li>1日1行の記録シートつき</li></ul>
+   <label for="em">メールアドレス</label>
+   <input id="em" type="email" placeholder="例）name@example.com" autocomplete="email">
+   <button class="btn" type="submit">無料で受け取る <span class="arrow">▶</span></button>
+   <p class="n">配信はいつでも止められます。通院中・妊娠中の方は、始める前に医師にご相談ください。</p>
+  </form>
+ </aside>
+</div>
+
+<div class="wrap" style="margin-top:44px">
+<section><div class="cols">
+ <div>
+  <div class="sec-h"><h2>よく読まれている記事</h2></div>
+  <ol class="rank">
+   <li><a href="https://lifeengineering.jp/meditation/jitomyo/"><span><span class="c">瞑想</span><span class="t">自灯明とは？意味をブッダ晩年の経典で確かめる</span></span></a></li>
+   <li><a href="https://lifeengineering.jp/goal-achievement/wishes-come-true-science/"><span><span class="c">願望実現</span><span class="t">願いを叶える方法を科学で解説｜思い描くだけで叶わない理由とWOOP</span></span></a></li>
+   <li><a href="https://lifeengineering.jp/meditation/breathing-meditation/"><span><span class="c">瞑想</span><span class="t">呼吸瞑想のやり方｜呼吸に意識を向けるだけで脳が静まる仕組み</span></span></a></li>
+   <li><a href="https://lifeengineering.jp/stress/brain-fatigue/"><span><span class="c">ストレス</span><span class="t">脳疲労を回復させる方法｜寝てもとれない頭の疲れを朝・昼・夜でリセット</span></span></a></li>
+   <li><a href="https://lifeengineering.jp/stress/overthinking/"><span><span class="c">ストレス</span><span class="t">考えすぎをやめる方法｜考えすぎる脳の原因と、やさしく静める瞑想</span></span></a></li>
+  </ol>
+ </div>
+ <div style="margin-top:40px" class="newcol">
+  <div class="sec-h"><h2>新しい記事</h2><a href="https://lifeengineering.jp/sitemap/">一覧へ</a></div>
+  <ul class="news">
+   <li><a href="https://lifeengineering.jp/meditation/kido-airaku/"><span class="d">12月1日</span>喜怒哀楽とは？意味と読み方、由来とされる『中庸』と、仏教の書物の「喜怒哀楽」を原文で読む</a></li>
+   <li><a href="https://lifeengineering.jp/meditation/tanto-chokunyu/"><span class="d">12月1日</span>単刀直入とは？意味と由来、禅の書物の「単刀直入」と、言う時を選ぶ経典を原文で読む</a></li>
+   <li><a href="https://lifeengineering.jp/meditation/ryuto-dabi/"><span class="d">12月1日</span>竜頭蛇尾とは？意味と由来、『碧巌録』の「龍頭蛇尾」と、経典の「心材」のたとえを原文で読む</a></li>
+   <li><a href="https://lifeengineering.jp/meditation/kokki/"><span class="d">11月30日</span>克己とは？意味と読み方、『論語』の「克己復礼」と法句経の「自勝」を原文で読む</a></li>
+  </ul>
+ </div>
+</div></section>
+
+<section>
+ <span class="kicker">特集</span>
+ <div class="feature2">
+  <img src="lifeengineering-top-engawa.jpg" alt="寺の縁側に置かれた坐蒲と庭" width="1536" height="1024" loading="lazy">
+  <div>
+   <h3>坐る。自宅で、お寺で。</h3>
+   <p>姿勢・呼吸・時間の基本から、はじめての坐禅会の選び方まで。</p>
+   <ul class="plain">
+    <li><a href="https://lifeengineering.jp/meditation/zazen-how-to/">坐禅のやり方｜自宅でできる姿勢・呼吸・時間の基本</a></li>
+    <li><a href="https://lifeengineering.jp/meditation/zen-breathing/">禅の呼吸法とは？数息観のやり方と数え方</a></li>
+    <li><a href="https://lifeengineering.jp/guide/retreats/zazen-experience/">坐禅体験ができるお寺の探し方｜初めての坐禅会の選び方と作法</a></li>
+   </ul>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="sec-h"><h2>テーマから読む</h2></div>
+ <div class="shelves">
+  <div class="shelf"><h3>瞑想 <span>116本</span></h3><ul class="plain">
+   <li><a href="https://lifeengineering.jp/meditation/meditation-how-to/">瞑想のやり方｜初心者が今日から5分で始める手順</a></li>
+   <li><a href="https://lifeengineering.jp/meditation/meditation-benefits/">瞑想の効果11項目｜研究で分かっていることと誤解</a></li>
+   <li><a href="https://lifeengineering.jp/meditation/meditation-cant-focus/">瞑想ができない・集中できない原因と対処法</a></li></ul>
+   <a class="all" href="https://lifeengineering.jp/category/meditation/">瞑想をすべて見る</a></div>
+  <div class="shelf"><h3>引き寄せ <span>8本</span></h3><ul class="plain">
+   <li><a href="https://lifeengineering.jp/goal-achievement/law-of-attraction/">引き寄せの法則とは？起源と科学的な評価</a></li>
+   <li><a href="https://lifeengineering.jp/goal-achievement/affirmation/">アファメーションとは？意味と由来、言葉の選び方</a></li>
+   <li><a href="https://lifeengineering.jp/goal-achievement/vision-board/">ビジョンボードとは？作り方と置き場所</a></li></ul>
+   <a class="all" href="https://lifeengineering.jp/category/goal-achievement/">願望実現をすべて見る</a></div>
+  <div class="shelf"><h3>心理学 <span>19本</span></h3><ul class="plain">
+   <li><a href="https://lifeengineering.jp/psychology/subconscious-mind/">潜在意識とは？心理学と脳科学でわかっていること</a></li>
+   <li><a href="https://lifeengineering.jp/psychology/self-compassion/">セルフコンパッションとは？3つの要素とやり方</a></li>
+   <li><a href="https://lifeengineering.jp/psychology/flow-state/">フロー状態とは？9つの特徴と入りやすい3つの条件</a></li></ul>
+   <a class="all" href="https://lifeengineering.jp/category/psychology/">心理学をすべて見る</a></div>
+  <div class="shelf"><h3>チャクラ <span>19本</span></h3><ul class="plain">
+   <li><a href="https://lifeengineering.jp/spirituality/what-is-chakra/">チャクラとは？7つの位置と意味、科学でわかっていること・いないこと</a></li>
+   <li><a href="https://lifeengineering.jp/meditation/chakra-meditation/">チャクラ瞑想のやり方｜7つのチャクラを順に整える手順</a></li>
+   <li><a href="https://lifeengineering.jp/chakra-check/">無料チャクラ診断｜14問・1分のセルフチェック</a></li></ul>
+   <a class="all" href="https://lifeengineering.jp/category/spirituality/">チャクラをすべて見る</a></div>
+ </div>
+</section>
+</div>
+
+<section class="policy"><div class="wrap in">
+ <div>
+  <div class="sec-h"><h2>この雑誌の書き方</h2></div>
+  <ol>
+   <li><div>分かっていること・いないことを分ける<span>研究の結果は、出典と限界を添えて書きます。</span></div></li>
+   <li><div>原文に当たる<span>経典・古典・辞典を開いて、意味と由来を確かめます。</span></div></li>
+   <li><div>今日できる手順で書く<span>何分、どの姿勢で、何をするかまで。</span></div></li>
+  </ol>
+ </div>
+ <div>
+  <div class="ed"><div class="ph">（写真を入れる）</div><div><b>吉河 幸祈富</b><p>監修。瞑想塾 塾長。著書に『人生工学』『5色の幸せ』。</p></div></div>
+  <div class="side-links" style="grid-template-columns:1fr">
+   <a href="https://marketingteam2026jpn.github.io/lp-showcase/meisoujuku/">瞑想塾の無料カウンセリング<span>塾長と1対1で、続け方を相談する</span></a>
+  </div>
+ </div>
+</div></section>
+
+<footer><div class="wrap">
+ <div class="logo" style="font-size:24px;color:#fff">人生工学</div>
+ <p style="margin-top:6px">運営・監修　吉河 幸祈富</p>
+ <div class="fl"><a href="https://lifeengineering.jp/company/">運営者情報</a><a href="https://lifeengineering.jp/kiyaku/">利用規約</a><a href="https://lifeengineering.jp/privacy/">個人情報の取り扱い</a><a href="https://lifeengineering.jp/contact/">お問い合わせ</a><a href="https://lifeengineering.jp/sitemap/">サイトマップ</a></div>
+ <p class="mock">これはトップページのデザイン案B（雑誌型）の見本です。登録フォームは動きません。記事のタイトルとリンクは公開中のもので、「よく読まれている記事」は今のトップの人気記事欄から取りました。</p>
+</div></footer>
+
+<div class="sticky"><a class="btn" href="#register">無料で7日間の瞑想音声を受け取る <span class="arrow">▶</span></a></div>
+</body>
+</html>
