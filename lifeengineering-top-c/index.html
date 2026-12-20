@@ -19,6 +19,7 @@ img{max-width:100%;height:auto;display:block}
 header.site .wrap{display:flex;align-items:center;justify-content:space-between;height:56px}
 .logo{font-weight:900;font-size:21px;letter-spacing:.08em}
 .logo small{font-weight:500;font-size:12px;color:var(--sub);margin-left:8px}
+nav.g{display:none}
 header.site a.read{font-size:15px;font-weight:700;color:var(--navy);border-bottom:2px solid var(--navy)}
 .btn{display:flex;align-items:center;justify-content:center;gap:8px;background:var(--cta);color:#fff;font-weight:700;border-radius:8px;min-height:62px;padding:12px 22px;font-size:19px;line-height:1.4;box-shadow:0 4px 0 var(--cta-d);border:0;width:100%;font-family:inherit;cursor:pointer}
 .btn:hover{background:var(--cta-d)}
@@ -38,6 +39,25 @@ header.site a.read{font-size:15px;font-weight:700;color:var(--navy);border-botto
 .form input{width:100%;height:56px;border:2px solid #93a5b1;border-radius:8px;padding:0 14px;font-size:17px;font-family:inherit;margin-bottom:12px}
 .form p{font-size:14px;color:var(--sub);margin-top:10px;line-height:1.7}
 .hero-photo{border-radius:12px;aspect-ratio:16/9;object-fit:cover;width:100%;margin-top:20px}
+.guide{display:grid;grid-template-columns:52px 1fr;gap:12px;align-items:center;margin-top:16px;font-size:14px;line-height:1.6;color:var(--sub)}
+.guide b{color:var(--ink);font-size:16px}
+.guide .av{width:52px;height:52px;border-radius:50%;border:2px dashed #93a5b1;display:grid;place-items:center;font-size:11px;background:#fff}
+.enter{padding:36px 0 44px;border-bottom:1px solid var(--line)}
+.enter h2{font-size:21px}
+.enter .row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.enter .row a{border:2px solid var(--line);border-radius:10px;padding:12px 14px;font-weight:900;line-height:1.45;font-size:17px}
+.enter .row a span{display:block;font-weight:500;font-size:13px;color:var(--sub)}
+.newlist{list-style:none;margin-top:16px;border-top:1px solid var(--line)}
+.newlist a{display:block;padding:13px 0;border-bottom:1px solid var(--line);line-height:1.65}
+.newlist .d{font-size:14px;color:var(--sub);margin-right:8px}
+.newlist .cg{font-size:13px;font-weight:700;color:var(--navy);border:1px solid var(--navy);border-radius:3px;padding:0 6px;margin-right:8px;white-space:nowrap}
+.cband{background:var(--sand);border-top:4px solid var(--navy)}
+.cband .in{display:grid;gap:18px}
+.cband h2 small{display:block;font-size:15px;color:var(--navy);font-weight:700}
+.cband ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.cband li{background:#fff;border:1px solid var(--navy);color:var(--navy);border-radius:20px;padding:2px 14px;font-weight:700;font-size:15px}
+.btn-n{background:var(--navy);box-shadow:0 4px 0 #0d2232}
+.btn-n:hover{background:#0d2232}
 section{padding:52px 0}
 h2{font-size:25px;line-height:1.5;font-weight:900}
 .h2sub{color:var(--sub);margin-top:6px}
@@ -86,11 +106,16 @@ footer .mock{margin-top:20px;font-size:13px;color:#9db0bd;border-top:1px solid #
 .sticky .btn{min-height:56px;font-size:17px;box-shadow:none}
 @media(min-width:880px){
  body{font-size:18px;padding-bottom:0}
+ nav.g{display:flex;gap:24px;font-weight:700;font-size:15px}
+ header.site a.read{display:none}
  .hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center;padding-top:48px;padding-bottom:52px}
  .hero h1{font-size:44px}
  .hero-photo{margin-top:0;aspect-ratio:4/5;max-height:560px}
  h2{font-size:32px}
  .whocol{margin-top:0}
+ .enter .row{grid-template-columns:repeat(4,1fr)}
+ .cband .in{grid-template-columns:1fr auto;align-items:center;gap:40px}
+ .cband .btn{min-width:340px}
  .cols{display:grid;grid-template-columns:1.15fr 1fr;gap:56px;align-items:start}
  .who .in{grid-template-columns:150px 1fr;gap:24px}
  .evgrid{grid-template-columns:repeat(3,1fr)}
@@ -105,6 +130,7 @@ footer .mock{margin-top:20px;font-size:13px;color:#9db0bd;border-top:1px solid #
 <body class="home">
 <header class="site"><div class="wrap">
  <a class="logo" href="https://lifeengineering.jp/">人生工学<small>生きるを科学する</small></a>
+ <nav class="g"><a href="https://lifeengineering.jp/category/meditation/">瞑想</a><a href="https://lifeengineering.jp/category/goal-achievement/">引き寄せ</a><a href="https://lifeengineering.jp/category/psychology/">潜在意識</a><a href="#counsel">無料カウンセリング</a></nav>
  <a class="read" href="#articles">記事を読む</a>
 </div></header>
 
@@ -116,7 +142,7 @@ footer .mock{margin-top:20px;font-size:13px;color:#9db0bd;border-top:1px solid #
   <div class="got">
    <div><b>7<small>本</small></b>音声</div>
    <div><b>33<small>分</small></b>7日間の合計</div>
-   <div><b>1<small>行</small></b>毎日の記録</div>
+   <div><b style="font-size:19px;line-height:1.55">記録シート</b>1日1行・付き</div>
   </div>
   <form class="form js-cta" onsubmit="return false">
    <label for="em">メールアドレス</label>
@@ -124,9 +150,20 @@ footer .mock{margin-top:20px;font-size:13px;color:#9db0bd;border-top:1px solid #
    <button class="btn" type="submit">無料で受け取る <span class="arrow">▶</span></button>
    <p>登録後すぐに1日目が届きます。配信はいつでも止められます。</p>
   </form>
+  <div class="guide"><span class="av">写真</span><span>案内　<b>吉河 幸祈富</b>（瞑想塾 塾長）<br>「人生工学」監修・著書『人生工学』『5色の幸せ』</span></div>
  </div>
  <img class="hero-photo" src="lifeengineering-top-audio-desk.jpg" alt="机の上のスマートフォンとイヤホン、ノート、湯のみ" width="1536" height="1024">
 </div></div>
+
+<section class="enter"><div class="wrap">
+ <h2>記事から読みたい方は、こちらから</h2>
+ <div class="row">
+  <a href="https://lifeengineering.jp/meditation/meditation-how-to/">瞑想を始めたい<span>瞑想のやり方（116本）</span></a>
+  <a href="https://lifeengineering.jp/goal-achievement/law-of-attraction/">引き寄せ<span>起源と科学的な評価</span></a>
+  <a href="https://lifeengineering.jp/psychology/subconscious-mind/">潜在意識<span>心理学と脳科学で</span></a>
+  <a href="https://lifeengineering.jp/meditation/zazen-how-to/">禅・坐禅<span>自宅での坐り方</span></a>
+ </div>
+</div></section>
 
 <section><div class="wrap cols">
  <div>
@@ -151,7 +188,7 @@ footer .mock{margin-top:20px;font-size:13px;color:#9db0bd;border-top:1px solid #
     <p class="role">瞑想塾 塾長</p>
     <h3>吉河 幸祈富（よしかわ ゆきと）</h3>
     <p>瞑想や心のしくみを、脳科学と心理学の言葉で説明する「人生工学」を監修。著書に『人生工学』『5色の幸せ』。</p>
-    <p style="font-size:15px;color:var(--sub)">（受け取った方の人数・感想は、実データが出てから入れる）</p>
+    <!-- 受け取った方の人数・感想は、実データが出てから入れる -->
    </div>
   </div>
  </div>
@@ -196,11 +233,27 @@ footer .mock{margin-top:20px;font-size:13px;color:#9db0bd;border-top:1px solid #
   </ul>
   <p>このプログラムは医療行為ではありません。</p>
  </div>
- <h2 style="margin-top:48px">ほかの入口</h2>
- <div class="others">
-  <a href="https://marketingteam2026jpn.github.io/lp-showcase/meisoujuku/"><span>瞑想塾の無料カウンセリング<span>塾長と1対1で、続け方を相談する</span></span><i>→</i></a>
-  <a href="https://lifeengineering.jp/chakra-check/"><span>無料チャクラ診断<span>14問・約1分のセルフチェック</span></span><i>→</i></a>
+ <p style="margin-top:18px"><a href="https://lifeengineering.jp/chakra-check/" style="font-weight:700;color:var(--navy);border-bottom:2px solid var(--navy)">無料チャクラ診断（14問・約1分）はこちら</a></p>
+</div></section>
+
+<section class="cband" id="counsel"><div class="wrap in">
+ <div>
+  <h2><small>ひとりでは続かなかった方へ</small>瞑想塾の無料カウンセリング</h2>
+  <p style="margin-top:8px">続かなかった理由を伺い、合う瞑想法を1つ持ち帰れます。</p>
+  <ul><li>30分</li><li>オンライン</li><li>無理な勧誘なし</li></ul>
  </div>
+ <a class="btn btn-n" href="https://marketingteam2026jpn.github.io/lp-showcase/meisoujuku/">無料カウンセリングの内容を見る <span class="arrow">▶</span></a>
+</div></section>
+
+<section><div class="wrap">
+ <h2>最近の記事</h2>
+ <ul class="newlist">
+  <li><a href="https://lifeengineering.jp/meditation/kido-airaku/"><span class="d">12月1日</span><span class="cg">瞑想</span>喜怒哀楽とは？意味と読み方、由来とされる『中庸』と、仏教の書物の「喜怒哀楽」を原文で読む</a></li>
+  <li><a href="https://lifeengineering.jp/meditation/kokki/"><span class="d">11月30日</span><span class="cg">瞑想</span>克己とは？意味と読み方、『論語』の「克己復礼」と法句経の「自勝」を原文で読む</a></li>
+  <li><a href="https://lifeengineering.jp/psychology/resilience/"><span class="d">11月28日</span><span class="cg">心理学</span>レジリエンスとは？心理学での意味と、研究で分かっていること・まだ分からないこと、高める方法と瞑想との関係</a></li>
+  <li><a href="https://lifeengineering.jp/stress/anger-management/"><span class="d">11月28日</span><span class="cg">ストレス</span>アンガーマネジメントとは？意味とやり方、怒りの「発散」が勧められない理由を研究で整理</a></li>
+  <li><a href="https://lifeengineering.jp/spirituality/hooponopono/"><span class="d">11月27日</span><span class="cg">スピリチュアル</span>ホオポノポノとは？意味と由来、4つの言葉のやり方と、研究で分かっていること・確かめられていないこと</a></li>
+ </ul>
 </div></section>
 
 <section class="final"><div class="wrap">

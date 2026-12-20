@@ -59,6 +59,22 @@ h2{font-size:25px;line-height:1.5;font-weight:900}
 .steps .k{font-size:15px;font-weight:700;color:var(--green);border-bottom:1px solid var(--line);padding-bottom:8px;line-height:1.4}
 .steps .k b{font-size:22px;margin-left:6px}
 .steps .ti{font-weight:700;line-height:1.6;font-size:17px}
+.pgrid{display:grid;gap:12px;margin-top:20px}
+.plead{display:block;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.plead img{aspect-ratio:16/9;object-fit:cover;width:100%}
+.pl-b{display:block;padding:14px 16px 16px}
+.pgrid .k{display:block;font-size:14px;font-weight:700;color:var(--cta);line-height:1.5}
+.plead .ti{display:block;font-weight:900;font-size:19px;line-height:1.55}
+.pnext{list-style:none;display:grid;gap:12px}
+.pnext a{display:block;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.pnext .ti{display:block;font-weight:700;line-height:1.6}
+.cband{background:var(--pale);border-top:4px solid var(--green)}
+.cband .in{display:grid;gap:18px}
+.cband h2 small{display:block;font-size:15px;color:var(--green);font-weight:700}
+.cband ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.cband li{background:#fff;border:1px solid var(--green);color:var(--green-d);border-radius:20px;padding:2px 14px;font-weight:700;font-size:15px}
+.btn-g{background:var(--green);box-shadow:0 3px 0 var(--green-d)}
+.btn-g:hover{background:var(--green-d)}
 .more{margin-top:18px;font-weight:700;color:var(--green);display:inline-block;border-bottom:2px solid var(--green)}
 .gift{background:var(--green-d);color:#fff}
 .gift .in{display:grid;gap:26px}
@@ -102,16 +118,21 @@ footer .mock{margin-top:22px;font-size:13px;color:#a9b8b0;border-top:1px solid #
 @media(min-width:860px){
  body{font-size:18px;padding-bottom:0}
  nav.g{display:flex;gap:26px;font-weight:700;font-size:15px;align-items:center}
- .hero .wrap{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:0;padding:0}
- .hero-body{padding:48px 48px 48px 20px;order:-1}
+ .hero .wrap{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:0;padding:0;max-width:none}
+ .hero-body{padding:48px 48px 48px max(20px,calc(50vw - 520px));order:-1}
  .hero h1{font-size:42px}
  .hero .cta .btn{width:auto;min-width:380px}
  .hero-photo{height:100%;min-height:500px;aspect-ratio:auto;object-fit:cover}
  h2{font-size:32px}
  .doors{grid-template-columns:1fr 1fr;gap:18px}
- .steps{grid-template-columns:repeat(3,1fr)}
+ .pgrid{grid-template-columns:1.15fr 1fr;gap:18px;align-items:stretch}
+ .pnext{align-content:stretch}
+ .pnext a{display:grid;align-content:center;height:100%}
+ .cband .in{grid-template-columns:1fr auto;align-items:center;gap:40px}
+ .cband .btn{min-width:340px}
  .steps a{gap:10px;height:100%;align-content:start}
- .gift .in{grid-template-columns:1fr 1fr;align-items:center;gap:48px}
+ .gift .in{grid-template-columns:1fr 1fr;align-items:center;gap:28px 48px}
+ .gift .gimg{grid-column:1/-1;aspect-ratio:3/1}
  .who .ph{max-width:260px}
  .who .in{grid-template-columns:260px 1fr;gap:40px;align-items:start}
  .two{grid-template-columns:1fr 1fr}
@@ -125,7 +146,7 @@ footer .mock{margin-top:22px;font-size:13px;color:#a9b8b0;border-top:1px solid #
 <header class="site"><div class="wrap">
  <a class="logo" href="https://lifeengineering.jp/">人生工学<small>生きるを科学する</small></a>
  <nav class="g">
-  <a href="#p1">瞑想</a><a href="#p2">引き寄せ</a><a href="#p3">潜在意識</a><a href="#p4">禅・ことば</a>
+  <a href="#p1">瞑想</a><a href="#p2">引き寄せ</a><a href="#p3">潜在意識</a><a href="#p4">禅・ことば</a><a href="#counsel">無料カウンセリング</a>
   <a class="btn btn-s" href="#register">無料の7日間音声</a>
  </nav>
 </div></header>
@@ -134,7 +155,7 @@ footer .mock{margin-top:22px;font-size:13px;color:#a9b8b0;border-top:1px solid #
  <img class="hero-photo" src="lifeengineering-top-hero-morning.jpg" alt="朝の居間で、座って目を閉じている女性" width="1536" height="1024">
  <div class="hero-body">
   <h1>瞑想も、引き寄せも。<br><em>研究と原典で確かめて</em><br>今日から試す。</h1>
-  <p class="lead">やり方は手順で。効果は「分かっていること」と「まだ分かっていないこと」を分けて書いています。</p>
+  <p class="lead">頭が休まらない、始めても続かなかった方へ。まずは1日3分の音声から。</p>
   <div class="cta js-cta"><a class="btn" href="#register">無料で7日間の音声を受け取る <span class="arrow">▶</span></a></div>
   <p class="note">1日3分から・メールアドレスだけで登録</p>
   <p class="sv">監修 <b>吉河 幸祈富</b>（瞑想塾 塾長）／記事 <b>180本</b>（2026年12月時点）</p>
@@ -146,30 +167,28 @@ footer .mock{margin-top:22px;font-size:13px;color:#a9b8b0;border-top:1px solid #
  <p class="h2sub">選ぶと、最初に読む3本へ進みます。</p>
  <div class="doors">
   <a class="door" href="#p1"><span class="n">1</span><span><span class="q">頭が休まらない。続かなかった</span><span class="t">瞑想を始めたい</span><span class="c">瞑想・マインドフルネス 116本</span></span><span class="ar">↓</span></a>
-  <a class="door" href="#p2"><span class="n">2</span><span><span class="q">本当に効くのか確かめたい</span><span class="t">引き寄せ・願望実現</span><span class="c">願望実現 8本</span></span><span class="ar">↓</span></a>
-  <a class="door" href="#p3"><span class="n">3</span><span><span class="q">変わりたいのに変われない</span><span class="t">潜在意識・心のしくみ</span><span class="c">心理学 19本</span></span><span class="ar">↓</span></a>
+  <a class="door" href="#p2"><span class="n">2</span><span><span class="q">本当に効くのか確かめたい</span><span class="t">引き寄せ・願望実現</span><span class="c">起源・研究・やり方</span></span><span class="ar">↓</span></a>
+  <a class="door" href="#p3"><span class="n">3</span><span><span class="q">変わりたいのに変われない</span><span class="t">潜在意識・心のしくみ</span><span class="c">潜在意識・自己催眠・習慣</span></span><span class="ar">↓</span></a>
   <a class="door" href="#p4"><span class="n">4</span><span><span class="q">坐禅や、言葉の由来を知りたい</span><span class="t">禅と仏教のことば</span><span class="c">坐禅・四字熟語を原文で</span></span><span class="ar">↓</span></a>
  </div>
 </div></section>
 
-<section class="path" id="p1"><div class="wrap">
+<section class="path" id="p1" style="background:var(--pale)"><div class="wrap">
  <div class="path-head"><span class="tag">入口 1</span><h2>瞑想を始めたい人の3本</h2></div>
- <ol class="steps">
-  <li><a href="https://lifeengineering.jp/meditation/meditation-how-to/"><span class="k">まず<b>1</b></span><span class="ti">瞑想のやり方｜初心者が今日から5分で始める手順と脳で起きること</span></a></li>
-  <li><a href="https://lifeengineering.jp/meditation/meditation-cant-focus/"><span class="k">つまずいたら<b>2</b></span><span class="ti">瞑想ができない・集中できない原因と対処法｜脳の仕組みから解説</span></a></li>
-  <li><a href="https://lifeengineering.jp/meditation/meditation-benefits/"><span class="k">根拠を見る<b>3</b></span><span class="ti">瞑想の効果11項目｜脳科学の研究で分かっていることと誤解を根拠別に整理</span></a></li>
- </ol>
+ <div class="pgrid">
+  <a class="plead" href="https://lifeengineering.jp/meditation/meditation-how-to/"><img src="lifeengineering-top-bench.jpg" alt="朝の公園のベンチで目を閉じて息をする男性" width="1536" height="1024" loading="lazy"><span class="pl-b"><span class="k">まず読む</span><span class="ti">瞑想のやり方｜初心者が今日から5分で始める手順と脳で起きること</span></span></a>
+  <ul class="pnext"><li><a href="https://lifeengineering.jp/meditation/meditation-cant-focus/"><span class="k">つまずいたら</span><span class="ti">瞑想ができない・集中できない原因と対処法｜脳の仕組みから解説</span></a></li><li><a href="https://lifeengineering.jp/meditation/meditation-benefits/"><span class="k">根拠を見る</span><span class="ti">瞑想の効果11項目｜脳科学の研究で分かっていることと誤解を根拠別に整理</span></a></li></ul>
+ </div>
  <a class="more" href="https://lifeengineering.jp/category/meditation/">瞑想の記事をすべて見る（116本）</a>
 </div></section>
 
-<section class="path" id="p2"><div class="wrap">
+<section class="path" id="p2" style="background:#fff"><div class="wrap">
  <div class="path-head"><span class="tag">入口 2</span><h2>引き寄せを確かめたい人の3本</h2></div>
- <ol class="steps">
-  <li><a href="https://lifeengineering.jp/goal-achievement/law-of-attraction/"><span class="k">まず<b>1</b></span><span class="ti">引き寄せの法則とは？起源と科学的な評価、効果が見込めるやり方</span></a></li>
-  <li><a href="https://lifeengineering.jp/goal-achievement/wishes-come-true-science/"><span class="k">根拠を見る<b>2</b></span><span class="ti">願いを叶える方法を科学で解説｜思い描くだけで叶わない理由とWOOP</span></a></li>
-  <li><a href="https://lifeengineering.jp/meditation/law-of-attraction-meditation/"><span class="k">試す<b>3</b></span><span class="ti">引き寄せ瞑想のやり方｜願いを行動につなげる注意と脳の使い方</span></a></li>
- </ol>
- <a class="more" href="https://lifeengineering.jp/category/goal-achievement/">願望実現の記事をすべて見る（8本）</a>
+ <div class="pgrid">
+  <a class="plead" href="https://lifeengineering.jp/goal-achievement/law-of-attraction/"><img src="lifeengineering-top-note-hand.jpg" alt="食卓でノートに書きものをする手元" width="1536" height="1024" loading="lazy"><span class="pl-b"><span class="k">まず読む</span><span class="ti">引き寄せの法則とは？起源と科学的な評価、効果が見込めるやり方</span></span></a>
+  <ul class="pnext"><li><a href="https://lifeengineering.jp/goal-achievement/wishes-come-true-science/"><span class="k">根拠を見る</span><span class="ti">願いを叶える方法を科学で解説｜思い描くだけで叶わない理由とWOOP</span></a></li><li><a href="https://lifeengineering.jp/meditation/law-of-attraction-meditation/"><span class="k">試す</span><span class="ti">引き寄せ瞑想のやり方｜願いを行動につなげる注意と脳の使い方</span></a></li></ul>
+ </div>
+ <a class="more" href="https://lifeengineering.jp/category/goal-achievement/">引き寄せ・願望実現の記事を見る</a>
 </div></section>
 
 <section class="gift" id="register"><div class="wrap in">
@@ -182,7 +201,6 @@ footer .mock{margin-top:22px;font-size:13px;color:#a9b8b0;border-top:1px solid #
    <li>7日目に「いつ・どこで座るか」を1文で決める</li>
   </ul>
   <div class="days"><div>1日目<b>3分</b></div><div>2日目<b>3分</b></div><div>3日目<b>5分</b></div><div>4日目<b>5分</b></div><div>5日目<b>5分</b></div><div>6日目<b>5分</b></div><div>7日目<b>7分</b></div></div>
-  <img src="lifeengineering-top-audio-desk.jpg" alt="机の上のスマートフォンとイヤホン、ノート" width="1536" height="1024" loading="lazy">
  </div>
  <form class="form js-cta" onsubmit="return false">
   <label for="em">メールアドレス</label>
@@ -191,25 +209,24 @@ footer .mock{margin-top:22px;font-size:13px;color:#a9b8b0;border-top:1px solid #
   <p>登録後すぐに1日目が届きます。配信はメール末尾のリンクからいつでも止められます。</p>
   <p>※ 通院中の方、妊娠中の方は、始める前に医師にご相談ください。気分や体の変化を約束するものではありません。</p>
  </form>
+<img class="gimg"  src="lifeengineering-top-audio-desk.jpg" alt="机の上のスマートフォンとイヤホン、ノート" width="1536" height="1024" loading="lazy">
 </div></section>
 
 <section class="path" id="p3" style="background:var(--pale)"><div class="wrap">
  <div class="path-head"><span class="tag">入口 3</span><h2>心のしくみを知りたい人の3本</h2></div>
- <ol class="steps">
-  <li><a href="https://lifeengineering.jp/psychology/subconscious-mind/"><span class="k">まず<b>1</b></span><span class="ti">潜在意識とは？心理学と脳科学でわかっていること、俗説との違い</span></a></li>
-  <li><a href="https://lifeengineering.jp/psychology/why-people-cant-change/"><span class="k">つまずいたら<b>2</b></span><span class="ti">自分を変えたいのに変われないのはなぜ？3つの理由と意志に頼らない変わり方</span></a></li>
-  <li><a href="https://lifeengineering.jp/goal-achievement/affirmation/"><span class="k">試す<b>3</b></span><span class="ti">アファメーションとは？意味と由来、心理学の研究で分かっていることと、言葉の選び方・やり方</span></a></li>
- </ol>
- <a class="more" href="https://lifeengineering.jp/category/psychology/">心理学の記事をすべて見る（19本）</a>
+ <div class="pgrid">
+  <a class="plead" href="https://lifeengineering.jp/psychology/subconscious-mind/"><img src="lifeengineering-top-window-back.jpg" alt="夕方の窓辺で外を見る女性の後ろ姿" width="1536" height="1024" loading="lazy"><span class="pl-b"><span class="k">まず読む</span><span class="ti">潜在意識とは？心理学と脳科学でわかっていること、俗説との違い</span></span></a>
+  <ul class="pnext"><li><a href="https://lifeengineering.jp/psychology/why-people-cant-change/"><span class="k">つまずいたら</span><span class="ti">自分を変えたいのに変われないのはなぜ？3つの理由と意志に頼らない変わり方</span></a></li><li><a href="https://lifeengineering.jp/goal-achievement/affirmation/"><span class="k">試す</span><span class="ti">アファメーションとは？意味と由来、心理学の研究で分かっていることと、言葉の選び方・やり方</span></a></li></ul>
+ </div>
+ <a class="more" href="https://lifeengineering.jp/category/psychology/">心理学の記事を見る</a>
 </div></section>
 
 <section class="path" id="p4" style="background:#fff"><div class="wrap">
  <div class="path-head"><span class="tag">入口 4</span><h2>禅とことばを知りたい人の3本</h2></div>
- <ol class="steps">
-  <li><a href="https://lifeengineering.jp/meditation/zazen-how-to/"><span class="k">まず<b>1</b></span><span class="ti">坐禅のやり方｜自宅でできる姿勢・呼吸・時間の基本</span></a></li>
-  <li><a href="https://lifeengineering.jp/meditation/nichinichi-kore-kojitsu/"><span class="k">ことばを読む<b>2</b></span><span class="ti">日日是好日とは？意味と読み方、出典の『碧巌録』と雲門の問いを原文で確かめる</span></a></li>
-  <li><a href="https://lifeengineering.jp/guide/retreats/zazen-experience/"><span class="k">出かける<b>3</b></span><span class="ti">坐禅体験ができるお寺の探し方｜初めての坐禅会の選び方と作法</span></a></li>
- </ol>
+ <div class="pgrid">
+  <a class="plead" href="https://lifeengineering.jp/meditation/zazen-how-to/"><img src="lifeengineering-top-engawa.jpg" alt="寺の縁側に置かれた坐蒲と庭" width="1536" height="1024" loading="lazy"><span class="pl-b"><span class="k">まず読む</span><span class="ti">坐禅のやり方｜自宅でできる姿勢・呼吸・時間の基本</span></span></a>
+  <ul class="pnext"><li><a href="https://lifeengineering.jp/meditation/nichinichi-kore-kojitsu/"><span class="k">ことばを読む</span><span class="ti">日日是好日とは？意味と読み方、出典の『碧巌録』と雲門の問いを原文で確かめる</span></a></li><li><a href="https://lifeengineering.jp/guide/retreats/zazen-experience/"><span class="k">出かける</span><span class="ti">坐禅体験ができるお寺の探し方｜初めての坐禅会の選び方と作法</span></a></li></ul>
+ </div>
  <a class="more" href="https://lifeengineering.jp/category/meditation/">禅・ことばの記事を見る</a>
 </div></section>
 
@@ -227,16 +244,24 @@ footer .mock{margin-top:22px;font-size:13px;color:#a9b8b0;border-top:1px solid #
  </div>
 </div></section>
 
+<section class="cband" id="counsel"><div class="wrap in">
+ <div>
+  <h2><small>ひとりでは続かなかった方へ</small>瞑想塾の無料カウンセリング</h2>
+  <p style="margin-top:8px">続かなかった理由を伺い、合う瞑想法を1つ持ち帰れます。</p>
+  <ul><li>30分</li><li>オンライン</li><li>無理な勧誘なし</li></ul>
+ </div>
+ <a class="btn btn-g" href="https://marketingteam2026jpn.github.io/lp-showcase/meisoujuku/">無料カウンセリングの内容を見る <span class="arrow">▶</span></a>
+</div></section>
+
 <section><div class="wrap">
- <h2>読むだけでなく、試したい方へ</h2>
- <div class="two">
+ <h2>1分で、いまの状態を確かめる</h2>
+ <div class="two" style="grid-template-columns:1fr">
   <div class="card"><h3>無料チャクラ診断</h3><p>14問・約1分のセルフチェック。結果から、合う記事へ進めます。</p><a class="btn-line" href="https://lifeengineering.jp/chakra-check/">診断してみる</a></div>
-  <div class="card"><h3>瞑想塾の無料カウンセリング</h3><p>塾長と1対1で、いまの状態と続け方を相談できます。</p><a class="btn-line" href="https://marketingteam2026jpn.github.io/lp-showcase/meisoujuku/">内容を見る</a></div>
  </div>
 </div></section>
 
 <section class="new"><div class="wrap">
- <h2>新しい記事</h2>
+ <h2>最近の記事</h2>
  <ul class="newlist">
   <li><a href="https://lifeengineering.jp/meditation/kido-airaku/"><span class="d">12月1日</span><span class="cg">瞑想</span>喜怒哀楽とは？意味と読み方、由来とされる『中庸』と、仏教の書物の「喜怒哀楽」を原文で読む</a></li>
   <li><a href="https://lifeengineering.jp/meditation/tanto-chokunyu/"><span class="d">12月1日</span><span class="cg">瞑想</span>単刀直入とは？意味と由来、禅の書物の「単刀直入」と、言う時を選ぶ経典を原文で読む</a></li>
