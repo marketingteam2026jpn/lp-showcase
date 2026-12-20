@@ -54,10 +54,10 @@ h2{font-size:25px;line-height:1.5;font-weight:900}
 .path-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
 .tag{display:inline-block;background:var(--green);color:#fff;font-size:14px;font-weight:700;border-radius:4px;padding:2px 10px}
 .steps{list-style:none;margin-top:22px;display:grid;gap:12px}
-.steps a{display:grid;grid-template-columns:auto 1fr;gap:14px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px}
+.steps a{display:grid;grid-template-columns:1fr;gap:8px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px}
 .path + .path .steps a{background:var(--cream)}
-.steps .k{font-size:14px;font-weight:700;color:var(--green);white-space:nowrap;border-right:1px solid var(--line);padding-right:14px;display:grid;place-items:center;text-align:center;line-height:1.4}
-.steps .k b{display:block;font-size:24px;line-height:1.1}
+.steps .k{font-size:15px;font-weight:700;color:var(--green);border-bottom:1px solid var(--line);padding-bottom:8px;line-height:1.4}
+.steps .k b{font-size:22px;margin-left:6px}
 .steps .ti{font-weight:700;line-height:1.6;font-size:17px}
 .more{margin-top:18px;font-weight:700;color:var(--green);display:inline-block;border-bottom:2px solid var(--green)}
 .gift{background:var(--green-d);color:#fff}
@@ -77,6 +77,7 @@ h2{font-size:25px;line-height:1.5;font-weight:900}
 .form .btn{width:100%}
 .form p{font-size:14px;color:var(--sub);margin-top:10px;line-height:1.7}
 .who .in{display:grid;gap:22px}
+.who .ph{max-width:140px}
 .ph{background:var(--pale);border:2px dashed #9fb0a8;border-radius:12px;aspect-ratio:1/1;max-width:260px;display:grid;place-items:center;text-align:center;color:var(--sub);font-size:15px;padding:16px}
 .who h3{font-size:22px;line-height:1.5}
 .who .role{color:var(--green);font-weight:700;font-size:15px}
@@ -109,10 +110,9 @@ footer .mock{margin-top:22px;font-size:13px;color:#a9b8b0;border-top:1px solid #
  h2{font-size:32px}
  .doors{grid-template-columns:1fr 1fr;gap:18px}
  .steps{grid-template-columns:repeat(3,1fr)}
- .steps a{grid-template-columns:1fr;gap:10px;height:100%;align-content:start}
- .steps .k{border-right:0;border-bottom:1px solid var(--line);padding:0 0 10px;display:block;text-align:left}
- .steps .k b{display:inline;font-size:22px;margin-left:4px}
+ .steps a{gap:10px;height:100%;align-content:start}
  .gift .in{grid-template-columns:1fr 1fr;align-items:center;gap:48px}
+ .who .ph{max-width:260px}
  .who .in{grid-template-columns:260px 1fr;gap:40px;align-items:start}
  .two{grid-template-columns:1fr 1fr}
  .sticky{display:none}
@@ -146,7 +146,7 @@ footer .mock{margin-top:22px;font-size:13px;color:#a9b8b0;border-top:1px solid #
  <p class="h2sub">選ぶと、最初に読む3本へ進みます。</p>
  <div class="doors">
   <a class="door" href="#p1"><span class="n">1</span><span><span class="q">頭が休まらない。続かなかった</span><span class="t">瞑想を始めたい</span><span class="c">瞑想・マインドフルネス 116本</span></span><span class="ar">↓</span></a>
-  <a class="door" href="#p2"><span class="n">2</span><span><span class="q">本当に効くのか確かめたい</span><span class="t">引き寄せ・願いの叶え方</span><span class="c">願望実現 8本</span></span><span class="ar">↓</span></a>
+  <a class="door" href="#p2"><span class="n">2</span><span><span class="q">本当に効くのか確かめたい</span><span class="t">引き寄せ・願望実現</span><span class="c">願望実現 8本</span></span><span class="ar">↓</span></a>
   <a class="door" href="#p3"><span class="n">3</span><span><span class="q">変わりたいのに変われない</span><span class="t">潜在意識・心のしくみ</span><span class="c">心理学 19本</span></span><span class="ar">↓</span></a>
   <a class="door" href="#p4"><span class="n">4</span><span><span class="q">坐禅や、言葉の由来を知りたい</span><span class="t">禅と仏教のことば</span><span class="c">坐禅・四字熟語を原文で</span></span><span class="ar">↓</span></a>
  </div>
@@ -204,7 +204,7 @@ footer .mock{margin-top:22px;font-size:13px;color:#a9b8b0;border-top:1px solid #
 </div></section>
 
 <section class="path" id="p4" style="background:#fff"><div class="wrap">
- <div class="path-head"><span class="tag">入口 4</span><h2>禅と仏教のことばを知りたい人の3本</h2></div>
+ <div class="path-head"><span class="tag">入口 4</span><h2>禅とことばを知りたい人の3本</h2></div>
  <ol class="steps">
   <li><a href="https://lifeengineering.jp/meditation/zazen-how-to/"><span class="k">まず<b>1</b></span><span class="ti">坐禅のやり方｜自宅でできる姿勢・呼吸・時間の基本</span></a></li>
   <li><a href="https://lifeengineering.jp/meditation/nichinichi-kore-kojitsu/"><span class="k">ことばを読む<b>2</b></span><span class="ti">日日是好日とは？意味と読み方、出典の『碧巌録』と雲門の問いを原文で確かめる</span></a></li>
