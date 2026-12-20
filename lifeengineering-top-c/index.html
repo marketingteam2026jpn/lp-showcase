@@ -38,7 +38,7 @@ header.site a.read{font-size:15px;font-weight:700;color:var(--navy);border-botto
 .form label{font-weight:700;font-size:15px;display:block;margin-bottom:6px}
 .form input{width:100%;height:56px;border:2px solid #93a5b1;border-radius:8px;padding:0 14px;font-size:17px;font-family:inherit;margin-bottom:12px}
 .form p{font-size:14px;color:var(--sub);margin-top:10px;line-height:1.7}
-.hero-photo{border-radius:12px;aspect-ratio:16/9;object-fit:cover;width:100%;margin-top:20px}
+.hero-photo{border-radius:12px;aspect-ratio:4/3;object-position:50% 22%;object-fit:cover;width:100%;margin-top:20px}
 .guide{display:grid;grid-template-columns:52px 1fr;gap:12px;align-items:center;margin-top:16px;font-size:14px;line-height:1.6;color:var(--sub)}
 .guide b{color:var(--ink);font-size:16px}
 .guide .av{width:52px;height:52px;border-radius:50%;border:2px dashed #93a5b1;display:grid;place-items:center;font-size:11px;background:#fff}
@@ -71,9 +71,9 @@ h2{font-size:25px;line-height:1.5;font-weight:900}
 .week li.last .d{background:var(--cta)}
 .goal{margin-top:20px;background:var(--sand);border-left:6px solid var(--cta);padding:16px 18px;font-weight:700;line-height:1.7}
 .goal span{display:block;font-weight:400;font-size:15px;color:var(--sub)}
-.fit{background:var(--sand)}
+.fitnote{margin-top:14px;font-size:15px;color:var(--sub)}
 .fit ul{list-style:none;margin-top:18px;display:grid;gap:10px}
-.fit li{background:#fff;border-radius:10px;padding:14px 16px 14px 48px;position:relative;font-weight:700;line-height:1.6}
+.fit li{background:var(--sand);border-radius:10px;padding:14px 16px 14px 48px;position:relative;font-weight:700;line-height:1.6}
 .fit li::before{content:"";position:absolute;left:18px;top:1.05em;width:14px;height:8px;border-left:3px solid var(--cta);border-bottom:3px solid var(--cta);transform:rotate(-45deg)}
 .whocol{margin-top:40px}
 .who .in{display:grid;grid-template-columns:104px 1fr;gap:16px;margin-top:20px;align-items:start}
@@ -119,7 +119,6 @@ footer .mock{margin-top:20px;font-size:13px;color:#9db0bd;border-top:1px solid #
  .cols{display:grid;grid-template-columns:1.15fr 1fr;gap:56px;align-items:start}
  .who .in{grid-template-columns:150px 1fr;gap:24px}
  .evgrid{grid-template-columns:repeat(3,1fr)}
- .fit ul{grid-template-columns:repeat(3,1fr)}
  .others{grid-template-columns:1fr 1fr}
  .sticky{display:none}
  section{padding:72px 0}
@@ -152,7 +151,7 @@ footer .mock{margin-top:20px;font-size:13px;color:#9db0bd;border-top:1px solid #
   </form>
   <div class="guide"><span class="av">写真</span><span>案内　<b>吉河 幸祈富</b>（瞑想塾 塾長）<br>「人生工学」監修・著書『人生工学』『5色の幸せ』</span></div>
  </div>
- <img class="hero-photo" src="lifeengineering-top-audio-desk.jpg" alt="机の上のスマートフォンとイヤホン、ノート、湯のみ" width="1536" height="1024">
+ <img class="hero-photo" src="lifeengineering-top-listen.jpg" alt="居間の床に座り、イヤホンで音声を聞きながら目を閉じる男性" width="1122" height="1402">
 </div></div>
 
 <section class="enter"><div class="wrap">
@@ -180,27 +179,15 @@ footer .mock{margin-top:20px;font-size:13px;color:#9db0bd;border-top:1px solid #
   </ol>
   <div class="goal">7日目のゴール：「いつ・どこで・何を手がかりに座るか」を1文で決める<span>気分や体の変化を約束するものではありません。続けるための型を作る7日間です。</span></div>
  </div>
- <div class="who whocol">
-  <h2>案内する人</h2>
-  <div class="in">
-   <div class="ph">（吉河の写真を入れる）</div>
-   <div>
-    <p class="role">瞑想塾 塾長</p>
-    <h3>吉河 幸祈富（よしかわ ゆきと）</h3>
-    <p>瞑想や心のしくみを、脳科学と心理学の言葉で説明する「人生工学」を監修。著書に『人生工学』『5色の幸せ』。</p>
-    <!-- 受け取った方の人数・感想は、実データが出てから入れる -->
-   </div>
-  </div>
+ <div class="fit whocol">
+  <h2>こんな方に向けています</h2>
+  <ul>
+   <li>始めてみたけれど、続かなかった</li>
+   <li>やり方が多くて、どれからか迷う</li>
+   <li>長い時間は取れないが、数分なら座れる</li>
+  </ul>
+  <p class="fitnote">案内は、瞑想塾 塾長の吉河 幸祈富です。</p>
  </div>
-</div></section>
-
-<section class="fit"><div class="wrap">
- <h2>こんな方に向けています</h2>
- <ul>
-  <li>始めてみたけれど、続かなかった</li>
-  <li>やり方が多くて、どれからか迷う</li>
-  <li>長い時間は取れないが、数分なら座れる</li>
- </ul>
 </div></section>
 
 <section class="ev" id="articles"><div class="wrap">
@@ -242,7 +229,7 @@ footer .mock{margin-top:20px;font-size:13px;color:#9db0bd;border-top:1px solid #
   <p style="margin-top:8px">続かなかった理由を伺い、合う瞑想法を1つ持ち帰れます。</p>
   <ul><li>30分</li><li>オンライン</li><li>無理な勧誘なし</li></ul>
  </div>
- <a class="btn btn-n" href="https://marketingteam2026jpn.github.io/lp-showcase/meisoujuku/">無料カウンセリングの内容を見る <span class="arrow">▶</span></a>
+ <a class="btn btn-n" href="https://marketingteam2026jpn.github.io/lp-showcase/meisoujuku/">無料カウンセリングを見る <span class="arrow">▶</span></a>
 </div></section>
 
 <section><div class="wrap">

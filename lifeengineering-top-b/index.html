@@ -39,7 +39,7 @@ img{max-width:100%;height:auto;display:block}
 .btn{display:flex;align-items:center;justify-content:center;gap:8px;background:var(--green);color:#fff;font-weight:700;border-radius:6px;min-height:60px;padding:12px 22px;font-size:18px;line-height:1.4;box-shadow:0 3px 0 var(--green-d);border:0;width:100%;font-family:inherit;cursor:pointer}
 .btn:hover{background:var(--green-d)}
 .btn .arrow{font-size:14px}
-.regbox{background:var(--paper);border:1px solid var(--line);border-top:5px solid var(--green);padding:22px 20px;margin:26px 0 0}
+.regbox{background:var(--paper);border:1px solid var(--line);border-top:5px solid var(--green);padding:22px 20px;margin:0 0 44px}
 .regbox .free{font-size:14px;font-weight:700;color:var(--green)}
 .regbox h2{font-size:23px;line-height:1.45;margin:2px 0 10px;font-weight:700}
 .regbox ul{list-style:none;margin-bottom:16px;font-size:16px}
@@ -105,14 +105,15 @@ footer .mock{margin-top:20px;font-size:13px;color:#aaa79c;border-top:1px solid #
  .tagline{font-size:15px}
  .gnav .wrap{justify-content:center;gap:38px}
  .gnav a{font-size:16px}
- .grid-top{display:grid;grid-template-columns:1fr 340px;gap:44px;align-items:start}
+ .pagetop{position:relative}
+ .grid-top{padding-right:404px}
+ .side{position:absolute;top:32px;right:max(20px,calc(50vw - 540px));width:340px}
  .lead-story{padding-top:32px}
- .lead-in{display:grid;grid-template-columns:1.1fr 1fr;gap:28px;align-items:start}
+ .lead-in{display:grid;grid-template-columns:1fr 1.25fr;gap:28px;align-items:start}
  .lead-story h1{font-size:36px;margin-top:10px}
  .leadbtn{display:none}
  .leadnote{display:none}
- .side{padding-top:32px;position:sticky;top:16px}
- .regbox{margin-top:0}
+ .regbox{margin:0}
  .sp-only{display:none}
  .pc-only{display:block}
  .cols{display:grid;grid-template-columns:1fr 1fr;gap:56px}
@@ -146,7 +147,7 @@ footer .mock{margin-top:20px;font-size:13px;color:#aaa79c;border-top:1px solid #
  <a class="reg" href="#register">無料の7日間音声</a>
 </div></nav>
 
-<div class="wrap grid-top">
+<div class="pagetop"><div class="wrap grid-top">
  <main>
   <article class="lead-story">
    <span class="kicker">特集</span>
@@ -168,21 +169,10 @@ footer .mock{margin-top:20px;font-size:13px;color:#aaa79c;border-top:1px solid #
    <a class="textlink" href="https://lifeengineering.jp/category/meditation/">瞑想の記事をすべて見る（116本）</a>
   </article>
  </main>
- <aside class="side" id="register">
-  <form class="regbox js-cta" onsubmit="return false">
-   <p class="free">無料・メールで届く</p>
-   <h2>はじめての7日間<br>瞑想音声</h2>
-   <ul><li>1日3分から。音声7本（合計33分）</li><li>1日1行の記録シートつき</li></ul>
-   <label for="em">メールアドレス</label>
-   <input id="em" type="email" placeholder="例）name@example.com" autocomplete="email">
-   <button class="btn" type="submit">無料で受け取る <span class="arrow">▶</span></button>
-   <p class="n">配信はいつでも止められます。通院中・妊娠中の方は、始める前に医師にご相談ください。</p>
-  </form>
- </aside>
 </div>
 
 <div class="wrap" style="margin-top:44px">
-<section><div class="cols">
+<section class="ranksec"><div class="cols">
  <div>
   <div class="sec-h"><h2>よく読まれている記事</h2></div>
   <ol class="rank">
@@ -204,7 +194,21 @@ footer .mock{margin-top:20px;font-size:13px;color:#aaa79c;border-top:1px solid #
   </ul>
  </div>
 </div></section>
+<aside class="side" id="register">
+  <form class="regbox js-cta" onsubmit="return false">
+   <p class="free">無料・メールで届く</p>
+   <h2>はじめての7日間<br>瞑想音声</h2>
+   <ul><li>1日3分から。音声7本（合計33分）</li><li>1日1行の記録シートつき</li></ul>
+   <label for="em">メールアドレス</label>
+   <input id="em" type="email" placeholder="例）name@example.com" autocomplete="email">
+   <button class="btn" type="submit">無料で受け取る <span class="arrow">▶</span></button>
+   <p class="n">配信はいつでも止められます。通院中・妊娠中の方は、始める前に医師にご相談ください。</p>
+  </form>
+</aside>
 
+
+</div></div>
+<div class="wrap">
 <section>
  <span class="kicker">連載</span>
  <div class="feature2">
@@ -243,7 +247,7 @@ footer .mock{margin-top:20px;font-size:13px;color:#aaa79c;border-top:1px solid #
   <p style="margin-top:8px">続かなかった理由を伺い、合う瞑想法を1つ持ち帰れます。</p>
   <ul><li>30分</li><li>オンライン</li><li>無理な勧誘なし</li></ul>
  </div>
- <a class="btn btn-k" href="https://marketingteam2026jpn.github.io/lp-showcase/meisoujuku/">無料カウンセリングの内容を見る <span class="arrow">▶</span></a>
+ <a class="btn btn-k" href="https://marketingteam2026jpn.github.io/lp-showcase/meisoujuku/">無料カウンセリングを見る <span class="arrow">▶</span></a>
 </div></section>
 
 <section>

@@ -65,8 +65,8 @@ h2{font-size:25px;line-height:1.5;font-weight:900}
 .pl-b{display:block;padding:14px 16px 16px}
 .pgrid .k{display:block;font-size:14px;font-weight:700;color:var(--cta);line-height:1.5}
 .plead .ti{display:block;font-weight:900;font-size:19px;line-height:1.55}
-.pnext{list-style:none;display:grid;gap:12px}
-.pnext a{display:block;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.pnext{list-style:none;border-top:1px solid var(--line)}
+.pnext a{display:block;padding:14px 2px;border-bottom:1px solid var(--line)}
 .pnext .ti{display:block;font-weight:700;line-height:1.6}
 .cband{background:var(--pale);border-top:4px solid var(--green)}
 .cband .in{display:grid;gap:18px}
@@ -126,13 +126,15 @@ footer .mock{margin-top:22px;font-size:13px;color:#a9b8b0;border-top:1px solid #
  h2{font-size:32px}
  .doors{grid-template-columns:1fr 1fr;gap:18px}
  .pgrid{grid-template-columns:1.15fr 1fr;gap:18px;align-items:stretch}
- .pnext{align-content:stretch}
- .pnext a{display:grid;align-content:center;height:100%}
+ .pgrid{align-items:start}
+ .pnext a{padding:18px 4px}
+ .ptext{grid-template-columns:1fr}
+ .ptext .pnext{display:grid;grid-template-columns:repeat(3,1fr);gap:0 28px;border-top:0}
+ .ptext .pnext a{border-top:1px solid var(--line);height:100%}
  .cband .in{grid-template-columns:1fr auto;align-items:center;gap:40px}
  .cband .btn{min-width:340px}
  .steps a{gap:10px;height:100%;align-content:start}
  .gift .in{grid-template-columns:1fr 1fr;align-items:center;gap:28px 48px}
- .gift .gimg{grid-column:1/-1;aspect-ratio:3/1}
  .who .ph{max-width:260px}
  .who .in{grid-template-columns:260px 1fr;gap:40px;align-items:start}
  .two{grid-template-columns:1fr 1fr}
@@ -209,23 +211,20 @@ footer .mock{margin-top:22px;font-size:13px;color:#a9b8b0;border-top:1px solid #
   <p>登録後すぐに1日目が届きます。配信はメール末尾のリンクからいつでも止められます。</p>
   <p>※ 通院中の方、妊娠中の方は、始める前に医師にご相談ください。気分や体の変化を約束するものではありません。</p>
  </form>
-<img class="gimg"  src="lifeengineering-top-audio-desk.jpg" alt="机の上のスマートフォンとイヤホン、ノート" width="1536" height="1024" loading="lazy">
 </div></section>
 
 <section class="path" id="p3" style="background:var(--pale)"><div class="wrap">
  <div class="path-head"><span class="tag">入口 3</span><h2>心のしくみを知りたい人の3本</h2></div>
- <div class="pgrid">
-  <a class="plead" href="https://lifeengineering.jp/psychology/subconscious-mind/"><img src="lifeengineering-top-window-back.jpg" alt="夕方の窓辺で外を見る女性の後ろ姿" width="1536" height="1024" loading="lazy"><span class="pl-b"><span class="k">まず読む</span><span class="ti">潜在意識とは？心理学と脳科学でわかっていること、俗説との違い</span></span></a>
-  <ul class="pnext"><li><a href="https://lifeengineering.jp/psychology/why-people-cant-change/"><span class="k">つまずいたら</span><span class="ti">自分を変えたいのに変われないのはなぜ？3つの理由と意志に頼らない変わり方</span></a></li><li><a href="https://lifeengineering.jp/goal-achievement/affirmation/"><span class="k">試す</span><span class="ti">アファメーションとは？意味と由来、心理学の研究で分かっていることと、言葉の選び方・やり方</span></a></li></ul>
+ <div class="pgrid ptext">
+  <ul class="pnext"><li><a href="https://lifeengineering.jp/psychology/subconscious-mind/"><span class="k">まず読む</span><span class="ti">潜在意識とは？心理学と脳科学でわかっていること、俗説との違い</span></a></li><li><a href="https://lifeengineering.jp/psychology/why-people-cant-change/"><span class="k">つまずいたら</span><span class="ti">自分を変えたいのに変われないのはなぜ？3つの理由と意志に頼らない変わり方</span></a></li><li><a href="https://lifeengineering.jp/goal-achievement/affirmation/"><span class="k">試す</span><span class="ti">アファメーションとは？意味と由来、心理学の研究で分かっていることと、言葉の選び方・やり方</span></a></li></ul>
  </div>
  <a class="more" href="https://lifeengineering.jp/category/psychology/">心理学の記事を見る</a>
 </div></section>
 
 <section class="path" id="p4" style="background:#fff"><div class="wrap">
  <div class="path-head"><span class="tag">入口 4</span><h2>禅とことばを知りたい人の3本</h2></div>
- <div class="pgrid">
-  <a class="plead" href="https://lifeengineering.jp/meditation/zazen-how-to/"><img src="lifeengineering-top-engawa.jpg" alt="寺の縁側に置かれた坐蒲と庭" width="1536" height="1024" loading="lazy"><span class="pl-b"><span class="k">まず読む</span><span class="ti">坐禅のやり方｜自宅でできる姿勢・呼吸・時間の基本</span></span></a>
-  <ul class="pnext"><li><a href="https://lifeengineering.jp/meditation/nichinichi-kore-kojitsu/"><span class="k">ことばを読む</span><span class="ti">日日是好日とは？意味と読み方、出典の『碧巌録』と雲門の問いを原文で確かめる</span></a></li><li><a href="https://lifeengineering.jp/guide/retreats/zazen-experience/"><span class="k">出かける</span><span class="ti">坐禅体験ができるお寺の探し方｜初めての坐禅会の選び方と作法</span></a></li></ul>
+ <div class="pgrid ptext">
+  <ul class="pnext"><li><a href="https://lifeengineering.jp/meditation/zazen-how-to/"><span class="k">まず読む</span><span class="ti">坐禅のやり方｜自宅でできる姿勢・呼吸・時間の基本</span></a></li><li><a href="https://lifeengineering.jp/meditation/nichinichi-kore-kojitsu/"><span class="k">ことばを読む</span><span class="ti">日日是好日とは？意味と読み方、出典の『碧巌録』と雲門の問いを原文で確かめる</span></a></li><li><a href="https://lifeengineering.jp/guide/retreats/zazen-experience/"><span class="k">出かける</span><span class="ti">坐禅体験ができるお寺の探し方｜初めての坐禅会の選び方と作法</span></a></li></ul>
  </div>
  <a class="more" href="https://lifeengineering.jp/category/meditation/">禅・ことばの記事を見る</a>
 </div></section>
@@ -250,7 +249,7 @@ footer .mock{margin-top:22px;font-size:13px;color:#a9b8b0;border-top:1px solid #
   <p style="margin-top:8px">続かなかった理由を伺い、合う瞑想法を1つ持ち帰れます。</p>
   <ul><li>30分</li><li>オンライン</li><li>無理な勧誘なし</li></ul>
  </div>
- <a class="btn btn-g" href="https://marketingteam2026jpn.github.io/lp-showcase/meisoujuku/">無料カウンセリングの内容を見る <span class="arrow">▶</span></a>
+ <a class="btn btn-g" href="https://marketingteam2026jpn.github.io/lp-showcase/meisoujuku/">無料カウンセリングを見る <span class="arrow">▶</span></a>
 </div></section>
 
 <section><div class="wrap">
