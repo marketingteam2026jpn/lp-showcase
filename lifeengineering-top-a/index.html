@@ -14,7 +14,7 @@
 html{scroll-behavior:smooth}
 body{font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN",sans-serif;color:var(--ink);background:#fff;font-size:17px;line-height:1.85;padding-bottom:76px;-webkit-text-size-adjust:100%}
 a{color:inherit;text-decoration:none}
-img{max-width:100%;display:block}
+img{max-width:100%;height:auto;display:block}
 .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
 header.site{border-bottom:1px solid var(--line);background:#fff}
 header.site .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
@@ -27,8 +27,9 @@ nav.g{display:none}
 .btn-s{min-height:44px;padding:6px 16px;font-size:15px;box-shadow:none}
 .btn-line{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:10px 22px;border:2px solid var(--green);color:var(--green);font-weight:700;border-radius:8px;background:#fff}
 .hero{background:var(--cream)}
+.hero .wrap{padding:0}
 .hero-photo{aspect-ratio:3/2;object-fit:cover;width:100%}
-.hero-body{padding:26px 20px 30px}
+.hero-body{padding:22px 20px 30px}
 .hero h1{font-size:29px;line-height:1.45;font-weight:900;letter-spacing:.01em}
 .hero h1 em{font-style:normal;color:var(--green)}
 .hero .lead{margin-top:12px;color:var(--sub)}
@@ -44,9 +45,9 @@ h2{font-size:25px;line-height:1.5;font-weight:900}
 .door{display:grid;grid-template-columns:54px 1fr 20px;align-items:center;gap:14px;border:2px solid var(--line);border-radius:12px;padding:18px 16px;background:#fff}
 .door:hover{border-color:var(--green)}
 .door .n{width:54px;height:54px;border-radius:50%;background:var(--pale);color:var(--green);display:grid;place-items:center;font-weight:900;font-size:22px}
-.door .q{font-size:14px;color:var(--sub);line-height:1.5}
-.door .t{font-size:20px;font-weight:900;line-height:1.4}
-.door .c{font-size:14px;color:var(--green);font-weight:700}
+.door .q{display:block;font-size:14px;color:var(--sub);line-height:1.5}
+.door .t{display:block;font-size:20px;font-weight:900;line-height:1.4}
+.door .c{display:block;font-size:14px;color:var(--green);font-weight:700}
 .door .ar{color:var(--green);font-weight:900}
 .path{background:var(--pale)}
 .path + .path{background:#fff}
@@ -104,7 +105,7 @@ footer .mock{margin-top:22px;font-size:13px;color:#a9b8b0;border-top:1px solid #
  .hero-body{padding:48px 48px 48px 20px;order:-1}
  .hero h1{font-size:42px}
  .hero .cta .btn{width:auto;min-width:380px}
- .hero-photo{height:100%;min-height:500px;aspect-ratio:auto}
+ .hero-photo{height:100%;min-height:500px;aspect-ratio:auto;object-fit:cover}
  h2{font-size:32px}
  .doors{grid-template-columns:1fr 1fr;gap:18px}
  .steps{grid-template-columns:repeat(3,1fr)}
@@ -120,7 +121,7 @@ footer .mock{margin-top:22px;font-size:13px;color:#a9b8b0;border-top:1px solid #
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
 </style>
 </head>
-<body>
+<body class="home">
 <header class="site"><div class="wrap">
  <a class="logo" href="https://lifeengineering.jp/">人生工学<small>生きるを科学する</small></a>
  <nav class="g">
@@ -134,7 +135,7 @@ footer .mock{margin-top:22px;font-size:13px;color:#a9b8b0;border-top:1px solid #
  <div class="hero-body">
   <h1>瞑想も、引き寄せも。<br><em>研究と原典で確かめて</em><br>今日から試す。</h1>
   <p class="lead">やり方は手順で。効果は「分かっていること」と「まだ分かっていないこと」を分けて書いています。</p>
-  <div class="cta"><a class="btn" href="#register">無料で7日間の瞑想音声を受け取る <span class="arrow">▶</span></a></div>
+  <div class="cta js-cta"><a class="btn" href="#register">無料で7日間の音声を受け取る <span class="arrow">▶</span></a></div>
   <p class="note">1日3分から・メールアドレスだけで登録</p>
   <p class="sv">監修 <b>吉河 幸祈富</b>（瞑想塾 塾長）／記事 <b>180本</b>（2026年12月時点）</p>
  </div>
@@ -144,10 +145,10 @@ footer .mock{margin-top:22px;font-size:13px;color:#a9b8b0;border-top:1px solid #
  <h2>いま知りたいのは、どれですか</h2>
  <p class="h2sub">選ぶと、最初に読む3本へ進みます。</p>
  <div class="doors">
-  <a class="door" href="#p1"><span class="n">1</span><span><span class="q">頭が休まらない。続かなかった</span><span class="t">瞑想を始めたい</span><br><span class="c">瞑想・マインドフルネス 116本</span></span><span class="ar">↓</span></a>
-  <a class="door" href="#p2"><span class="n">2</span><span><span class="q">本当に効くのか確かめたい</span><span class="t">引き寄せ・願いの叶え方</span><br><span class="c">願望実現 8本</span></span><span class="ar">↓</span></a>
-  <a class="door" href="#p3"><span class="n">3</span><span><span class="q">変わりたいのに変われない</span><span class="t">潜在意識・心のしくみ</span><br><span class="c">心理学 19本</span></span><span class="ar">↓</span></a>
-  <a class="door" href="#p4"><span class="n">4</span><span><span class="q">坐禅や、言葉の由来を知りたい</span><span class="t">禅と仏教のことば</span><br><span class="c">坐禅・四字熟語を原文で</span></span><span class="ar">↓</span></a>
+  <a class="door" href="#p1"><span class="n">1</span><span><span class="q">頭が休まらない。続かなかった</span><span class="t">瞑想を始めたい</span><span class="c">瞑想・マインドフルネス 116本</span></span><span class="ar">↓</span></a>
+  <a class="door" href="#p2"><span class="n">2</span><span><span class="q">本当に効くのか確かめたい</span><span class="t">引き寄せ・願いの叶え方</span><span class="c">願望実現 8本</span></span><span class="ar">↓</span></a>
+  <a class="door" href="#p3"><span class="n">3</span><span><span class="q">変わりたいのに変われない</span><span class="t">潜在意識・心のしくみ</span><span class="c">心理学 19本</span></span><span class="ar">↓</span></a>
+  <a class="door" href="#p4"><span class="n">4</span><span><span class="q">坐禅や、言葉の由来を知りたい</span><span class="t">禅と仏教のことば</span><span class="c">坐禅・四字熟語を原文で</span></span><span class="ar">↓</span></a>
  </div>
 </div></section>
 
@@ -183,7 +184,7 @@ footer .mock{margin-top:22px;font-size:13px;color:#a9b8b0;border-top:1px solid #
   <div class="days"><div>1日目<b>3分</b></div><div>2日目<b>3分</b></div><div>3日目<b>5分</b></div><div>4日目<b>5分</b></div><div>5日目<b>5分</b></div><div>6日目<b>5分</b></div><div>7日目<b>7分</b></div></div>
   <img src="lifeengineering-top-audio-desk.jpg" alt="机の上のスマートフォンとイヤホン、ノート" width="1536" height="1024" loading="lazy">
  </div>
- <form class="form" onsubmit="return false">
+ <form class="form js-cta" onsubmit="return false">
   <label for="em">メールアドレス</label>
   <input id="em" type="email" placeholder="例）name@example.com" autocomplete="email">
   <button class="btn" type="submit" style="border:0;cursor:pointer;font-family:inherit">無料で受け取る <span class="arrow">▶</span></button>
@@ -252,6 +253,9 @@ footer .mock{margin-top:22px;font-size:13px;color:#a9b8b0;border-top:1px solid #
  <p class="mock">これはトップページのデザイン案A（入口型）の見本です。登録フォームは動きません。記事のタイトルとリンクは公開中のものです。</p>
 </div></footer>
 
-<div class="sticky"><a class="btn" href="#register">無料で7日間の瞑想音声を受け取る <span class="arrow">▶</span></a></div>
+<div class="sticky"><a class="btn" href="#register">無料で7日間の音声を受け取る <span class="arrow">▶</span></a></div>
+<script>
+(function(){var s=document.querySelector('.sticky'),t=document.querySelectorAll('.js-cta');if(!s||!('IntersectionObserver' in window))return;var v=new Set();var o=new IntersectionObserver(function(es){es.forEach(function(e){e.isIntersecting?v.add(e.target):v.delete(e.target)});s.style.display=v.size?'none':''});t.forEach(function(e){o.observe(e)})})();
+</script>
 </body>
 </html>

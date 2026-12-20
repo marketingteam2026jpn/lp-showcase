@@ -14,7 +14,7 @@
 html{scroll-behavior:smooth}
 body{font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN",sans-serif;color:var(--ink);background:#fff;font-size:17px;line-height:1.85;padding-bottom:76px;-webkit-text-size-adjust:100%}
 a{color:inherit;text-decoration:none}
-img{max-width:100%;display:block}
+img{max-width:100%;height:auto;display:block}
 .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
 .serif{font-family:"Noto Serif JP","Hiragino Mincho ProN",serif}
 .top{text-align:center;padding:18px 0 12px;border-bottom:3px double var(--ink)}
@@ -30,8 +30,8 @@ img{max-width:100%;display:block}
 .lead-story h1{font-family:"Noto Serif JP",serif;font-weight:700;font-size:30px;line-height:1.45;margin:14px 0 8px}
 .lead-story .dek{color:var(--sub)}
 .series{list-style:none;margin-top:16px;border-top:1px solid var(--ink)}
-.series a{display:grid;grid-template-columns:5.2em 1fr;gap:12px;padding:13px 0;border-bottom:1px solid var(--line);align-items:baseline}
-.series .w{font-family:"Noto Serif JP",serif;font-weight:700;font-size:19px;line-height:1.4}
+.series a{display:grid;grid-template-columns:6.2em 1fr;gap:12px;padding:13px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.series .w{white-space:nowrap;font-family:"Noto Serif JP",serif;font-weight:700;font-size:19px;line-height:1.4}
 .series .s{font-size:15px;line-height:1.6;color:var(--sub)}
 .textlink{display:inline-block;margin-top:14px;font-weight:700;border-bottom:2px solid var(--ink)}
 .btn{display:flex;align-items:center;justify-content:center;gap:8px;background:var(--green);color:#fff;font-weight:700;border-radius:6px;min-height:60px;padding:12px 22px;font-size:18px;line-height:1.4;box-shadow:0 3px 0 var(--green-d);border:0;width:100%;font-family:inherit;cursor:pointer}
@@ -103,6 +103,7 @@ footer .mock{margin-top:20px;font-size:13px;color:#aaa79c;border-top:1px solid #
  .sp-only{display:none}
  .pc-only{display:block}
  .cols{display:grid;grid-template-columns:1fr 1fr;gap:56px}
+ .newcol{margin-top:0!important}
  .feature2{grid-template-columns:1fr 1fr;gap:36px;align-items:center}
  .shelves{grid-template-columns:repeat(4,1fr);gap:28px}
  .policy .in{grid-template-columns:1.2fr 1fr;gap:56px;align-items:start}
@@ -113,7 +114,7 @@ footer .mock{margin-top:20px;font-size:13px;color:#aaa79c;border-top:1px solid #
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
 </style>
 </head>
-<body>
+<body class="home">
 <div class="top"><div class="wrap">
  <a class="logo" href="https://lifeengineering.jp/">人生工学</a>
  <p class="tagline">瞑想と心のしくみを、研究と原典で確かめるメディア　監修 吉河 幸祈富</p>
@@ -149,7 +150,7 @@ footer .mock{margin-top:20px;font-size:13px;color:#aaa79c;border-top:1px solid #
   </article>
  </main>
  <aside class="side" id="register">
-  <form class="regbox" onsubmit="return false">
+  <form class="regbox js-cta" onsubmit="return false">
    <p class="free">無料・メールで届く</p>
    <h2>はじめての7日間<br>瞑想音声</h2>
    <ul><li>1日3分から。音声7本（合計33分）</li><li>1日1行の記録シートつき</li></ul>
@@ -251,6 +252,9 @@ footer .mock{margin-top:20px;font-size:13px;color:#aaa79c;border-top:1px solid #
  <p class="mock">これはトップページのデザイン案B（雑誌型）の見本です。登録フォームは動きません。記事のタイトルとリンクは公開中のもので、「よく読まれている記事」は今のトップの人気記事欄から取りました。</p>
 </div></footer>
 
-<div class="sticky"><a class="btn" href="#register">無料で7日間の瞑想音声を受け取る <span class="arrow">▶</span></a></div>
+<div class="sticky"><a class="btn" href="#register">無料で7日間の音声を受け取る <span class="arrow">▶</span></a></div>
+<script>
+(function(){var s=document.querySelector('.sticky'),t=document.querySelectorAll('.js-cta');if(!s||!('IntersectionObserver' in window))return;var v=new Set();var o=new IntersectionObserver(function(es){es.forEach(function(e){e.isIntersecting?v.add(e.target):v.delete(e.target)});s.style.display=v.size?'none':''});t.forEach(function(e){o.observe(e)})})();
+</script>
 </body>
 </html>
