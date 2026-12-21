@@ -1,0 +1,83 @@
+/* SpeakNow 本家（speaknow.me）の見た目に合わせる共通スキン。各案の <style> の後に読む。
+   色・書体・ボタンは 2026-12-21 に本家トップと予約ページから測った値。 */
+:root{
+  --blue:#046BD2;--navy:#0D3378;--pale:#F1F8FF;--pale2:#E2F0FF;
+  --ink:#1E293B;--text:#334155;--line:#D6E3F3;
+  --o1:#FD720C;--o2:#FD983B;--o-shadow:#A54501;
+  --min:"Shippori Mincho","游明朝","Yu Mincho",YuMincho,"Hiragino Mincho ProN","ヒラギノ明朝 ProN",serif;
+  --sans:"Noto Sans JP","Hiragino Kaku Gothic ProN","Hiragino Sans",sans-serif;
+  --tab:linear-gradient(270deg,#6EC1E4 0%,#046BD2 100%);
+  --deep:linear-gradient(0deg,#1F8DDA 0%,#0061A5 100%);
+}
+body{font-family:var(--sans);color:var(--text);background:#fff}
+.w{background:#fff}
+a{color:var(--blue)}
+.mock{background:#2f2f2f;font-size:14px;padding:4px 10px}
+.mock a{color:#fff}
+
+/* ヘッダー：本家と同じロゴ＋右上の予約ボタン画像 */
+.sn-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px;background:#fff}
+.sn-head .lg{width:116px;height:auto}
+.sn-head .hb{width:195px;height:auto}
+.sn-head a{display:block;line-height:0}
+
+/* 見出し：明朝・黒・中央、強調だけ青。上の小さな一行は青のゴシック */
+h1,h2,h3{font-family:var(--min);font-weight:600;letter-spacing:.02em}
+h2{font-size:24px;line-height:1.55;color:#000;text-align:center;margin-bottom:22px}
+h2 small,h2 .h-sub,h2 .small{display:block;font-family:var(--sans);font-size:15px;font-weight:700;color:var(--blue);letter-spacing:.04em;margin-bottom:6px}
+h2 .mk,h2 .em,h2 em{background:none;color:var(--blue);font-style:normal}
+h3{color:var(--ink)}
+.alt{background:var(--pale)}
+.note,.src,.small.src{color:#566078}
+
+/* 予約ボタン：本家のオレンジの丸ボタン（右に白丸の矢印・下に濃い影） */
+.btn{position:relative;display:block;width:100%;font-family:var(--sans);font-weight:700;font-size:20px;line-height:1.35;letter-spacing:.02em;text-align:center;color:#fff;
+  background:linear-gradient(90deg,var(--o1) 0%,var(--o2) 100%);border:0;border-radius:999px;padding:15px 52px 14px;box-shadow:0 5px 0 var(--o-shadow);text-decoration:none}
+.btn::after{content:"";position:absolute;right:14px;top:50%;width:28px;height:28px;margin-top:-14px;border-radius:50%;
+  background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 16'%3E%3Cpath d='M2 2l6 6-6 6' fill='none' stroke='%23FD720C' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/8px 13px no-repeat}
+.btn small{display:block;font-size:14px;font-weight:700;color:#fff;margin-top:1px;opacity:.95}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 var(--o-shadow)}
+.btn[disabled]{background:#fff;color:#566078;border:2px solid #A9B4C6;box-shadow:none}
+.btn[disabled]::after{display:none}
+.btn[disabled] small{color:#566078}
+.cta-img{display:block;line-height:0}
+.cta-img img{width:100%;height:auto}
+
+/* 下の固定ボタン：本家と同じ画像をそのまま浮かせる */
+.fix{background:none;border:0;box-shadow:none;padding:0 10px calc(10px + env(safe-area-inset-bottom))}
+.fix .cta-img{max-width:420px;margin:0 auto;filter:drop-shadow(0 4px 10px rgba(13,51,120,.25))}
+
+/* 青い帯のセクション（本家「高すぎると思いませんか？」と同じ濃い青） */
+.sn-deep{background:var(--deep);color:#fff}
+.sn-deep h2{color:#fff}
+.sn-deep h2 small{color:#CFE7FF}
+
+
+@media (min-width:960px){
+  .sn-head{padding:14px 48px}
+  .sn-head .lg{width:150px}
+  h2{font-size:32px;margin-bottom:32px}
+}
+
+/* 本家トップのFV画像（見出し文字だけ消したもの）を土台に、見出しを重ねる */
+.snfv-wrap{background:#3F9BCB}
+.snfv{position:relative;max-width:480px;margin:0 auto;container-type:inline-size;color:#fff}
+.snfv-bg{display:block;width:100%;height:auto}
+.snfv-t{position:absolute;left:5.4cqw;right:5cqw;top:6.4cqw}
+.snfv-for{font-family:var(--min);font-weight:600;font-size:4cqw;line-height:1.5;letter-spacing:.04em}
+.snfv h1{font-family:var(--min);font-weight:600;font-size:6.7cqw;line-height:1.5;letter-spacing:.03em;color:#fff;margin-top:1cqw;text-shadow:0 1px 3px rgba(0,60,110,.25);word-break:keep-all}
+.snfv-sub{position:absolute;left:5.4cqw;top:50.5cqw;width:66cqw;font-family:var(--min);font-weight:600;font-size:4cqw;line-height:1.6;letter-spacing:.02em}
+.snfv-cta{position:absolute;left:2.5cqw;right:2.5cqw;bottom:1.2cqw;display:block;line-height:0}
+.snfv-cta img{width:100%;height:auto}
+.snfv .btn.snfv-cta{line-height:1.35;left:5cqw;right:5cqw;bottom:5cqw;width:auto}
+.fix{visibility:hidden}
+.fix.show{visibility:visible}
+
+/* 幅の広い画面：スマホ幅のFVをそのまま中央に置く（にじませない） */
+@media (min-width:600px){
+  .snfv-wrap{background:var(--pale2)}
+}
+@media (min-width:960px){
+  .snfv{max-width:400px}
+}
+.snfv-cta{left:1.5cqw;right:1.5cqw}

@@ -204,27 +204,103 @@ footer{padding:20px;background:#f6f8fb}
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
 </style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Shippori+Mincho:wght@600;700&family=Roboto:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="sn/skin.css">
+<style id="sn-c">
+body{background:var(--pale)}
+.w{box-shadow:none}
+h2{color:#000}
+/* FV */
+.hero{background:#3d99c8 url(sn/hero_bg.jpg) center top/cover;padding:16px 20px 22px}
+.kicker{background:#fff;border:0;border-radius:14px;line-height:1.45;color:#0D5FAE;font-family:var(--min);font-weight:700;padding:3px 16px}
+.hero h1{font-size:27px;line-height:1.5;text-shadow:0 1px 8px rgba(0,60,110,.35)}
+.hero h1 .em{color:#fff;background:linear-gradient(transparent 86%,#FFD94A 86%)}
+.photo img{border-radius:0;border:2px solid #fff;background:#fff}
+.photo figcaption{color:#fff}
+.fact{border-radius:4px}
+.fact b{font-family:var(--min);font-weight:700;font-size:25px;color:var(--blue)}
+.hero .btn{box-shadow:0 5px 0 var(--o-shadow)}
+.hero .note{color:#fff}
+/* 会話 */
+.chat{background:var(--pale)}
+.chat-head{justify-content:center}
+.chat-head h2{font-size:23px}
+.h-sub{display:inline;font-family:var(--sans)}
+.steps > span.done{border-color:var(--blue);color:var(--blue)}
+.steps > span.now{border-color:var(--o1);color:#A54501}
+.av{background:var(--blue)}
+.msg{border-color:var(--line);border-radius:2px 12px 12px 12px}
+.msg .q{color:#000;font-family:var(--min);font-weight:600}
+.row.me .msg{background:var(--blue);border-color:var(--blue);border-radius:12px 2px 12px 12px}
+.opt{border:1px solid var(--blue);border-radius:4px;color:var(--ink);box-shadow:0 2px 0 #C9DBF1}
+.opt::after{border-color:var(--blue)}
+.sub-btn{border:1px solid var(--blue);color:var(--blue);border-radius:999px}
+.voice .who,.take-title,.ans dd,.plan b,.vc .who b,.price b,.day > span{color:#000}
+.voice .who b,.vc .who b,.take-title{font-family:var(--min);font-weight:600}
+.ba dt{border-radius:999px;padding:1px 14px}
+.ba dt.b{background:#54595F;color:#fff}
+.ba dt.a{background:var(--tab);color:#fff}
+.take li::before,.plan li::before{background:var(--blue);border-radius:0;font-family:Roboto,sans-serif;font-weight:600}
+.gift-line{background:var(--pale);border-color:var(--line);border-radius:0}
+.slot{border:1px solid #B5C6DE;border-radius:4px;color:var(--ink)}
+.slot[aria-pressed="true"]{border-color:var(--blue);background:var(--pale2);color:var(--navy);box-shadow:inset 0 0 0 1px var(--blue)}
+.confirm{border:2px solid var(--blue);border-radius:0}
+/* 会話の下 */
+.alt{background:var(--pale)}
+#about summary::after{border-color:var(--blue)}
+.ok{display:block}
+.ok > span{display:block;background:none;color:var(--ink);border-radius:0;padding:2px 0 2px 1.4em;position:relative;font-size:16px}
+.ok > span::before{content:"✓";position:absolute;left:0;color:var(--blue);font-weight:700}
+.gimg{display:block;width:100%;max-width:520px;margin:0 auto 16px}
+ol.gift{gap:0}
+ol.gift li{border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;padding:10px 4px}
+ol.gift li::before{background:var(--blue);border-radius:0;font-family:Roboto,sans-serif;font-weight:600}
+.stat{border:0;border-radius:0;background:var(--pale)}
+.stat .num{font-family:var(--min);font-weight:700;font-size:38px;color:var(--blue)}
+.team{background:var(--pale2);border-radius:0}
+.duo dt{color:var(--blue)}
+.price{border:2px solid var(--blue);border-radius:0}
+.price b{font-family:var(--min);font-weight:700}
+.price b.zero{color:#E8590C}
+.cal{border:2px solid var(--blue);border-radius:0}
+footer{background:var(--navy)}
+footer .small{color:#DCE8FA}
+.fix{background:rgba(255,255,255,.96);border-top:1px solid var(--line);padding:8px 16px calc(12px + env(safe-area-inset-bottom))}
+@media (min-width:640px){.w{border-radius:0}}
+.hero{background:#fff;padding:0 0 18px;color:var(--text)}
+.hero .snfv h1{margin-top:6cqw}
+.hero-under{padding:14px 20px 0}
+.cta-note{color:var(--ink);font-size:16px}
+.skip{color:var(--blue)}
+.hero .note{color:#334155;font-size:15px}
+.steps > span{color:#566078}
+.av{background:#fff url(sn/icon.png) center/cover;font-size:0;border:1px solid var(--line)}
+.steps > span{color:#334155;font-size:15px}
+.stat{background:none;border-bottom:1px solid var(--line);padding:10px 6px 12px}
+.team{background:none;border-top:2px solid var(--blue);padding:14px 0 0;margin-top:20px}
+.take-title{font-size:19px}
+</style>
 </head>
 <body>
 <div class="w">
 <div class="mock">社内確認用の試作です。予約は送信されません</div>
 
+<header class="sn-head"><img class="lg" src="sn/logo.png" width="300" height="90" alt="SpeakNow"><a href="#chat"><img class="hb" src="sn/header_btn.png" width="350" height="80" alt="無料カウンセリングを予約する（満足度95%）"></a></header>
 <header class="hero">
-  <p class="kicker"><span class="nw">日本人コーチの英語コーチング SpeakNow</span><br>無料カウンセリング</p>
-  <h1>英語が続かなかった原因と<br>あなた専用の学習計画を<br><span class="em">無料で持ち帰る</span></h1>
-  <figure class="photo">
-    <img src="img/voice-nishi.jpg" width="800" height="450" alt="受講者の西さんと担当コーチの木村さん。動画のタイトルは「1人では続かなかった英語学習が6ヶ月で習慣になった」" fetchpriority="high">
-    <figcaption>受講者 西さんのインタビュー<span class="nw">（公式YouTube）より</span></figcaption>
-  </figure>
-  <div class="facts" aria-label="SpeakNowの実績">
-    <div class="fact"><b>0円</b>相談料<br><span class="nw">約60分</span></div>
-    <div class="fact"><b>95%</b>6か月以上の<br>継続率※</div>
-    <div class="fact"><b>1%台</b>日本人コーチ<br>の採用倍率</div>
+  <div class="snfv-wrap"><div class="snfv">
+    <img class="snfv-bg" src="sn/hero_fv.jpg" width="703" height="1125" alt="コーチ満足度97.9%、価格満足度95%以上、6ヶ月以上継続率90.5%。業界最安級 月額29,800円〜、入会金無料・教材費無料（SpeakNow公式サイトのファーストビュー）">
+    <div class="snfv-t">
+      <h1>英語が続かなかった原因と<br>あなた専用の学習計画を<br>無料で持ち帰る</h1>
+    </div>
+    <p class="snfv-sub"><span class="nw">無料カウンセリング 約60分</span><br><span class="nw">日本人コーチがご案内します</span></p>
+    <a class="btn snfv-cta" href="#chat" id="start">質問に答えて予約する<small>3問・約1分</small></a>
+  </div></div>
+  <div class="hero-under">
+    <p class="cta-note">3問に答えると、あなたに近い受講者の体験と<span class="nw">空き日時が出ます</span></p>
+    <a class="skip" href="#reserve">質問なしで日時を選ぶ</a>
+    <p class="note"><span class="nw">無理な勧誘はありません。</span><span class="nw">英語が話せなくても大丈夫です。</span></p>
   </div>
-  <a class="btn" href="#chat" id="start">質問に答えて予約する<small>3問・約1分</small></a>
-  <p class="cta-note">3問に答えると、あなたに近い受講者の体験と<br><span class="nw">空き日時が出ます</span></p>
-  <a class="skip" href="#reserve">質問なしで日時を選ぶ</a>
-  <p class="note">無理な勧誘はありません。<br>英語が話せなくても受けられます。<br>※数字の条件と出典はページ下部に記載</p>
 </header>
 
 <section class="chat" id="chat" aria-labelledby="chat-title">
@@ -251,6 +327,7 @@ footer{padding:20px;background:#f6f8fb}
 
 <section class="alt" id="gifts">
   <h2>参加した方に<span class="em">8大学習特典</span></h2>
+  <img class="gimg" src="sn/booking_fv.png" width="528" height="187" loading="lazy" alt="">
   <ol class="gift">
     <li>レベル別 英語学習ロードマップ</li>
     <li>多忙な社会人の学習時間捻出術</li>

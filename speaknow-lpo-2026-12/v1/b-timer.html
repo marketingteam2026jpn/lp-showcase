@@ -1,0 +1,701 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>B案 今ここで決める理由（10分以内の予約確定で学習計画書つき・試作）</title>
+<style>
+
+:root{--navy:#0f2a52;--blue:#1b56c4;--ink:#1d2433;--sub:#46516a;--line:#d7deea;--cta:#c43f0b;--ctad:#8a2c06;--bg:#eef2f8;--sky:#eaf2ff;--cream:#fff6ea;--amber:#e9a55a;--rust:#a8360a}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Noto Sans JP','Hiragino Kaku Gothic ProN','Hiragino Sans',Meiryo,sans-serif;font-size:18px;line-height:1.8;color:var(--ink);background:var(--bg);line-break:strict;word-break:auto-phrase;text-wrap:pretty;-webkit-text-size-adjust:100%}
+img{display:block;max-width:100%;height:auto}
+a{color:var(--blue);text-underline-offset:3px}
+b,strong{font-weight:700}
+.w{max-width:560px;margin:0 auto;background:#fff;padding-bottom:40px}
+.nb{display:inline-block}
+/* 文節での改行（auto-phrase）が効かないブラウザ（Safari など）だけ：文字の間では折り返さず、JSが文節の切れ目に入れた <wbr> でだけ折り返す */
+html.nophrase body{word-break:keep-all;overflow-wrap:anywhere}
+a[href^="https://speaknow.me"]{white-space:nowrap}
+.mock{background:#2b2f36;color:#fff;font-size:15px;line-height:1.45;text-align:center;padding:4px 8px;letter-spacing:-.02em}
+.mock a{color:#fff}
+.mock span{display:block;color:#d3d8e1}
+.mock span.nb{display:inline-block}
+section{padding:36px 20px}
+h1{font-size:28px;line-height:1.42;color:var(--navy);letter-spacing:.01em}
+h2{font-size:24px;line-height:1.5;text-align:center;color:var(--navy);margin-bottom:20px;text-wrap:balance}
+h3{font-size:19px;line-height:1.55;color:var(--navy)}
+.em{color:#b5390b}
+.alt{background:var(--bg)}
+
+/* ボタン（常に最大の視認要素） */
+.btn{display:block;width:100%;text-align:center;background:var(--cta);color:#fff;font-weight:700;font-size:21px;line-height:1.4;padding:17px 10px;border:0;border-radius:40px;text-decoration:none;cursor:pointer;box-shadow:0 5px 0 var(--ctad);font-family:inherit}
+.btn:hover{background:#a9360a}
+.btn:focus-visible,.slot:focus-visible,.x:focus-visible,.close:focus-visible,a:focus-visible{outline:3px solid #1b56c4;outline-offset:3px}
+.btn .bs{display:block;font-size:15px;font-weight:500;margin-top:2px}
+.cta-wrap{margin-top:24px}
+.hero .cta-wrap{margin-top:16px}
+.cta-note{font-size:15px;color:var(--sub);text-align:center;margin-top:12px}
+
+/* FV */
+.hero{background:var(--sky);padding:12px 20px 26px;display:flex;flex-direction:column}
+.ph{margin:0;display:grid;grid-template-columns:58% 1fr;gap:12px;align-items:center}
+.ph img{border-radius:10px;width:100%}
+.ph figcaption{font-size:15px;line-height:1.5;color:var(--sub)}
+.ph .q{display:block;font-size:17px;line-height:1.45;font-weight:700;color:var(--navy)}
+.ph .nm{display:block;margin-top:4px}
+.ph figcaption a{color:var(--blue)}
+.hero h1{margin-top:12px}
+.lead{font-size:15px;color:var(--sub);margin-top:2px}
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:12px}
+.chips span{font-size:15px;line-height:1.4;background:#fff;color:var(--navy);border:1px solid #b9c8e3;border-radius:6px;padding:4px 6px;font-weight:700;white-space:nowrap}
+.proof{margin-top:10px;background:#fff;border-radius:10px;padding:6px 14px 8px}
+.proof .pr{display:flex;align-items:baseline;gap:8px}
+.proof .kl{font-size:22px;font-weight:700;color:var(--navy);line-height:1.2}
+.proof .pd{font-size:15px;line-height:1.5;color:var(--sub)}
+.proof .pc{border-top:1px solid var(--line);margin-top:6px;padding-top:6px;font-size:16px!important;font-weight:700;color:var(--navy)!important}
+.proof .num{font-size:32px;font-weight:700;color:var(--blue);line-height:1;font-variant-numeric:tabular-nums}
+.proof .num small{font-size:20px}
+.proof p{font-size:15px;line-height:1.5;color:var(--ink)}
+.proof p span{color:var(--sub)}
+
+/* 10分以内の特典（タイマーは補助） */
+.offer{margin-top:10px;border:2px solid var(--amber);background:var(--cream);border-radius:12px;padding:12px 14px}
+.offer .row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:4px}
+.offer .txt{font-size:20px;line-height:1.5}
+.offer .txt b{color:var(--rust)}
+.offer .lbl{font-size:15px;line-height:1.4;color:#6b3d12;font-weight:700}
+.clock{flex:none;font-size:15px;line-height:1.2;color:#6b3d12;background:#fff;border:1px solid #f0c48f;border-radius:20px;padding:3px 10px;white-space:nowrap}
+.clock b{font-size:20px;color:var(--rust);font-variant-numeric:tabular-nums;margin-left:4px}
+.offer .more{font-size:18px;line-height:1.6;color:#3d3328}
+.offer .cond{font-size:15px;line-height:1.55;color:#5a4a3a;margin-top:6px}
+.st-expired .offer,.st-none .offer{border-color:#b9c8e3;background:#fff}
+.st-expired .offer .txt b,.st-none .offer .txt b{color:var(--navy)}
+.offer .btn{margin-top:12px;font-size:19px;padding:15px 8px}
+.offer .more{margin-top:12px}
+
+/* 状態で出し分け（期限内／期限後／お渡し対象） */
+[data-show]{display:none!important}
+.st-active [data-show~="active"],.st-expired [data-show~="expired"],.st-none [data-show~="none"]{display:block!important}
+
+/* 受講者の声 */
+.vc{border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-bottom:22px;background:#fff}
+.vc .th{position:relative;display:block}
+.vc .th{text-decoration:none}
+.vc .play{display:flex;align-items:center;justify-content:center;gap:10px;background:var(--navy);color:#fff;font-size:16px;font-weight:700;padding:9px 12px;text-decoration:underline;text-underline-offset:3px}
+.vc .play::before{content:"";border-style:solid;border-width:8px 0 8px 13px;border-color:transparent transparent transparent #fff}
+.vc .bd{padding:16px 16px 18px}
+.who{font-size:15px;color:var(--sub);line-height:1.5}
+.who b{display:block;font-size:19px;color:var(--navy)}
+.ba{margin-top:12px}
+.ba dt{display:inline-block;font-size:15px;font-weight:700;line-height:1.4;border-radius:4px;padding:2px 8px;margin-top:10px}
+.ba dt.b{background:#e7ebf2;color:#3b4660}
+.ba dt.a{background:#ffe8d6;color:#8a2c06}
+.ba dd{font-size:18px;line-height:1.7;margin-top:4px}
+.ba dd.a{font-weight:700}
+.coach{font-size:15px;line-height:1.6;color:var(--sub);background:var(--bg);border-radius:8px;padding:8px 12px;margin-top:12px}
+.lk{font-size:16px;margin-top:10px}
+.src{font-size:15px;line-height:1.6;color:var(--sub);margin-top:14px}
+.src a{color:var(--sub)}
+
+/* 持ち帰れるもの */
+.get{list-style:none;counter-reset:g}
+.get li{counter-increment:g;position:relative;padding:14px 0 14px 46px;border-bottom:1px solid var(--line)}
+.get li::before{content:counter(g);position:absolute;left:0;top:15px;width:32px;height:32px;border-radius:50%;background:var(--navy);color:#fff;font-size:17px;font-weight:700;line-height:32px;text-align:center}
+.get li b{display:block;font-size:19px;color:var(--navy);line-height:1.55}
+.get li span{display:block;font-size:18px;color:var(--sub);line-height:1.6;margin-top:2px}
+.plus{font-size:18px;color:var(--sub);margin-top:12px}
+.gift{margin-top:26px;border:2px solid var(--amber);border-radius:12px;padding:16px 16px 10px;background:var(--cream)}
+.gift h3{text-align:center;margin-bottom:8px}
+.gift ol{list-style:none;counter-reset:n}
+.gift li{counter-increment:n;font-size:18px;line-height:1.55;padding:7px 0 7px 34px;position:relative;border-top:1px dashed #efc999}
+.gift li:first-child{border-top:0}
+.gift li::before{content:counter(n);position:absolute;left:0;top:10px;width:24px;height:24px;border-radius:5px;background:#b5390b;color:#fff;font-size:15px;line-height:24px;text-align:center;font-weight:700}
+.sat{text-align:center;font-size:17px;margin-top:16px}
+.sat b{color:var(--blue);font-size:22px}
+.sat.top{margin:-8px 0 14px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+.sat span{display:block;font-size:15px;color:var(--sub)}
+
+/* 数字 */
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 10px;text-align:center}
+.stat .k{font-size:15px;line-height:1.5;color:var(--sub)}
+.stat .v{font-size:40px;font-weight:700;color:var(--blue);line-height:1.15;font-variant-numeric:tabular-nums}
+.stat .v small{font-size:20px}
+.stat .d{font-size:15px;line-height:1.5;color:var(--sub);margin-top:4px}
+.stat.wide{grid-column:1/-1}
+.stat.wide .pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:4px}
+.stat.wide .pair div{font-size:15px;color:var(--sub);line-height:1.4}
+.stat.wide .pair b{display:block;font-size:34px;color:var(--blue);line-height:1.2}
+.team{display:grid;gap:10px}
+.cvh{text-align:center;margin:28px 0 12px}
+.cv{padding:14px 0;border-top:1px solid var(--line)}
+.cw{font-size:15px;color:var(--sub);line-height:1.5}
+.cq{font-size:18px;font-weight:700;color:var(--navy);line-height:1.6;margin-top:2px}
+.cs{font-size:18px;line-height:1.6;margin-top:2px}
+.team div{border-left:5px solid var(--blue);background:#fff;padding:10px 14px;border-radius:0 8px 8px 0}
+.team b{display:block;font-size:18px;color:var(--navy)}
+.team span{font-size:18px;color:var(--sub);line-height:1.6}
+
+/* 費用 */
+.dots{list-style:none}
+.dots li{position:relative;padding:10px 0 10px 24px;border-bottom:1px solid var(--line)}
+.dots li::before{content:"";position:absolute;left:4px;top:22px;width:9px;height:9px;border-radius:50%;background:var(--cta)}
+.dots li small{display:block;font-size:15px;color:var(--sub)}
+.price{font-size:22px;color:var(--navy)}
+
+/* 予約 */
+.rsv{background:var(--sky)}
+.rs-lead{text-align:center;font-size:18px;color:var(--sub);margin:-10px 0 14px}
+.state{border-radius:10px;padding:10px 14px;font-size:18px;line-height:1.55;margin-bottom:14px}
+.state.a{background:var(--cream);border:2px solid var(--amber)}
+.state.c{background:#eef8f1;border:2px solid #5aa874}
+.state.e{background:#f4f6f9;border:2px solid #c9d0dc;color:var(--sub)}
+.cal{background:#fff;border:2px solid var(--navy);border-radius:14px;padding:6px 14px 14px}
+.day{padding-top:10px}
+.dh{font-size:17px;font-weight:700;color:var(--navy);margin-bottom:6px}
+.ts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.slot{border:2px solid #b9c5da;background:#fff;color:var(--ink);border-radius:10px;padding:11px 2px;font-size:19px;font-weight:700;text-align:center;cursor:pointer;font-family:inherit;font-variant-numeric:tabular-nums}
+.slot:hover{border-color:var(--cta)}
+.slot[aria-pressed="true"]{border-color:var(--cta);background:#fff0e6;color:#8a2c06;box-shadow:inset 0 0 0 1px var(--cta)}
+.cf{margin-top:16px;background:#fff;border:2px solid var(--cta);border-radius:14px;padding:16px}
+.cf .k{font-size:15px;color:var(--sub)}
+.cf .v{font-size:22px;font-weight:700;color:var(--navy);line-height:1.5}
+.code{margin-top:10px;background:#eef8f1;border:1px solid #5aa874;border-radius:8px;padding:8px 12px;font-size:18px;color:#1f5a33}
+.cf .cst{margin-top:10px;background:var(--cream);border:1px solid #f0c48f;border-radius:8px;padding:8px 12px;font-size:18px;line-height:1.6}
+.cf .cst b{color:var(--rust);white-space:nowrap}
+.code b{white-space:nowrap;font-size:20px;letter-spacing:.02em;font-variant-numeric:tabular-nums}
+.code span{display:block;font-size:15px;margin-left:-.5em}
+.cf .btn{margin-top:14px}
+.dn{margin-top:16px;background:#fff;border:2px solid #5aa874;border-radius:14px;padding:16px}
+.dn p+p{margin-top:8px}
+.dn .s{font-size:18px;color:var(--sub);line-height:1.7}
+.dn .w1{display:none}.dn.win .w1{display:block}.dn.win .w0{display:none!important}
+.dn .w0{margin-top:14px}
+.dn .dl{margin-top:8px;font-size:18px;line-height:1.6;color:#1f5a33}.dn .dl b{font-size:20px}
+.inote .ih{margin-top:10px}
+.chips .c95{display:none}
+.small{font-size:15px;color:var(--sub);text-align:center;margin-top:12px}
+.terms{margin-top:22px;background:#fff;border-radius:12px;padding:16px;border:1px solid var(--line)}
+.terms h3{font-size:18px;margin-bottom:6px}
+.terms li{list-style:none;position:relative;font-size:15px;line-height:1.65;padding:4px 0 4px 18px;color:var(--ink)}
+.terms li::before{content:"※";position:absolute;left:0;color:var(--sub)}
+.foot{padding:24px 20px 30px;font-size:15px;color:var(--sub);line-height:1.7;border-top:1px solid var(--line)}
+.foot a{color:var(--sub)}
+.inote{margin-top:12px;padding:10px 12px;border:1px dashed #9aa6bb;border-radius:8px;background:#f6f8fb}
+
+/* 画面下の固定CTA（ファーストビューのCTAが見えない時・予約欄が見えない時だけ） */
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:20;padding:8px 16px 14px;background:rgba(255,255,255,.97);border-top:1px solid #cfd7e6;box-shadow:0 -4px 14px rgba(15,42,82,.08);transition:transform .25s ease}
+.bar.hide{transform:translateY(120%);visibility:hidden}
+.bar .in{max-width:528px;margin:0 auto}
+.bar .t{font-size:15px;line-height:1.4;text-align:center;color:#6b3d12;margin-bottom:6px}
+.bar .t b{font-size:18px;color:var(--rust);font-variant-numeric:tabular-nums;margin-left:4px}
+.bar .t.c{color:#1f6b3a}
+.gift .gs{text-align:center;font-size:15px;color:var(--sub);margin:-4px 0 6px}
+.bar .t b{white-space:nowrap}
+.bar.notime .t{display:none!important}
+.bar .btn{font-size:20px;padding:13px 10px}
+.cta-wrap .btn{font-size:20px}
+
+/* 離脱時の案内（PCのみ） */
+.ov{position:fixed;inset:0;background:rgba(10,18,35,.62);z-index:40;display:flex;align-items:center;justify-content:center;padding:20px}
+.ov[hidden]{display:none}
+.pop{position:relative;background:#fff;border-radius:16px;padding:30px 28px 22px;max-width:460px;width:100%}
+.pop .k{font-size:15px;color:var(--sub);text-align:center}
+.pop h2{margin:2px 0 12px;font-size:23px}
+.pop p{font-size:18px;line-height:1.7}
+.pop .dots{margin-top:10px}
+.pop .pcond{font-size:15px;line-height:1.6;color:var(--sub);margin-top:8px}
+.pop .dots li{font-size:18px;padding:6px 0 6px 22px}
+.pop .dots li::before{top:16px}
+.pop .btn{margin-top:18px}
+.x{position:absolute;right:10px;top:10px;width:44px;height:44px;border:0;background:none;font-size:28px;line-height:44px;color:var(--sub);cursor:pointer;border-radius:8px;font-family:inherit}
+.close{display:block;margin:14px auto 0;background:none;border:0;text-decoration:underline;font-size:16px;color:var(--sub);cursor:pointer;font-family:inherit;padding:6px 10px}
+
+@media (max-width:374px){
+  .hero{padding:10px 16px 22px}
+  h1{font-size:25px}
+  .offer .btn,.bar .btn,.cta-wrap .btn{font-size:18px;padding-left:6px;padding-right:6px}
+  .ph .q{font-size:16px}
+  .offer{padding:10px 12px}
+  .offer .lbl{font-size:15px;letter-spacing:-.03em}
+  .clock{padding:3px 8px}
+  h2{font-size:22px}
+}
+@media (max-height:700px) and (max-width:599px){
+  .chips .c95{display:inline-block}
+  .hero #act{order:4}
+  .hero .proof{order:5}
+}
+@media (min-width:600px){
+  .w{box-shadow:0 0 0 1px #dde3ee}
+  .hero{padding:20px 28px 30px}
+  section{padding:44px 28px}
+  h1{font-size:32px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+.inote p{margin:0;font-size:15px;line-height:1.7}
+.inote .ilist{margin:6px 0 0;padding-left:1.2em;font-size:15px;line-height:1.7;text-align:left}
+.inote .ilist li{margin:4px 0}
+
+</style>
+</head>
+<body class="st-active">
+<div class="w" id="page">
+
+<div class="mock"><span class="nb">社内確認用の試作です。予約は送信されません</span><span class="nb">特典条件はSpeakNow社の確認前（<a href="#inote">詳細は末尾</a>）</span></div>
+
+<header class="hero">
+  <figure class="ph">
+    <img src="../../img/voice-nishi.jpg" width="800" height="450" fetchpriority="high" alt="卒業生インタビュー動画のサムネイル「1人では続かなかった英語学習が6ヶ月で習慣になった」">
+    <figcaption><span class="q">「英語学習の<br>習慣化が<br>できた」</span><span class="nm">卒業生・西さん</span><a href="https://www.youtube.com/watch?v=k3uFhhnVFP8" target="_blank" rel="noopener">動画を見る</a></figcaption>
+  </figure>
+  <h1>続かなかった原因と<br>あなた専用の学習計画が<br><span class="em">無料の約60分</span>でわかります</h1>
+  <p class="chips"><span>英語力診断つき</span><span>8大学習特典</span><span>勧誘なし</span><span class="c95">6か月継続率95%・日本人コーチが伴走</span></p>
+  <div class="proof">
+    <div class="pr"><span class="kl">継続率</span><span class="num">95<small>%</small></span></div>
+    <p class="pd"><span class="nb">受講6か月以上の</span><span class="nb">カリキュラム完遂率</span><span class="nb">（公式サイト掲載）</span></p>
+    <p class="pc"><span class="nb">日本人コーチが</span><span class="nb">学習の習慣化まで伴走</span><span class="nb">（採用倍率1%台）</span></p>
+  </div>
+
+  <div id="act" class="offer">
+    <div data-show="active">
+      <p class="txt"><b>学習計画書（PDF）</b>つき</p>
+      <div class="row">
+        <p class="lbl"><span class="nb"><span data-until>--時--分</span>までに</span><span class="nb">予約を確定</span><span class="nb">（参加が条件）</span></p>
+        <p class="clock" role="timer" aria-label="予約確定までの残り時間">残り<b data-left>10:00</b></p>
+      </div>
+    </div>
+    <div data-show="expired none">
+      <p class="txt"><span class="nb"><b>無料カウンセリング</b>と</span><span class="nb"><b>8大学習特典</b>を</span><span class="nb">受けられます</span></p>
+    </div>
+    <a class="btn" href="#reserve">無料カウンセリングの日時を選ぶ</a>
+    <p class="more" data-show="active"><span class="nb">ご提案した学習計画を、</span><span class="nb">あとから見返せる形で持ち帰れます。</span></p>
+    <p class="cond" data-show="active">開いてから10分以内に予約を確定し、参加された方に、終了後メールでお送りします<span class="nb">（お1人1回）。</span><a href="#terms">詳しい条件</a></p>
+  </div>
+</header>
+
+<section class="alt" aria-labelledby="h-get">
+  <h2 id="h-get">無料の約60分で<br>持ち帰れるもの</h2>
+  <p class="sat top">無料カウンセリング満足度 <b>95%</b><span>出典：SpeakNow公式サイトの掲載<span class="nb">（2026年12月14日時点）</span></span></p>
+  <ol class="get">
+    <li><b>今の英語力と弱点</b><span>語彙・文法・リスニングなどの事前診断テストつき</span></li>
+    <li><b>続かなかった・伸び悩んだ原因</b><span>なぜ続かなかったのか、どこで伸び悩んでいるのかを分析</span></li>
+    <li><b>あなた専用の学習計画</b><span>目標から逆算した、オーダーメイドの学習計画をご提案</span></li>
+  </ol>
+  <p class="plus">ご希望の方は、聞き取りトレーニングなども体験できます。英語が全くなくても受けられ、特別な準備はいりません。</p>
+
+  <div class="gift">
+    <h3>無料カウンセリング<span class="em">限定特典</span></h3>
+    <p class="gs">8大学習特典</p>
+    <ol>
+      <li>レベル別 英語学習ロードマップ</li>
+      <li>多忙な社会人の学習時間捻出術</li>
+      <li>英語コーチングと英会話スクールの徹底比較</li>
+      <li>英語日記30選 解説と例文</li>
+      <li>英語日記で使う表現集</li>
+      <li>スピーキング表現集</li>
+      <li>質疑応答の表現30選</li>
+      <li>おうち英語フレーズ85選</li>
+    </ol>
+  </div>
+  <div class="cta-wrap"><a class="btn" href="#reserve">無料カウンセリングの日時を選ぶ</a></div>
+</section>
+
+<section aria-labelledby="h-voice">
+  <h2 id="h-voice">何から始めるか迷っていた人、<br>伸び悩んでいた人の今</h2>
+
+  <div class="vc">
+    <a class="th" href="https://www.youtube.com/watch?v=hIfh5Lutjtc" target="_blank" rel="noopener">
+      <img src="../../img/voice-m.jpg" width="800" height="450" loading="lazy" alt="卒業生インタビュー「英語学習は義務教育以来… 英語コーチング1年後の変化とは？」">
+      <span class="play">インタビュー動画を見る（YouTube）</span>
+    </a>
+    <div class="bd">
+      <p class="who"><b>Mさん</b>英語は義務教育以来・受講1年</p>
+      <dl class="ba">
+        <dt class="b">受講前</dt>
+        <dd>「何していいかも分からへんし、合ってるのかなみたいな不安」</dd>
+        <dt class="a">1年続けて</dt>
+        <dd class="a">「1年続けたらこれぐらいは成長するんやっていうのも分かった」</dd>
+      </dl>
+      <p class="coach">担当コーチの話：半年で語彙レベルが<span class="nb">約2段階</span>上がり、発音もよくなりました</p>
+    </div>
+  </div>
+
+  <div class="vc">
+    <a class="th" href="https://www.youtube.com/watch?v=rnkj7UJBoKY" target="_blank" rel="noopener">
+      <img src="../../img/voice-murakami.jpg" width="800" height="450" loading="lazy" alt="卒業生インタビュー「独学で伸び悩んだ英語がプロに習って急成長」。卒業生の村上さんとSpeakNowの横山さん">
+      <span class="play">インタビュー動画を見る（YouTube）</span>
+    </a>
+    <div class="bd">
+      <p class="who"><b>村上さん</b>TOEIC600点台から・独学で伸び悩み</p>
+      <dl class="ba">
+        <dt class="b">受講前</dt>
+        <dd>「日本語で考えて3つぐらいの単語を並べて喋る」</dd>
+        <dt class="a">受講後</dt>
+        <dd class="a">「3から5のフレーズで今はパンパンパンと言えるように」</dd>
+      </dl>
+      <p class="coach">「外国人よりも日本人に教えてもらった方が説明が分かりやすい」。合わなければ、コーチを変えられるとも話しています</p>
+    </div>
+  </div>
+
+  <p class="src">出典：SpeakNow公式YouTube「英会話練習チャンネル SpeakNow」の卒業生インタビュー。発言は動画の字幕から<span class="nb">読みやすく整えています。</span></p>
+  <div class="cta-wrap"><a class="btn" href="#reserve">無料カウンセリングを予約する</a></div>
+</section>
+
+<section class="alt" aria-labelledby="h-team">
+  <h2 id="h-team">日本人コーチが<br>続けるところまで伴走</h2>
+  <div class="team">
+    <div><b>日本人コーチ（採用倍率1%台）</b><span>日本の教育課程で育った人だけを採用。学習の設計と習慣づくりを担当</span></div>
+    <div><b>ネイティブ講師</b><span>オリジナルアプリで英語を添削</span></div>
+  </div>
+  <p class="src">出典：SpeakNow公式サイト<span class="nb">（2026年12月14日時点の掲載）</span></p>
+  <h3 class="cvh">受講した人が話す、コーチの伴走</h3>
+  <div class="cv">
+    <p class="cw"><span class="nb">西さん（受講6か月）が</span><span class="nb">教わったコーチの言葉　<a href="https://www.youtube.com/watch?v=k3uFhhnVFP8" target="_blank" rel="noopener">動画</a></span></p>
+    <p class="cq">「無理に頑張らなくていい」<br>「0の日を作らない」</p>
+    <p class="cs"><span class="nb">続けた先に、</span><span class="nb">覚えた単語でNetflixのドラマが</span><span class="nb">分かるようになりました</span></p>
+  </div>
+  <div class="cv">
+    <p class="cw">Tさん（外資系勤務・TOEIC950達成）　<a href="https://www.youtube.com/watch?v=aswixX8WYy8" target="_blank" rel="noopener">動画</a></p>
+    <p class="cq">「漠然と思ってるのを落とし込んで、二人三脚で駆け抜けてくださる」</p>
+    <p class="cs"><span class="nb">体調が悪い時や忙しい時も、</span><span class="nb">コーチが後押ししてくれたそうです</span></p>
+  </div>
+  <p class="src">出典：SpeakNow公式YouTubeの卒業生インタビュー</p>
+</section>
+
+<section aria-labelledby="h-num">
+  <h2 id="h-num">続けられて、<br>点数にも出ています</h2>
+  <div class="stats">
+    <div class="stat wide"><p class="k">受講6か月以上の継続率<br>（カリキュラム完遂率）</p><p class="v">95<small>%</small></p></div>
+    <div class="stat wide">
+      <p class="k">平均TOEICスコアの伸び</p>
+      <div class="pair">
+        <div>開始時<br>400〜695点の方<b>+193点</b></div>
+        <div>開始時<br>700〜990点の方<b>+105点</b></div>
+      </div>
+    </div>
+    <div class="stat wide">
+      <p class="k">平均VERSANTスコアの伸び</p>
+      <div class="pair">
+        <div>開始時<br>20〜35点の方<b>+10点</b></div>
+        <div>開始時<br>43〜59点の方<b>+5点</b></div>
+      </div>
+    </div>
+  </div>
+  <p class="src">出典：SpeakNow公式サイト <a href="https://speaknow.me/" target="_blank" rel="noopener">https://speaknow.me/</a><span class="nb">（2026年12月14日時点の掲載）</span></p>
+</section>
+
+<section class="alt" aria-labelledby="h-fee">
+  <h2 id="h-fee">費用と、相談のあとのこと</h2>
+  <ul class="dots">
+    <li>受講料は <b class="price">月額29,800円〜</b></li>
+    <li>入会金0円・教材費0円<small>※市販テキストを購入いただく場合があります</small></li>
+    <li>2名同時のご入会で15,000円割引</li>
+    <li>無理な勧誘は一切ございません</li>
+  </ul>
+  <div class="cta-wrap"><a class="btn" href="#reserve">無料カウンセリングの日時を選ぶ</a></div>
+</section>
+
+<section id="reserve" class="rsv" aria-labelledby="h-rsv">
+  <h2 id="h-rsv">日時を選んで予約</h2>
+  <p class="rs-lead">オンライン・約60分・無料</p>
+  <p class="small">ここで日時を選んで確認したあと、<br>予約ページで予約を確定します</p>
+  <p class="state a" data-show="active"><span class="nb"><b data-until>--時--分</b>までに</span><span class="nb">（<span data-min>あと約10分</span>）</span><span class="nb">予約を確定し、</span><span class="nb">参加された方に</span><span class="nb">学習計画書（PDF）をお送りします</span></p>
+  <p class="state e" data-show="expired none"><span class="nb">無料カウンセリングと</span><span class="nb">8大学習特典を</span><span class="nb">受けられます</span></p>
+
+  <div class="cal" role="group" aria-label="カウンセリングの日時の候補">
+    <div class="day"><p class="dh">12月16日（水）</p><div class="ts">
+      <button class="slot" type="button" aria-pressed="false" data-d="12月16日（水）">12:00</button>
+      <button class="slot" type="button" aria-pressed="false" data-d="12月16日（水）">20:00</button>
+      <button class="slot" type="button" aria-pressed="false" data-d="12月16日（水）">22:00</button>
+    </div></div>
+    <div class="day"><p class="dh">12月17日（木）</p><div class="ts">
+      <button class="slot" type="button" aria-pressed="false" data-d="12月17日（木）">12:00</button>
+      <button class="slot" type="button" aria-pressed="false" data-d="12月17日（木）">20:00</button>
+      <button class="slot" type="button" aria-pressed="false" data-d="12月17日（木）">22:00</button>
+    </div></div>
+    <div class="day"><p class="dh">12月18日（金）</p><div class="ts">
+      <button class="slot" type="button" aria-pressed="false" data-d="12月18日（金）">12:00</button>
+      <button class="slot" type="button" aria-pressed="false" data-d="12月18日（金）">20:00</button>
+      <button class="slot" type="button" aria-pressed="false" data-d="12月18日（金）">22:00</button>
+    </div></div>
+  </div>
+
+  <div class="cf" id="cf" hidden>
+    <p class="k">選んだ日時</p>
+    <p class="v" id="cfv"></p>
+    <p class="k">オンライン・約60分・無料</p>
+    <p class="cst" data-show="active"><span class="nb"><b data-until>--時--分</b>までに</span><span class="nb">予約ページで確定すると、</span><span class="nb">学習計画書（PDF）の対象です</span><span class="nb">（参加が条件）</span></p>
+    <button class="btn" type="button" id="book">予約ページで確定へ進む（試作）<span class="bs">本番は予約ページが開きます</span></button>
+  </div>
+  <div class="dn" id="dn" hidden tabindex="-1">
+    <p><b><span class="nb">予約ページへ</span><span class="nb">進みます（試作）</span></b></p>
+    <p class="s" id="dnv"></p>
+    <div class="w1">
+      <p class="code">特典コード：<b data-code>PLAN10</b><span>（予約ページに自動で入ります）</span></p>
+      <p class="dl"><span class="nb">締め切り：<b data-until>--時--分</b>までに</span><span class="nb">予約を確定</span></p>
+      <p class="s"><span class="nb">予約確定の時刻で判定します</span><span class="nb">（参加後にお送りします）。</span></p>
+    </div>
+    <p class="s w0" data-show="expired"><span class="nb">開いてから10分を過ぎたため、</span><span class="nb">学習計画書（PDF）は対象外です。</span><span class="nb">無料カウンセリングと</span><span class="nb">8大学習特典は</span><span class="nb">受けられます。</span></p>
+    <p class="s">試作のため、ページの移動と送信はしていません。本番では、予約ページでお名前とメールアドレスを入れて予約を確定します。</p>
+  </div>
+
+  <div class="terms" id="terms" data-show="active expired">
+    <h3>学習計画書（PDF）のお渡し条件</h3>
+    <ul>
+      <li>対象は、このページを開いてから10分以内に、予約ページで予約を確定（送信）し、カウンセリングに参加された方です。締め切りの時刻は、タイマーの横に出ています</li>
+      <li>判定は、予約を確定した時刻で行います</li>
+      <li>10分は同じ端末・ブラウザで最初に開いた時から数えます。別の端末やブラウザでは新しく数えます</li>
+      <li>お渡しは、カウンセリング当日の終了後に<span class="nb">メールでお送りします</span><span class="nb">（お1人1回）</span></li>
+      <li>学習計画書は、カウンセリングでご提案する学習計画を、<span class="nb">担当者がPDFにまとめたものです</span></li>
+      <li>10分を過ぎても、無料カウンセリング（英語力診断・学習計画のご提案）と8大学習特典の内容は変わりません</li>
+      <li data-show="expired">このページを開いてから10分が過ぎました。今からのご予約は、学習計画書（PDF）の対象外です</li>
+    </ul>
+  </div>
+</section>
+
+<footer class="foot">
+  掲載している数字は、SpeakNow公式サイト（<a href="https://speaknow.me/" target="_blank" rel="noopener">https://speaknow.me/</a>）の<span class="nb">2026年12月14日時点</span>の掲載によります。受講者の声は、SpeakNow公式YouTubeの卒業生インタビューからの引用です。
+  <div class="inote" id="inote">
+    <p><b>【社内向け】本番の設計（SpeakNow社の承認前は公開しない）</b></p>
+    <ul class="ilist">
+      <li>本番の流れはリンク方式。ページ内の予約欄は、日時を選んで確認するところまで。<span class="nb">「予約ページで確定へ進む」を</span>押すと、特典用のTimeRex予約ページへ移り、そこで予約を確定する（ページ内には予約カレンダーを埋め込まない）</li>
+      <li>特典コードは、初めて開いた時刻を日本時間・秒まで入れて作る（例：PLAN10-1214-010959＝12月14日1時09分59秒）。時刻は同じ端末・ブラウザの保存領域に残す</li>
+      <li>開いてから10分以内は、ボタンの飛び先を特典用の予約ページにし、URLにコードと締め切りの時刻を付ける（例：…?plan=PLAN10-1214-010959&amp;until=0119）。10分を過ぎたら通常の予約ページへ</li>
+      <li>特典用の予約ページの説明欄に「案内ページに出た締め切りの時刻（URLのuntil）までに予約を確定した方が対象」と載せ、締め切りの時刻もその画面に出す</li>
+      <li>予約の途中で予約画面を差し替えない（特典用のページで開いた予約画面は、そのまま最後まで使える）</li>
+      <li>判定は「予約確定の時刻 − コードの時刻 ≦ 12分（端末の時計のずれの猶予2分を含む）」。カウンセリングへの参加を確かめてから学習計画書を送る</li>
+      <li>判定は画面の表示より厳しくしない</li>
+      <li>保存領域が使えない環境では、特典を出さない（タイマーも出さない）</li>
+    </ul>
+    <p class="ih"><b>承認前の確認リスト</b></p>
+    <ul class="ilist">
+      <li>確かめること：TimeRexで、URLから隠し項目へ値を渡せるか</li>
+      <li>確かめること：予約を受け付けた時刻が予約データに残るか</li>
+      <li>確かめること：ページで選んだ日時をURLで渡せるか（渡せなければ、ページ内の日時の候補はやめ、TimeRexで選んでもらう）</li>
+      <li>確かめること：特典用の予約ページに締め切りの時刻を出せるか。出せない場合、説明文は「案内ページに出た締め切りの時刻まで」という決まった文にとどめる</li>
+      <li>だめな場合の代わり：特典用の予約カレンダーを別に作り、10分以内の人だけそのURLへ案内する。判定は予約の受付時刻とURLの印で行う</li>
+    </ul>
+  </div>
+</footer>
+</div>
+
+<div class="bar hide" id="bar">
+  <div class="in">
+    <p class="t" data-show="active"><span class="nb">学習計画書（PDF）つきは</span><span class="nb"><b data-until>--時--分</b>までの予約確定</span><span class="nb">（参加が条件）</span></p>
+    <a class="btn" href="#reserve">無料カウンセリングの日時を選ぶ</a>
+  </div>
+</div>
+
+<div class="ov" id="ov" hidden>
+  <div class="pop" role="dialog" aria-modal="true" aria-labelledby="ovh" aria-describedby="ovd">
+    <button class="x" type="button" id="ovx" aria-label="閉じる">×</button>
+    <p class="k">ページを閉じる前に</p>
+    <h2 id="ovh">このまま予約まで<br>進めませんか</h2>
+    <div id="ovd">
+      <p data-show="active"><span class="nb"><b data-until>--時--分</b>までに</span><span class="nb">（あと約<b id="ovm">10</b>分）</span><span class="nb">予約を確定し、</span><span class="nb">カウンセリングに参加された方に、</span><span class="nb">ご提案する学習計画を</span><b class="nb">PDFにまとめてお送りします。</b></p>
+      <p class="pcond" data-show="active">終了後にメールでお送りします（お1人1回）。<a href="#terms" id="ovterms">詳しい条件</a></p>
+      <p data-show="expired none"><span class="nb">無料の約60分で、</span><span class="nb">続かなかった原因と、</span><span class="nb">あなた専用の学習計画が</span><span class="nb">わかります。</span></p>
+      <ul class="dots">
+        <li>オンライン約60分・無料</li>
+        <li>英語が全くなくても受けられます</li>
+        <li>無理な勧誘はありません</li>
+      </ul>
+    </div>
+    <a class="btn" href="#reserve" id="ovgo">日時を選ぶ</a>
+    <button class="close" type="button" id="ovc">今回は閉じる</button>
+  </div>
+</div>
+
+<script>
+/* Safari など word-break:auto-phrase が効かないブラウザ向け：文節の切れ目に <wbr> を入れる（Chrome では何もしない＝見た目は変わらない）。
+   span で包まないので、親の .xxx span{…} の指定は当たらない */
+(function(){
+  if (window.CSS && CSS.supports && CSS.supports('word-break','auto-phrase')) return;
+  if (!window.Intl || !Intl.Segmenter) return;
+  document.documentElement.classList.add('nophrase');
+  var seg = new Intl.Segmenter('ja', {granularity:'word'});
+  var HIRA = /^[\u3041-\u309f\u30fc]+$/;                 /* ひらがなだけ（助詞・活用語尾など）→前に付ける */
+  var CLOSE = /^[、。，．・：！？!?,.)）」』】〕〉》〜～%％]+$/;  /* 閉じ記号・句読点→前に付ける */
+  var OPEN = /[（「『【〔〈《(]$/;                            /* 開き記号で終わる→後ろに付ける */
+  var PART = /^(の|に|を|が|は|で|と|も|へ|や|か|から|まで|より|など|には|では|とは|との|への|での|からの|までに|ので|けど|ても|でも|ながら|って)$/;
+  var CONTENT = /[\u4e00-\u9fff\u30a0-\u30ffA-Za-z0-9]/;
+  function phrases(text){
+    var out = [], cur = '', prevContent = false, hold = false;
+    Array.from(seg.segment(text)).forEach(function(x){
+      var t = x.segment, sp = /^\s+$/.test(t), isHira = HIRA.test(t), isClose = CLOSE.test(t), isContent = CONTENT.test(t) && !isHira;
+      var isPrefix = (t === 'ご' || t === 'お');                 /* 「ご提案」「お名前」の接頭語は後ろに付ける */
+      var cut = cur && !sp && !hold && (isPrefix || (!isHira && !isClose && !OPEN.test(cur) && !/\s$/.test(cur) && !(isContent && prevContent)));
+      if (cur && /[、。]$/.test(cur) && !isClose && !sp) cut = true;
+      if (cut) { out.push(cur); cur = ''; }
+      cur += t; hold = isPrefix;
+      /* 助詞のあとは切ってよい。送り仮名（聞き＋取り など）のあとは語が続くので切らない */
+      if (!sp) prevContent = isContent || (isHira && prevContent && !PART.test(t));
+    });
+    if (cur) out.push(cur);
+    return out;
+  }
+  var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {acceptNode:function(n){
+    return (n.data.trim() && !n.parentElement.closest('script,style')) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT; }});
+  var nodes = []; while (walker.nextNode()) nodes.push(walker.currentNode);
+  nodes.forEach(function(n){
+    var ps = phrases(n.data); if (ps.length < 2) return;
+    var f = document.createDocumentFragment();
+    ps.forEach(function(t, i){ if (i) f.appendChild(document.createElement('wbr')); f.appendChild(document.createTextNode(t)); });
+    n.parentNode.replaceChild(f, n);
+  });
+})();
+(function(){
+  /* 試験用の切り替え（社内確認用。本番では外す）
+     ?expired=1 期限後 ／ ?nostore=1 保存領域が使えない環境 ／ ?exit=1 離脱時の案内を開く ／ ?reset=1 記録を消して最初から */
+  var Q = new URLSearchParams(location.search);
+  var LIMIT = 10 * 60 * 1000;
+  var K_START = 'sn_b_start', K_EXIT = 'sn_b_exit_shown';
+  var store = (function(){ try { localStorage.setItem('_t','1'); localStorage.removeItem('_t'); return localStorage; } catch(e){ try { sessionStorage.setItem('_t','1'); sessionStorage.removeItem('_t'); return sessionStorage; } catch(e2){ return null; } } })();
+  function get(k){ try { return store ? store.getItem(k) : null; } catch(e){ return null; } }
+  function set(k,v){ try { if (store) store.setItem(k,v); } catch(e){} }
+  if (Q.get('reset') === '1' && store) { [K_START,K_EXIT,'sn_b_booked'].forEach(function(k){ try { store.removeItem(k); } catch(e){} }); }
+
+  /* 時刻を残せない環境では期限を守れないので、特典とタイマーを出さない */
+  var noStore = !store || Q.get('nostore') === '1';
+  var forceExpired = Q.get('expired') === '1';
+  var start = +get(K_START);
+  if (!start) { start = Date.now(); set(K_START, String(start)); }
+  if (forceExpired) start = Date.now() - LIMIT - 60000; /* 記録は書き換えない */
+  var end = start + LIMIT;
+  var proceeded = false; /* 「予約ページで確定へ進む」を押したか（離脱時の案内を出さない） */
+
+  var body = document.body;
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var lefts = document.querySelectorAll('[data-left]'), mins = document.querySelectorAll('[data-min]');
+  var timerId = null, p2 = function(n){ return String(n).padStart(2,'0'); };
+
+  /* 時刻はすべて日本時間で出す（日本には夏時間がないので UTC+9 で固定。端末の地域設定に左右されない） */
+  function jst(t){
+    try {
+      var o = {}; new Intl.DateTimeFormat('en-GB', {timeZone:'Asia/Tokyo', month:'2-digit', day:'2-digit', hour:'2-digit', minute:'2-digit', second:'2-digit', hourCycle:'h23'})
+        .formatToParts(new Date(t)).forEach(function(x){ o[x.type] = x.value; });
+      if (o.hour === '24') o.hour = '00';
+      return {M:o.month, D:o.day, h:o.hour, m:o.minute, s:o.second};
+    } catch(e) {
+      var d = new Date(t + 9 * 3600000);
+      return {M:p2(d.getUTCMonth()+1), D:p2(d.getUTCDate()), h:p2(d.getUTCHours()), m:p2(d.getUTCMinutes()), s:p2(d.getUTCSeconds())};
+    }
+  }
+  /* 特典コード＝初めて開いた時刻（日本時間・秒まで。例 PLAN10-1214-010959） */
+  var js = jst(start), je = jst(end);
+  var CODE = 'PLAN10-' + js.M + js.D + '-' + js.h + js.m + js.s;
+  /* 締め切りは分で切り捨てて表示（運営の判定は12分まで見るので、表示より厳しくならない） */
+  var UNTIL = (+je.h) + '時' + je.m + '分';
+  document.querySelectorAll('[data-until]').forEach(function(el){ el.textContent = UNTIL; });
+  document.querySelectorAll('[data-code]').forEach(function(el){ el.textContent = CODE; });
+
+  function setState(s){ body.classList.remove('st-active','st-expired','st-none'); body.classList.add('st-' + s); }
+  function fmt(ms){
+    var s = Math.max(0, Math.ceil(ms / 1000));
+    if (reduce) return '約' + Math.max(1, Math.ceil(s / 60)) + '分';
+    return p2(Math.floor(s / 60)) + ':' + p2(s % 60);
+  }
+  function tick(){
+    if (noStore) { setState('none'); return; }
+    var rest = end - Date.now();
+    if (rest <= 0) { setState('expired'); return; }
+    setState('active');
+    var t = fmt(rest), m = 'あと約' + Math.max(1, Math.ceil(rest / 60000)) + '分';
+    lefts.forEach(function(el){ if (el.textContent !== t) el.textContent = t; });
+    mins.forEach(function(el){ if (el.textContent !== m) el.textContent = m; });
+    document.getElementById('ovm').textContent = Math.max(1, Math.ceil(rest / 60000));
+    timerId = setTimeout(tick, reduce ? 15000 : 1000 - (Date.now() % 1000) + 5);
+  }
+  tick();
+
+  /* 予約欄：日時を選ぶ → 確認 → 予約する（10分以内に押した時だけ特典コードが付く） */
+  var slots = document.querySelectorAll('.slot');
+  var cf = document.getElementById('cf'), cfv = document.getElementById('cfv'), dn = document.getElementById('dn');
+  slots.forEach(function(b){
+    b.addEventListener('click', function(){
+      slots.forEach(function(x){ x.setAttribute('aria-pressed','false'); });
+      b.setAttribute('aria-pressed','true');
+      cfv.textContent = b.getAttribute('data-d') + ' ' + b.textContent + '〜';
+      cf.hidden = false; dn.hidden = true;
+      cf.scrollIntoView({block:'center', behavior: reduce ? 'auto' : 'smooth'});
+    });
+  });
+  document.getElementById('book').addEventListener('click', function(){
+    /* リンク方式：本番はここで特典用のTimeRex予約ページへ移る（10分以内はURLにコードと締め切りを付ける）。試作では移動しない */
+    var inWin = !noStore && !forceExpired && Date.now() < end;
+    proceeded = true;
+    dn.classList.toggle('win', inWin);
+    document.getElementById('dnv').textContent = cfv.textContent + '（オンライン・約60分）';
+    cf.hidden = true; dn.hidden = false; dn.focus();
+  });
+
+  /* 画面下の固定CTA：FVのボタンが見えている間・予約欄が見えている間は出さない。
+     残り時間は、FVの特典枠が半分以上見えている間は帯に出さない（数字は画面に1つだけ） */
+  var bar = document.getElementById('bar');
+  var heroBtn = document.querySelector('.hero .btn'), act = document.getElementById('act');
+  var seen = {btn:true, offer:true, reserve:false};
+  function upd(){
+    var h = seen.btn || seen.reserve;
+    bar.classList.toggle('hide', h); bar.setAttribute('aria-hidden', h ? 'true' : 'false');
+    bar.classList.toggle('notime', seen.offer);
+  }
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function(es){ seen.btn = es[es.length-1].intersectionRatio > 0.98; upd(); }, {threshold:[0,1]}).observe(heroBtn);
+    new IntersectionObserver(function(es){ seen.offer = es[es.length-1].intersectionRatio >= 0.5; upd(); }, {threshold:[0,0.5,1]}).observe(act);
+    new IntersectionObserver(function(es){ seen.reserve = es[es.length-1].isIntersecting; upd(); }, {threshold:0}).observe(document.getElementById('reserve'));
+  } else { bar.classList.remove('hide'); }
+
+  /* 離脱時の案内：PCでマウスが画面の上端から外へ出た時だけ・1回だけ（保存領域が使えなくてもメモリ上の印で1回） */
+  var ov = document.getElementById('ov'), page = document.getElementById('page');
+  var isPC = matchMedia('(hover: hover) and (pointer: fine)').matches && window.innerWidth >= 900;
+  var openedAt = Date.now(), lastFocus = null, exitShown = false;
+  function focusables(){ return ov.querySelectorAll('button, a[href]'); }
+  function openOv(){
+    exitShown = true; set(K_EXIT, '1');
+    lastFocus = document.activeElement;
+    ov.hidden = false; page.inert = true; bar.inert = true;
+    document.documentElement.style.overflow = 'hidden';
+    document.getElementById('ovgo').focus();
+  }
+  function closeOv(toReserve){
+    ov.hidden = true; page.inert = false; bar.inert = false;
+    document.documentElement.style.overflow = '';
+    if (toReserve) {
+      document.getElementById('reserve').scrollIntoView({behavior: reduce ? 'auto' : 'smooth'});
+      (document.querySelector('.slot[aria-pressed="true"]') || slots[0]).focus({preventScroll:true});
+    } else if (lastFocus && lastFocus.focus) { lastFocus.focus(); }
+  }
+  function maybeOpen(){
+    if (exitShown || get(K_EXIT) || proceeded || !ov.hidden) return;
+    if (Date.now() - openedAt < 3000) return;
+    openOv();
+  }
+  if (isPC) {
+    document.addEventListener('mouseout', function(e){ if (!e.relatedTarget && e.clientY <= 0) maybeOpen(); });
+  }
+  document.getElementById('ovx').addEventListener('click', function(){ closeOv(false); });
+  document.getElementById('ovc').addEventListener('click', function(){ closeOv(false); });
+  document.getElementById('ovgo').addEventListener('click', function(e){ e.preventDefault(); closeOv(true); });
+  document.getElementById('ovterms').addEventListener('click', function(e){ e.preventDefault(); closeOv(false); var t = document.getElementById('terms'); t.setAttribute('tabindex','-1'); t.scrollIntoView({behavior: reduce ? 'auto' : 'smooth'}); t.focus({preventScroll:true}); });
+  ov.addEventListener('click', function(e){ if (e.target === ov) closeOv(false); });
+  document.addEventListener('keydown', function(e){
+    if (ov.hidden) return;
+    if (e.key === 'Escape') { e.preventDefault(); closeOv(false); return; }
+    if (e.key === 'Tab') {
+      var f = Array.prototype.filter.call(focusables(), function(x){ return x.offsetParent !== null; }), first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  });
+  if (Q.get('exit') === '1') openOv();
+})();
+</script>
+</body>
+</html>

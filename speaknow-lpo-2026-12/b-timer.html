@@ -244,30 +244,121 @@ h3{font-size:19px;line-height:1.55;color:var(--navy)}
 .inote .ilist li{margin:4px 0}
 
 </style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Shippori+Mincho:wght@600;700&family=Roboto:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="sn/skin.css">
+<style id="sn-b">
+:root{--sub:#566078;--bg:#F1F8FF;--sky:#F1F8FF;--cta:#FD720C;--ctad:#A54501;--cream:#FFF6EC;--amber:#FDB877;--rust:#D9480F}
+body{background:var(--bg)}
+/* FV：青い背景に白い明朝、白い箱を重ねる（本家FVと同じ組み立て） */
+.hero{background:#3d99c8 url(sn/hero_bg.jpg) center top/cover;padding:14px 20px 24px}
+.hero h1{color:#fff;font-size:27px;line-height:1.5;text-shadow:0 1px 8px rgba(0,60,110,.35)}
+.hero h1 .em{color:#fff;background:linear-gradient(transparent 86%,#FFD94A 86%)}
+.ph img{border-radius:0;border:2px solid #fff}
+.ph figcaption,.ph .q{color:#fff}
+.ph .q{font-family:var(--min);font-weight:600}
+.ph figcaption a{color:#fff}
+.chips span{border:0;border-radius:999px;color:#0D5FAE;font-family:var(--min);font-weight:700;padding:3px 12px}
+.proof{border-radius:4px}
+.proof .kl{font-family:var(--min);color:#000}
+.proof .num{font-family:var(--min);font-size:38px}
+.offer{border:0;border-radius:4px;background:#fff;box-shadow:0 4px 14px rgba(0,50,100,.18)}
+.offer .txt{font-family:var(--min);font-weight:600;color:#000}
+.offer .lbl,.clock,.bar .t{color:#7A3A0C}
+.clock{background:var(--cream);border-color:var(--amber)}
+.st-expired .offer,.st-none .offer{background:#fff}
+.offer .btn,.bar .btn,.cta-wrap .btn,.cf .btn,.pop .btn{font-size:17px;letter-spacing:0;padding:15px 44px 14px 14px}
+.btn::after{right:10px}
+@media (max-width:380px){.offer .btn,.bar .btn,.cta-wrap .btn,.cf .btn{font-size:16px}}
+/* 持ち帰れるもの・特典 */
+.sat.top{border-radius:0;border-color:var(--line)}
+.sat b{font-family:var(--min);font-size:26px}
+.get li::before{border-radius:0;background:var(--blue);font-family:Roboto,sans-serif;font-weight:600}
+.get li b{font-family:var(--min);font-weight:600;color:#000}
+.gift{border:2px solid var(--blue);border-radius:0;background:#fff;padding:0 16px 10px}
+.gift h3{margin:0 -16px 12px;background:var(--tab);color:#fff;padding:6px 0;font-size:18px}
+.gift h3 .em{color:#fff}
+.gift .gs{margin:8px 0 6px;font-family:var(--min);font-weight:600;font-size:20px;color:var(--blue)}
+.gift .gimg{display:block;width:100%;margin:0 auto 4px}
+.gift li{border-top:1px solid var(--line)}
+.gift li::before{background:var(--blue);border-radius:0;font-family:Roboto,sans-serif;font-weight:600}
+/* 声 */
+.vc{border:0;border-radius:0;box-shadow:0 0 10px rgba(0,0,0,.14)}
+.vc .play{background:var(--tab)}
+.who b{font-family:var(--min);font-weight:600;color:#000}
+.ba dt{border-radius:999px;padding:1px 14px;color:#fff}
+.ba dt.b{background:#54595F;color:#fff}
+.ba dt.a{background:var(--tab);color:#fff}
+.coach{border-radius:0}
+/* 数字・体制 */
+.stat{border:0;border-radius:0;background:var(--pale)}
+.alt .stat{background:#fff}
+.stat .v,.stat.wide .pair b{font-family:var(--min);font-weight:700}
+.stat .v{font-size:46px}
+.team div{border-radius:0}
+.team b{font-family:var(--min);font-weight:600;color:#000}
+.cq{font-family:var(--min);font-weight:600;color:#000}
+.price{font-family:var(--min);color:#000}
+/* 予約 */
+.rsv{background:var(--deep)}
+.rsv h2{color:#fff}
+.rs-lead{color:#E3F0FF}
+.rsv > .small,.rsv > .src{color:#E3F0FF}
+.cal{border:0;border-radius:6px}
+.slot{border-width:1px;border-radius:4px}
+.cf,.dn{border-radius:6px}
+.cf .v{font-family:var(--min);color:#000}
+.terms{border-radius:0}
+.bar{background:rgba(255,255,255,.96)}
+.pop{border-radius:6px}
+/* FV組み直し：本家FV画像＋下に重ねるオファー箱 */
+.hero{background:#fff;padding:0 0 22px;display:block}
+.hero .snfv h1{margin-top:6cqw}
+.offer{position:relative;margin:-88px 14px 0;padding:14px 16px;border-radius:8px}
+.offer .row{margin-top:6px}
+.offer .lbl{font-size:15px;font-weight:700}
+.ph{margin:18px 20px 0;grid-template-columns:44% 1fr}
+.ph img{border:0}
+.ph figcaption{color:var(--sub)}
+.ph .q{color:#000;font-size:17px}
+.ph figcaption a{color:var(--blue)}
+.offer{margin-top:-48px;padding:12px 16px 16px}
+.offer .txt{font-size:19px}
+.offer .lbl{color:var(--ink);font-weight:500}
+.clock{border:0;background:none;padding:0;color:var(--ink)}
+.clock b{font-family:var(--min);font-size:24px;color:#D9480F}
+.offer .btn{margin-top:10px}
+.offer-note{margin:14px 20px 0}
+.offer-note .more{font-size:16px;line-height:1.7;color:var(--ink)}
+.offer-note .cond{font-size:14px;line-height:1.65;color:#566078;margin-top:4px}
+.ph{display:block;margin:20px 20px 0}
+.ph img{width:100%}
+.ph figcaption{margin-top:8px}
+.ph .q{display:inline;font-size:18px}
+.ph .nm{display:inline-block;white-space:nowrap;margin-left:8px}
+.ph figcaption a{display:block;margin-top:2px}
+.stat,.alt .stat{background:none;border-bottom:1px solid var(--line)}
+</style>
 </head>
 <body class="st-active">
 <div class="w" id="page">
 
 <div class="mock"><span class="nb">社内確認用の試作です。予約は送信されません</span><span class="nb">特典条件はSpeakNow社の確認前（<a href="#inote">詳細は末尾</a>）</span></div>
 
+<header class="sn-head"><img class="lg" src="sn/logo.png" width="300" height="90" alt="SpeakNow"><a href="#reserve"><img class="hb" src="sn/header_btn.png" width="350" height="80" alt="無料カウンセリングを予約する（満足度95%）"></a></header>
 <header class="hero">
-  <figure class="ph">
-    <img src="img/voice-nishi.jpg" width="800" height="450" fetchpriority="high" alt="卒業生インタビュー動画のサムネイル「1人では続かなかった英語学習が6ヶ月で習慣になった」">
-    <figcaption><span class="q">「英語学習の<br>習慣化が<br>できた」</span><span class="nm">卒業生・西さん</span><a href="https://www.youtube.com/watch?v=k3uFhhnVFP8" target="_blank" rel="noopener">動画を見る</a></figcaption>
-  </figure>
-  <h1>続かなかった原因と<br>あなた専用の学習計画が<br><span class="em">無料の約60分</span>でわかります</h1>
-  <p class="chips"><span>英語力診断つき</span><span>8大学習特典</span><span>勧誘なし</span><span class="c95">6か月継続率95%・日本人コーチが伴走</span></p>
-  <div class="proof">
-    <div class="pr"><span class="kl">継続率</span><span class="num">95<small>%</small></span></div>
-    <p class="pd"><span class="nb">受講6か月以上の</span><span class="nb">カリキュラム完遂率</span><span class="nb">（公式サイト掲載）</span></p>
-    <p class="pc"><span class="nb">日本人コーチが</span><span class="nb">学習の習慣化まで伴走</span><span class="nb">（採用倍率1%台）</span></p>
-  </div>
-
+  <div class="snfv-wrap"><div class="snfv">
+    <img class="snfv-bg" src="sn/hero_fv.jpg" width="703" height="1125" alt="コーチ満足度97.9%、価格満足度95%以上、6ヶ月以上継続率90.5%。業界最安級 月額29,800円〜、入会金無料・教材費無料（SpeakNow公式サイトのファーストビュー）">
+    <div class="snfv-t">
+      <h1>続かなかった原因と<br>あなた専用の学習計画が<br>無料の約60分でわかります</h1>
+    </div>
+    <p class="snfv-sub"><span class="nb">まずは無料カウンセリング</span><br><span class="nb">英語力診断・8大学習特典つき</span></p>
+  </div></div>
   <div id="act" class="offer">
     <div data-show="active">
       <p class="txt"><b>学習計画書（PDF）</b>つき</p>
       <div class="row">
-        <p class="lbl"><span class="nb"><span data-until>--時--分</span>までに</span><span class="nb">予約を確定</span><span class="nb">（参加が条件）</span></p>
+        <p class="lbl"><span class="nb"><span data-until>--時--分</span>までの予約確定が対象</span></p>
         <p class="clock" role="timer" aria-label="予約確定までの残り時間">残り<b data-left>10:00</b></p>
       </div>
     </div>
@@ -275,9 +366,14 @@ h3{font-size:19px;line-height:1.55;color:var(--navy)}
       <p class="txt"><span class="nb"><b>無料カウンセリング</b>と</span><span class="nb"><b>8大学習特典</b>を</span><span class="nb">受けられます</span></p>
     </div>
     <a class="btn" href="#reserve">無料カウンセリングの日時を選ぶ</a>
-    <p class="more" data-show="active"><span class="nb">ご提案した学習計画を、</span><span class="nb">あとから見返せる形で持ち帰れます。</span></p>
+  </div>
+  <div class="offer-note">
     <p class="cond" data-show="active">開いてから10分以内に予約を確定し、参加された方に、終了後メールでお送りします<span class="nb">（お1人1回）。</span><a href="#terms">詳しい条件</a></p>
   </div>
+  <figure class="ph">
+    <img src="img/voice-nishi.jpg" width="800" height="450" loading="lazy" alt="卒業生インタビュー動画のサムネイル「1人では続かなかった英語学習が6ヶ月で習慣になった」">
+    <figcaption><span class="q">「英語学習の習慣化ができた」</span><span class="nm">卒業生・西さん</span><a href="https://www.youtube.com/watch?v=k3uFhhnVFP8" target="_blank" rel="noopener">動画を見る</a></figcaption>
+  </figure>
 </header>
 
 <section class="alt" aria-labelledby="h-get">
@@ -293,6 +389,7 @@ h3{font-size:19px;line-height:1.55;color:var(--navy)}
   <div class="gift">
     <h3>無料カウンセリング<span class="em">限定特典</span></h3>
     <p class="gs">8大学習特典</p>
+    <img class="gimg" src="sn/booking_fv.png" width="528" height="187" loading="lazy" alt="">
     <ol>
       <li>レベル別 英語学習ロードマップ</li>
       <li>多忙な社会人の学習時間捻出術</li>

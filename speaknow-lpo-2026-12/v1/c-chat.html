@@ -1,0 +1,662 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>C案 会話しながら予約（試作）｜SpeakNow 無料カウンセリング</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Noto Sans JP','Hiragino Kaku Gothic ProN','Hiragino Sans',Meiryo,sans-serif;font-size:18px;line-height:1.75;color:#1b2333;background:#e9eef6;word-break:auto-phrase;line-break:strict;overflow-wrap:anywhere}
+p,li,dd,dt,figcaption,.msg,.opt,.btn{text-wrap:pretty}
+h1,h2,h3{text-wrap:balance;word-break:auto-phrase}
+.nw{white-space:nowrap}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+img{display:block;max-width:100%;height:auto}
+a{color:#0b4bb3}
+.w{max-width:600px;margin:0 auto;background:#fff;padding-bottom:96px;box-shadow:0 0 0 1px #d6deea}
+.mock{background:#2b2f36;color:#fff;font-size:15px;text-align:center;padding:6px 12px;line-height:1.5}
+section{padding:36px 20px}
+h2{font-size:24px;line-height:1.5;color:#0f2a52;margin-bottom:14px}
+.lead{margin-bottom:16px}
+.small{font-size:15px;line-height:1.6;color:#4a5468}
+.em{color:#b93b0a}
+
+/* ボタン共通（高さ48px以上） */
+.btn{display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;min-height:64px;text-align:center;background:#c2410c;color:#fff;font-weight:700;font-size:21px;line-height:1.35;padding:12px 16px;border:0;border-radius:14px;text-decoration:none;cursor:pointer;box-shadow:0 4px 0 #7c2a07;font-family:inherit}
+.btn small{font-size:15px;font-weight:500;opacity:.95;margin-top:2px}
+.btn:hover{background:#a8380a}
+.btn:focus-visible,.opt:focus-visible,.slot:focus-visible,.sub-btn:focus-visible,.skip:focus-visible,.reset:focus-visible{outline:3px solid #ffbf47;outline-offset:3px}
+.sub-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:52px;background:#fff;color:#0f2a52;border:2px solid #0f2a52;border-radius:12px;font-size:18px;font-weight:700;font-family:inherit;cursor:pointer;text-decoration:none;padding:8px 14px}
+.sub-btn:hover{background:#eef3fb}
+
+/* FV */
+.hero{background:#0f2a52;color:#fff;padding:20px 20px 24px}
+.kicker{display:inline-block;font-size:15px;line-height:1.5;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.35);border-radius:10px;padding:3px 10px;margin-bottom:10px}
+.hero h1{font-size:28px;line-height:1.45;letter-spacing:.01em}
+.hero h1 .em{color:#ffd166}
+.photo{margin:14px 0 12px}
+.photo img{border-radius:12px;background:#1d4b8f;width:100%}
+.photo figcaption{color:#dfe7f5;font-size:15px;line-height:1.5;margin-top:6px;text-align:right}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+.fact{background:#fff;color:#1b2333;border-radius:10px;text-align:center;padding:8px 4px 7px;font-size:15px;line-height:1.35}
+.fact b{display:block;font-size:22px;line-height:1.25;color:#b93b0a;white-space:nowrap}
+.hero .btn{box-shadow:0 4px 0 #5e2005}
+.skip{display:flex;align-items:center;justify-content:center;min-height:48px;margin-top:2px;color:#fff;font-size:17px;text-decoration:underline;text-underline-offset:4px}
+.cta-note{font-size:15px;line-height:1.6;color:#fff;text-align:center;margin-top:10px}
+.hero .note{font-size:15px;line-height:1.6;color:#dfe7f5;text-align:center}
+
+/* 会話 */
+.chat{background:#f1f5fb;padding:32px 16px 28px;scroll-margin-top:8px}
+.chat-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:10px}
+.chat-head h2{margin:0;font-size:22px}
+.h-sub{font-size:17px;font-weight:500;color:#4a5468;white-space:nowrap}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:6px 0 16px}
+.steps > span{font-size:15px;line-height:1.3;text-align:center;color:#4a5468;padding-top:8px;border-top:5px solid #cfd8e6}
+.steps > span.done{border-color:#0b4bb3;color:#0b4bb3}
+.steps > span.now{border-color:#c2410c;color:#9a330a;font-weight:700}
+.log{display:flex;flex-direction:column;gap:12px}
+.row{display:flex;gap:8px;align-items:flex-start}
+.av{flex:0 0 36px;height:36px;border-radius:50%;background:#0b4bb3;color:#fff;font-size:15px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.msg{background:#fff;border:1px solid #d6deea;border-radius:4px 16px 16px 16px;padding:12px 14px;max-width:calc(100% - 44px);min-width:0}
+.msg .q{display:block;font-weight:700;color:#0f2a52;margin-top:4px}
+.row.me{justify-content:flex-end}
+.row.me .msg{background:#0f2a52;color:#fff;border-color:#0f2a52;border-radius:16px 4px 16px 16px;max-width:85%}
+.row.wide .msg{flex:1}
+.row .msg:has(> .confirm),.row .msg:has(> .done-msg){padding:0;border:0;background:none}
+.confirm dl{grid-template-columns:3.2em 1fr}
+.fade{animation:fade .25s ease-out}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.opts{display:grid;gap:10px;margin:14px 0 0 44px}
+.opts:has(.daygrid){margin-left:0}
+.opt{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:56px;width:100%;text-align:left;background:#fff;border:2px solid #0b4bb3;color:#0f2a52;border-radius:12px;padding:10px 14px;font-size:18px;font-weight:700;font-family:inherit;line-height:1.45;cursor:pointer}
+.opt::after{content:"";flex:0 0 10px;height:10px;border-right:3px solid #0b4bb3;border-top:3px solid #0b4bb3;transform:rotate(45deg)}
+.opt:hover{background:#eaf1fc}
+.chat-foot{display:flex;gap:10px;margin-top:16px}
+.reset{flex:1}
+.reset[hidden]{display:none}
+
+/* 受講者の声カード（会話の中） */
+.voice img{border-radius:8px;width:100%}
+.voice .who{color:#0f2a52;margin:10px 0 6px;line-height:1.45}
+.voice .who b{display:block;font-size:19px}
+.voice .who > span{display:block;font-size:15px;color:#4a5468}
+.ba .short{display:none}
+.to-slots{margin-top:12px}
+.ba dt{display:inline-block;font-size:15px;font-weight:700;border-radius:6px;padding:1px 8px;margin-top:8px;line-height:1.6}
+.ba dt.b{background:#e8ebf0;color:#3b4456}
+.ba dt.a{background:#fde7dc;color:#8f2f08}
+.ba dt.d{background:#e2f3e8;color:#1d6b3a}
+.ba dt.e{background:#efe7fb;color:#5b2ca0}
+.ba dt.c{background:#e3edfb;color:#0b4bb3}
+.ba dd{line-height:1.65}
+.yt{display:inline-block;margin-top:10px;font-size:17px;font-weight:700;text-decoration:underline;text-underline-offset:3px;padding:6px 0}
+.take-title{font-weight:700;color:#0f2a52}
+.take{list-style:none;counter-reset:t;margin:8px 0 6px}
+.take li{counter-increment:t;position:relative;padding:6px 0 6px 36px;border-bottom:1px dashed #d6deea;line-height:1.6}
+.take li:last-child{border-bottom:0}
+.take li::before{content:counter(t);position:absolute;left:0;top:7px;width:26px;height:26px;border-radius:50%;background:#0f2a52;color:#fff;font-size:15px;font-weight:700;text-align:center;line-height:26px}
+.ans{margin:8px 0 10px;padding:8px 12px;background:#f1f5fb;border-radius:8px}
+.ans dt{font-size:15px;color:#4a5468;line-height:1.5}
+.ans dd{font-weight:700;color:#0f2a52;line-height:1.5;margin-bottom:4px}
+.ans dd:last-child{margin-bottom:0}
+.fee{display:block;margin-top:8px;padding-top:8px;border-top:1px dashed #d6deea;font-size:16px;line-height:1.6;color:#1b2333}
+.duo-line{line-height:1.7}
+.duo-line b{color:#0b4bb3}
+.gift-line{background:#fff6ec;border:1px solid #f2c294;border-radius:8px;padding:8px 10px;font-size:17px;margin-top:6px}
+
+/* 日時（会話の中・直接予約 共通） */
+.daygrid{display:grid;gap:10px}
+.day{display:grid;grid-template-columns:5.5em repeat(3,1fr);gap:6px;align-items:center}
+.day > span{font-weight:700;font-size:17px;color:#0f2a52;white-space:nowrap}
+.slot{min-height:52px;border:2px solid #9fb0c9;background:#fff;color:#0f2a52;border-radius:10px;font-size:18px;font-weight:700;font-family:inherit;cursor:pointer}
+.slot:disabled,.btn:disabled,.sub-btn:disabled{opacity:.5;cursor:not-allowed}
+.slot:hover{border-color:#0b4bb3;background:#eaf1fc}
+.slot[aria-pressed="true"]{border-color:#c2410c;background:#fff1e8;color:#8f2f08}
+.confirm{background:#fff;border:2px solid #0f2a52;border-radius:12px;padding:14px}
+.confirm dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:6px 0 12px}
+.confirm dt{font-size:15px;color:#4a5468;padding-top:2px}
+.confirm dd{font-weight:700}
+.confirm .btn{font-size:20px}
+.confirm .sub-btn{margin-top:10px}
+.done-msg{background:#eaf6ee;border:1px solid #9fd0ae;border-radius:10px;padding:12px 14px}
+
+/* 会話の下 */
+.alt{background:#f6f8fb}
+#about summary{list-style:none;cursor:pointer;position:relative;padding-right:36px}
+#about summary::-webkit-details-marker{display:none}
+#about summary::after{content:"";position:absolute;right:8px;top:12px;width:12px;height:12px;border-right:3px solid #0f2a52;border-bottom:3px solid #0f2a52;transform:rotate(45deg)}
+#about details[open] summary::after{transform:rotate(-135deg);top:18px}
+#about details:not([open]) h2{margin-bottom:0}
+#about details:not([open]){border:2px solid #cfd8e6;border-radius:12px;padding:12px 14px}
+#about details:not([open]) h2{font-size:18px}
+.plan{list-style:none;counter-reset:p}
+.plan li{counter-increment:p;position:relative;padding:10px 0 10px 44px;border-bottom:1px solid #e3e8f0}
+.plan li::before{content:counter(p);position:absolute;left:0;top:11px;width:32px;height:32px;border-radius:50%;background:#0b4bb3;color:#fff;font-weight:700;font-size:16px;text-align:center;line-height:32px}
+.plan b{color:#0f2a52}
+.ok{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.ok > span{font-size:15px;background:#eef3fb;color:#0f2a52;border-radius:999px;padding:4px 12px;font-weight:700}
+ol.gift{list-style:none;counter-reset:g;display:grid;gap:8px}
+ol.gift li{counter-increment:g;display:flex;gap:10px;align-items:flex-start;background:#fff;border:1px solid #e9c9a6;border-radius:10px;padding:9px 12px;line-height:1.55}
+ol.gift li::before{content:counter(g);flex:0 0 28px;height:28px;border-radius:6px;background:#c2410c;color:#fff;font-size:15px;font-weight:700;text-align:center;line-height:28px;margin-top:1px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{border:1px solid #d6deea;border-radius:12px;padding:14px 12px;text-align:center;background:#fff}
+.stat .num{display:block;font-size:32px;font-weight:700;color:#0b4bb3;line-height:1.2;white-space:nowrap}
+.stat .num small{font-size:18px}
+.stat .lbl{display:block;font-size:15px;line-height:1.5;color:#1b2333;margin-top:4px}
+.team{margin-top:14px;background:#f1f5fb;border-radius:12px;padding:14px}
+.src{margin-top:12px}
+.duo dt{font-size:15px;font-weight:700;color:#0b4bb3;margin-top:8px}
+.duo dd{line-height:1.65}
+.msg .small{display:block;margin-top:4px;text-align:left}
+.voices{display:grid;gap:12px}
+.vc{display:grid;grid-template-columns:112px 1fr;grid-template-areas:"img who" "q q" "a a";gap:8px 12px;align-items:center;border-bottom:1px solid #e3e8f0;padding-bottom:14px}
+.vc:last-of-type{border-bottom:0}
+.vc[hidden]{display:none}
+.vc img{grid-area:img;border-radius:8px}
+.vc .who{grid-area:who;line-height:1.45}
+.vc .who b{display:block;color:#0f2a52;font-size:19px}
+.vc .who > span{display:block;font-size:15px;color:#4a5468}
+.vc p{grid-area:q;font-size:18px;line-height:1.7}
+.vc a{grid-area:a;font-size:16px;font-weight:700;padding:4px 0}
+.price{border:2px solid #0f2a52;border-radius:12px;overflow:hidden}
+.price div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:12px 14px;border-bottom:1px solid #e3e8f0}
+.price div:last-child{border-bottom:0}
+.price div > span{color:#4a5468;font-size:17px}
+.price b{font-size:20px;color:#0f2a52;white-space:nowrap}
+.price b.zero{color:#b93b0a}
+.cal{border:2px solid #0f2a52;border-radius:12px;padding:14px;background:#fff}
+#direct-confirm{margin-top:14px}
+footer{padding:20px;background:#f6f8fb}
+
+/* スマホ下部の固定CTA */
+.fix{position:fixed;left:0;right:0;bottom:0;z-index:10;padding:10px 16px calc(12px + env(safe-area-inset-bottom));background:rgba(255,255,255,.97);border-top:1px solid #cfd8e6;box-shadow:0 -4px 14px rgba(15,42,82,.08);transition:transform .2s ease}
+.fix .btn{max-width:568px;margin:0 auto;min-height:58px;font-size:20px}
+.fix.off{transform:translateY(120%);visibility:hidden}
+.fix{visibility:visible}
+
+@media (max-width:375px){
+  .hero h1{font-size:25px;letter-spacing:0;line-height:1.4}
+  .hero{padding:12px 16px 20px}
+  .kicker{margin-bottom:8px}
+  .photo{margin:10px 0 8px}
+  .photo img{max-height:170px;object-fit:cover;object-position:center}
+  .photo figcaption{margin-top:4px}
+  .facts{margin-bottom:10px}
+}
+@media (max-width:360px){
+  .ba .long{display:none}
+  .ba .short{display:inline}
+}
+@media (min-width:640px){
+  body{padding:24px 0}
+  .w{border-radius:16px;overflow:hidden}
+  section{padding:40px 32px}
+  .hero{padding:28px 32px 30px}
+  .hero h1{font-size:34px}
+  .chat{padding:36px 28px}
+  .fix{display:none}
+  .w{padding-bottom:0}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<div class="w">
+<div class="mock">社内確認用の試作です。予約は送信されません</div>
+
+<header class="hero">
+  <p class="kicker"><span class="nw">日本人コーチの英語コーチング SpeakNow</span><br>無料カウンセリング</p>
+  <h1>英語が続かなかった原因と<br>あなた専用の学習計画を<br><span class="em">無料で持ち帰る</span></h1>
+  <figure class="photo">
+    <img src="../../img/voice-nishi.jpg" width="800" height="450" alt="受講者の西さんと担当コーチの木村さん。動画のタイトルは「1人では続かなかった英語学習が6ヶ月で習慣になった」" fetchpriority="high">
+    <figcaption>受講者 西さんのインタビュー<span class="nw">（公式YouTube）より</span></figcaption>
+  </figure>
+  <div class="facts" aria-label="SpeakNowの実績">
+    <div class="fact"><b>0円</b>相談料<br><span class="nw">約60分</span></div>
+    <div class="fact"><b>95%</b>6か月以上の<br>継続率※</div>
+    <div class="fact"><b>1%台</b>日本人コーチ<br>の採用倍率</div>
+  </div>
+  <a class="btn" href="#chat" id="start">質問に答えて予約する<small>3問・約1分</small></a>
+  <p class="cta-note">3問に答えると、あなたに近い受講者の体験と<br><span class="nw">空き日時が出ます</span></p>
+  <a class="skip" href="#reserve">質問なしで日時を選ぶ</a>
+  <p class="note">無理な勧誘はありません。<br>英語が話せなくても受けられます。<br>※数字の条件と出典はページ下部に記載</p>
+</header>
+
+<section class="chat" id="chat" aria-labelledby="chat-title">
+  <div class="chat-head"><h2 id="chat-title">3つの質問で予約<span class="h-sub">（約1分）</span></h2></div>
+  <div class="steps" id="steps" aria-label="進み具合">
+    <span class="now" aria-current="step">質問1</span><span>質問2</span><span>質問3</span><span>日時</span>
+  </div>
+  <div class="log" id="log" role="log" aria-live="polite" aria-relevant="additions" aria-label="会話"></div>
+  <div class="opts" id="opts" role="group" aria-label="答えを選んでください"></div>
+  <div class="chat-foot"><button type="button" class="sub-btn reset" id="reset" hidden><span aria-hidden="true">&#8634;</span>最初からやり直す</button></div>
+</section>
+
+<section id="about">
+  <details id="about-d" open><summary><h2 id="about-title">無料カウンセリングで<br>やること<br><span class="small">オンライン・約60分・0円</span></h2></summary>
+  <ol class="plan">
+    <li><b>今の英語力と弱点を把握</b><br><span class="nw">語彙・</span><span class="nw">文法・</span><span class="nw">リスニングなどの</span><span class="nw">事前診断テスト付き</span></li>
+    <li><b>続かなかった・伸び悩んだ<br>原因を分析</b><br>独学や英会話で止まった理由を一緒に整理します</li>
+    <li><b>あなた専用の学習計画を提案</b><br>目標から逆算した、オーダーメイドの計画です</li>
+    <li><b>希望者は<br>聞き取りトレーニングを体験</b></li>
+  </ol>
+  <div class="ok"><span>英語が全く話せなくてもOK</span><span>特別な準備は不要</span></div>
+  </details>
+</section>
+
+<section class="alt" id="gifts">
+  <h2>参加した方に<span class="em">8大学習特典</span></h2>
+  <ol class="gift">
+    <li>レベル別 英語学習ロードマップ</li>
+    <li>多忙な社会人の学習時間捻出術</li>
+    <li><span><span class="nw">英語コーチング</span><span class="nw">vs英会話スクール</span><span class="nw">徹底比較</span></span></li>
+    <li>英語日記30選 解説＆例文</li>
+    <li>英語日記で使う表現集</li>
+    <li>スピーキング表現集</li>
+    <li>質疑応答の表現30選</li>
+    <li>おうち英語フレーズ85選</li>
+  </ol>
+</section>
+
+<section id="proof">
+  <h2>続いて、伸びている数字</h2>
+  <div class="stats">
+    <div class="stat"><span class="num">95%</span><span class="lbl"><span class="nw">6か月以上の</span><span class="nw">継続率</span><br><span class="nw">カリキュラム</span><span class="nw">完遂率</span></span></div>
+    <div class="stat"><span class="num">95%</span><span class="lbl"><span class="nw">無料カウンセリング</span><br><span class="nw">の満足度</span></span></div>
+    <div class="stat"><span class="num">+193点</span><span class="lbl"><span class="nw">TOEIC平均の伸び</span><br><span class="nw">開始時</span><span class="nw">400〜695点</span></span></div>
+    <div class="stat"><span class="num">+105点</span><span class="lbl"><span class="nw">TOEIC平均の伸び</span><br><span class="nw">開始時</span><span class="nw">700〜990点</span></span></div>
+  </div>
+  <div class="team">
+    <p class="take-title">2名体制で、続けられる仕組み</p><dl class="duo"><dt>日本人コーチ</dt><dd>学習設計と習慣化を担当。採用倍率1%台で、日本の教育課程で育った人のみ採用</dd><dt>ネイティブ講師</dt><dd>オリジナルアプリで英語を添削</dd></dl>
+  </div>
+  <p class="small src">出典：SpeakNow公式サイト（https://speaknow.me/）2026年12月14日時点の掲載。TOEICは平均スコアの推移。</p>
+</section>
+
+<section class="alt" id="voices">
+  <h2 id="voices-title">受講者の声（公式YouTube）</h2>
+  <div class="voices">
+    <div class="vc" data-v="m"><img src="../../img/voice-m.jpg" width="800" height="450" alt="受講者のMさんのインタビュー動画" loading="lazy"><div class="who"><b>Mさん</b><span>英語は義務教育以来・<span class="nw">受講1年</span></span></div><p>「1年続けたらこれぐらいは成長するんや<span class="nw">っていうのも分かった」</span></p><a href="https://www.youtube.com/watch?v=hIfh5Lutjtc" target="_blank" rel="noopener">動画を見る（YouTube）</a></div>
+    <div class="vc" data-v="nishi"><img src="../../img/voice-nishi.jpg" width="800" height="450" alt="受講者の西さんのインタビュー動画" loading="lazy"><div class="who"><b>西さん</b><span>受講6か月</span></div><p><span class="nw">「英語学習の習慣化ができた」</span><br><span class="nw">「間違ってもいいやと思えるように」</span></p><a href="https://www.youtube.com/watch?v=k3uFhhnVFP8" target="_blank" rel="noopener">動画を見る（YouTube）</a></div>
+    <div class="vc" data-v="murakami"><img src="../../img/voice-murakami.jpg" width="800" height="450" alt="受講者の村上さんのインタビュー動画" loading="lazy"><div class="who"><b>村上さん</b><span>TOEIC600点台から</span></div><p>「3から5のフレーズで今はパンパンパンと<span class="nw">言えるように」</span></p><a href="https://www.youtube.com/watch?v=rnkj7UJBoKY" target="_blank" rel="noopener">動画を見る（YouTube）</a></div>
+    <div class="vc" data-v="t"><img src="../../img/voice-t.jpg" width="800" height="450" alt="受講者のTさんのインタビュー動画" loading="lazy"><div class="who"><b>Tさん</b><span>外資系勤務・<span class="nw">TOEIC950達成</span></span></div><p>「実際やってみれば<span class="nw">10分15分で</span>意外に進むなっていう<span class="nw">実感も得られて」</span></p><a href="https://www.youtube.com/watch?v=aswixX8WYy8" target="_blank" rel="noopener">動画を見る（YouTube）</a></div>
+  </div>
+  <p class="small src">発言は動画の字幕から、趣旨を変えずに<span class="nw">整えたものです。</span></p>
+</section>
+
+<section id="price">
+  <h2>費用について</h2>
+  <div class="price">
+    <div><span>無料カウンセリング</span><b class="zero">0円</b></div>
+    <div><span>受講料</span><b>月額29,800円〜</b></div>
+    <div><span>入会金・教材費</span><b class="zero">0円</b></div>
+  </div>
+  <p class="small src">※市販テキストを購入いただく場合があります。<span class="nw">2名同時の</span><span class="nw">ご入会で</span><span class="nw">15,000円割引が</span><span class="nw">あります。</span></p>
+  <p style="margin-top:12px">無理な勧誘は一切ありません。英語が全く話せなくても受けられ、<span class="nw">特別な準備も不要です。</span></p>
+</section>
+
+<section class="alt" id="reserve" aria-labelledby="reserve-title">
+  <h2 id="reserve-title">質問なしで日時を選ぶ</h2>
+  <p class="lead">オンライン・約60分。ご都合のよい日時を押してください。</p>
+  <div class="cal">
+    <div id="direct-slots"></div>
+    <p class="small" style="margin-top:10px">試作のため予約は送信されません。本番では今の予約カレンダー（TimeRex）が入ります。</p>
+  </div>
+  <div id="direct-confirm" aria-live="polite"></div>
+  <a class="sub-btn" href="#chat" style="margin-top:16px">質問に答えて、合う進め方も見る</a>
+</section>
+
+<footer>
+  <p class="small">英語コーチング SpeakNow（https://speaknow.me/）の無料カウンセリング予約ページの改善試作です。数字・受講者の声は公式サイトと公式YouTubeの掲載内容です。</p>
+</footer>
+
+<div class="fix" id="fix"><a class="btn" href="#chat" id="fix-btn">質問に答えて予約する<small>3問・約1分</small></a></div>
+</div>
+
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $ = s => document.querySelector(s);
+  const log = $('#log'), opts = $('#opts'), steps = [...document.querySelectorAll('#steps > span')], resetBtn = $('#reset');
+
+  const DAYS = [['12/16','水'],['12/17','木'],['12/18','金']];
+  const TIMES = ['12:00','20:00','22:00'];
+
+  const Q = [
+    {q:'英語を使いたいのは、どんな場面ですか？', a:[
+      {k:'work', t:'仕事で話したい'},
+      {k:'score', t:'TOEICなどのスコアを上げたい'},
+      {k:'life', t:'旅行・趣味・日常で話したい'},
+      {k:'none', t:'まだはっきり決まっていない'}]},
+    {q:'今の英語に近いのはどれですか？', a:[
+      {k:'zero', t:'学生のとき以来、ほとんど使っていない'},
+      {k:'word', t:'単語を並べれば少し話せる'},
+      {k:'daily', t:'日常会話はできるが伸び悩んでいる'},
+      {k:'job', t:'仕事で英語を使っている'}]},
+    {q:'これまでの英語学習で、いちばん困ったことは？', a:[
+      {k:'what', t:'何から始めればいいか分からない'},
+      {k:'quit', t:'独学や英会話が続かなかった'},
+      {k:'flat', t:'やっているのに伸びない'},
+      {k:'busy', t:'忙しくて時間が取れない'}]}
+  ];
+
+  // 文字列の「|」はそこでだけ折り返してよい区切り、「\n」は改行。短い区切りは途中で折らない
+  const VOICES = {
+    m: {img:'../img/voice-m.jpg', name:'Mさん', role:'英語は義務教育以来・|受講1年', url:'https://www.youtube.com/watch?v=hIfh5Lutjtc',
+        rows:[['b','受講前','「何していいかも|分からへんし、|合ってるのかな|みたいな不安」'],
+              ['a','受講後','「1年続けたら|これぐらいは|成長するんや|っていうのも|分かった」'],
+              ['c','コーチの話','半年で|語彙レベルが|約2段階上がり、|発音も改善した|と話しています','語彙が約2段階アップ']]},
+    nishi: {img:'../img/voice-nishi.jpg', name:'西さん', role:'受講6か月', url:'https://www.youtube.com/watch?v=k3uFhhnVFP8',
+        rows:[['b','受講前','1人では|英語学習が|続かなかった|（動画タイトルより）'],
+              ['a','受講後','「英語学習の|習慣化ができた」\n「間違っても|いいやと|思えるように」'],
+              ['c','コーチの言葉','「無理に|頑張らなくていい」\n「0の日を|作らない」','「0の日を作らない」']]},
+    murakami: {img:'../img/voice-murakami.jpg', name:'村上さん', role:'TOEIC600点台から', url:'https://www.youtube.com/watch?v=rnkj7UJBoKY',
+        rows:[['b','受講前','「日本語で考えて|3つぐらいの|単語を並べて喋る」'],
+              ['a','受講後','「3から5の|フレーズで|今はパンパンパンと|言えるように」'],
+              ['c','コーチの印象','「外国人よりも|日本人に|教えてもらった方が|説明が|分かりやすい」','日本人の説明が|分かりやすい']]},
+    t: {img:'../img/voice-t.jpg', name:'Tさん', role:'外資系勤務・TOEIC950達成', url:'https://www.youtube.com/watch?v=aswixX8WYy8',
+        rows:[['d','時間の使い方','「実際やってみれば|10分15分で|意外に進むな|っていう実感も|得られて」'],
+              ['e','コーチとの伴走','「漠然と|思ってるのを|落とし込んで、|二人三脚で|駆け抜けて|くださる」'],
+              ['c','コーチの支え','体調が悪い時や|忙しい時も、|コーチが後押し|してくれたそうです','忙しい時も|コーチが後押し']]}
+  };
+  const WHY = {
+    what:{cause:'何から|始めればいいか|迷っていた|原因と、|今のあなたに|合う順番'},
+    quit:{cause:'これまで|続かなかった|原因と、|続けるための|進め方'},
+    flat:{cause:'伸び悩んでいる|原因|（どこで|止まっているか）'},
+    busy:{cause:'忙しくて|続かなかった|原因と、|続けられる|進め方', note:'特典②「多忙な社会人の学習時間捻出術」も参考になります'}
+  };
+  // 2問目（レベル）×3問目（困りごと）の16通りを表で決める。レベルと話の中身が回答に合う人を出す
+  //            何から   続かない  伸びない   忙しい
+  const VMAP = {
+    zero:  {what:'m', quit:'nishi', flat:'murakami', busy:'nishi'},
+    word:  {what:'m', quit:'nishi', flat:'murakami', busy:'nishi'},
+    daily: {what:'t', quit:'nishi', flat:'murakami', busy:'t'},
+    job:   {what:'t', quit:'t',     flat:'t',        busy:'t'}
+  };
+  const chooseVoice = (lv, why) => VMAP[lv][why];
+  const LV = {zero:'英語は学生のとき以来', word:'単語を並べれば少し話せる', daily:'日常会話はできる', job:'仕事で英語を使っている'};
+  const PAIN = {what:'何から始めるか迷っている', quit:'独学や英会話が続かなかった', flat:'やっているのに伸びない', busy:'忙しくて時間が取れない'};
+  // 前置き文は「人×困りごと」で決める（同じ人でも困りごとで紹介の仕方を変える）
+  const WHO = {
+    'm.what':'英語は|義務教育以来、|何をしていいか|分からない|状態から|始めて、|1年|続けた方です。',
+    'nishi.quit':'1人では|続かなかった|英語学習が、|6か月で|習慣に|なった方です。',
+    'nishi.busy':'コーチの言葉は|「無理に|頑張らなくていい」|「0の日を|作らない」。|6か月で|英語学習が|習慣に|なった方です。',
+    'murakami.flat':'独学で|伸び悩んだ|状態から、|フレーズで|話せるように|なった方です。',
+    'murakami.flat.word':'単語を|並べて|話していた|状態から、|フレーズで|話せるように|なった方です。',
+    't.busy':'仕事が|忙しい中、|10分15分でも|意外に進むと|実感した方です。',
+    't.quit':'体調が|悪い時や|忙しい時も|コーチが|後押しして|くれた方です。',
+    't.what':'漠然とした|目標を、|コーチと|二人三脚で|計画に|落とし込んだ方です。',
+    't.flat':'漠然とした|目標を、|コーチと|二人三脚で|計画に|落とし込み、|TOEIC950を|達成した方です。'
+  };
+  const whoText = (vk, lv, pn) => WHO[vk + '.' + pn + '.' + lv] || WHO[vk + '.' + pn];
+  const GOAL = {work:'仕事で話す', score:'スコアを上げる', life:'旅行や日常で話す', none:'あなたの目標'};
+
+  let ans = [], step = 0, chosen = null, booked = false, fixGo = null, fixReady = false;
+  // 固定CTAの文言と行き先を、会話の状態に合わせて変える
+  function setFix(main, sub, go){
+    const a = document.getElementById('fix-btn');
+    a.innerHTML = main + '<small>' + sub + '</small>';
+    fixGo = go;
+    if (fixReady) requestAnimationFrame(updateFix);
+  }
+  function lock(box){ box.querySelectorAll('.js-book,.js-back').forEach(b => b.disabled = true); }
+
+  // 文節の区切りを自分で入れる（Intl.Segmenterで語に分け、助詞・句読点は前の語に、開きかっこは後ろの語に付ける）
+  const seg = (window.Intl && Intl.Segmenter) ? new Intl.Segmenter('ja', {granularity:'word'}) : null;
+  const HIRA = /^[\u3041-\u309f\u30fc]+$/, CLOSE = /^[、。，．・）」』】〕！？!?,.:：;；%〜～\-\/\s]+$/, OPEN = /[（「『【〔(]$/;
+  const KATA = /[\u30a1-\u30fa\u30fc]$/, KATA0 = /^[\u30a1-\u30fa\u30fc]/, ASC = /[0-9A-Za-z,.]$/, ASC0 = /^[0-9A-Za-z]/, DIG = /[0-9%％]$/, KANJI0 = /^[\u4e00-\u9fff]/;
+  function chunks(t){
+    const out = [];
+    for (const {segment: x} of seg.segment(t)) {
+      const prev = out[out.length - 1];
+      if (prev !== undefined && (HIRA.test(x) || CLOSE.test(x) || OPEN.test(prev) || (ASC.test(prev) && ASC0.test(x)) || (DIG.test(prev) && KANJI0.test(x)) || (KATA.test(prev) && KATA0.test(x)))) out[out.length - 1] += x;
+      else out.push(x);
+    }
+    if (out.length >= 2 && (out[out.length - 2] + out[out.length - 1]).length <= 12) out.splice(-2, 2, out[out.length - 2] + out[out.length - 1]);  // 最後の2文節は1つにまとめる（最後の語だけが1行に落ちないように）
+    return out;
+  }
+  const tail = s => seg ? chunks(s).map(c => c.length <= 12 ? '<span class="nw">' + c + '</span>' : c).join('')
+    : (m => m && m[1] ? m[1] + '<span class="nw">' + m[2] + '</span>' : s)(s.match(/^(.*?)(.{1,7})$/s));
+  // 「」が2つ続く引用は1つずつ改行し、短い引用は途中で折らない
+  const fmt = s => s.split('\n').map(l => l.split('|').map(x => '<span class="nw">' + x + '</span>').join('')).join('<br>');
+  const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  function add(html, who, cls){
+    const row = document.createElement('div');
+    row.className = 'row ' + (who === 'me' ? 'me' : 'bot') + (cls ? ' ' + cls : '') + (reduce || demo ? '' : ' fade');
+    row.innerHTML = (who === 'me' ? '' : '<span class="av" aria-hidden="true">S</span>') +
+      '<div class="msg">' + (who === 'me' ? '<span class="sr">あなた：</span>' : '') + html + '</div>';
+    log.appendChild(row);
+    return row;
+  }
+  function setSteps(n){ steps.forEach((li,i) => { li.className = i < n ? 'done' : (i === n ? 'now' : ''); li.removeAttribute('aria-current'); if (i === n) li.setAttribute('aria-current','step'); }); }
+  function focusFirst(scrollTarget){
+    if (demo) return;
+    const b = opts.querySelector('button');
+    if (b) b.focus({preventScroll:true});
+    (scrollTarget || opts).scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block:'start'});
+  }
+
+  function ask(){
+    const q = Q[step];
+    const intro = step === 0 ? fmt('こんにちは。|SpeakNowの|無料カウンセリングの|予約を|ご案内します。|3つの質問に|答えると、|あなたに近い|受講者の体験と、|カウンセリングで|持ち帰れるものを|お見せします。') : '';
+    add((intro ? intro : '') + '<span class="q">質問' + (step + 1) + '／3　' + tail(q.q) + '</span>', 'bot');
+    opts.innerHTML = '';
+    opts.setAttribute('aria-label', '質問' + (step + 1) + 'の答えを選んでください');
+    q.a.forEach(a => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'opt'; b.innerHTML = '<span>' + tail(a.t) + '</span>';
+      b.onclick = () => pick(a);
+      opts.appendChild(b);
+    });
+    setSteps(step);
+    setFix('質問に答えて予約する', '3問・約1分', null);
+  }
+  function pick(a, silent){
+    ans[step] = a;
+    add(tail(esc(a.t)), 'me');
+    step++;
+    resetBtn.hidden = false;
+    if (step < Q.length) { ask(); if (!silent) focusFirst(log.lastElementChild); }
+    else { result(); if (!silent) focusFirst(resultTop); }
+  }
+
+  let resultTop = null;
+  function result(){
+    const why = WHY[ans[2].k], vk = chooseVoice(ans[1].k, ans[2].k), v = VOICES[vk], vn = v.name;
+    resultTop = add('ありがとうございます。<dl class="ans"><dt>今のレベル</dt><dd>' + LV[ans[1].k] + '</dd><dt>困っていること</dt><dd>' + PAIN[ans[2].k] + '</dd></dl>困りごとが近いのは、<span class="nw"><b>' + vn + 'の体験</b>です。</span><br>' + fmt(whoText(vk, ans[1].k, ans[2].k)) +
+      '<button type="button" class="sub-btn to-slots">日時を選ぶ（下へ）</button>', 'bot');
+    resultTop.querySelector('.to-slots').onclick = goSlots;
+    add('<div class="voice"><img src="' + v.img + '" width="800" height="450" alt="' + vn + 'のインタビュー動画のサムネイル"><p class="who"><b>' + v.name + '</b><span>' + fmt(v.role) + '</span></p><dl class="ba">' +
+        v.rows.map(r => '<dt class="' + r[0] + '">' + r[1] + '</dt><dd>' + (r[3] ? '<span class="long">' + fmt(r[2]) + '</span><span class="short">' + fmt(r[3]) + '</span>' : fmt(r[2])) + '</dd>').join('') +
+        '</dl><a class="yt" href="' + v.url + '" target="_blank" rel="noopener">インタビュー動画を見る（YouTube）</a></div>', 'bot', 'wide');
+    add('<p class="take-title">無料カウンセリング<span class="nw">（約60分）で</span><br>あなたが持ち帰れる3つ</p><ol class="take">' +
+        '<li>今の英語力と弱点（事前の診断テスト付き）</li>' +
+        '<li>' + fmt(why.cause) + (why.note ? '<span class="small" style="display:block">' + why.note + '</span>' : '') + '</li>' +
+        (ans[0].k === 'none' ? '<li>目標の決め方から<span class="nw">一緒に考える</span><br><span class="nw">あなた専用の</span><span class="nw">学習計画</span></li></ol>'
+          : '<li><span class="nw">「' + GOAL[ans[0].k] + '」から</span><span class="nw">逆算した</span><br><span class="nw">あなた専用の</span><span class="nw">学習計画</span></li></ol>') +
+        '<p class="gift-line">参加した方に <b>8大学習特典</b><span class="nw">（<a href="#gifts">一覧を見る</a>）</span></p>', 'bot', 'wide');
+    add('<p class="duo-line"><b>入会後は</b>、' + fmt('採用倍率1%台の|日本人コーチが|学習設計と|習慣化を担当し、|ネイティブ講師が|アプリで|添削します。') + '</p>', 'bot');
+    add('<span class="q">ご都合のよい日時を<span class="nw">選んでください</span></span><span class="small">オンライン・約60分。12/16(水)〜12/18(金)の空きです</span><span class="fee">ご入会後の受講料は<span class="nw">月額29,800円〜</span>、<span class="nw">入会金・教材費0円</span><span class="nw">（※市販テキストを</span><span class="nw">購入いただく場合が</span><span class="nw">あります）。</span><span class="nw">無理な勧誘は</span><span class="nw">ありません</span></span>', 'bot');
+    opts.innerHTML = '';
+    opts.setAttribute('aria-label', '日時を選んでください');
+    opts.appendChild(slotGrid(s => choose(s)));
+    setSteps(3);
+    $('#chat-title').innerHTML = 'あなたへのご案内';
+    const ad = $('#about-d'); ad.open = false; $('#about-title').innerHTML = 'カウンセリングの流れ<span class="nw">（詳しく）</span>';
+    document.querySelectorAll('.vc').forEach(c => c.hidden = c.dataset.v === vk);
+    $('#voices-title').textContent = 'ほかの受講者の声（公式YouTube）';
+    setFix('日時を選ぶ', 'オンライン・約60分・0円', goSlots);
+  }
+  function goSlots(){ opts.scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block:'center'}); const b = opts.querySelector('.slot'); if (b) b.focus({preventScroll:true}); }
+
+  function slotGrid(onPick){
+    const g = document.createElement('div'); g.className = 'daygrid';
+    DAYS.forEach(([d,w]) => {
+      const r = document.createElement('div'); r.className = 'day';
+      r.innerHTML = '<span>' + d + '(' + w + ')</span>';
+      TIMES.forEach(t => {
+        const b = document.createElement('button');
+        b.type = 'button'; b.className = 'slot'; b.textContent = t;
+        b.setAttribute('aria-pressed','false');
+        b.setAttribute('aria-label', d + '(' + w + ') ' + t);
+        b.dataset.s = d + '(' + w + ') ' + t;
+        b.onclick = () => { g.querySelectorAll('.slot').forEach(x => x.setAttribute('aria-pressed','false')); b.setAttribute('aria-pressed','true'); onPick(b.dataset.s); };
+        r.appendChild(b);
+      });
+      g.appendChild(r);
+    });
+    return g;
+  }
+
+  function confirmBox(slot, summary){
+    return '<div class="confirm"><p class="take-title">この内容で予約します</p><dl>' +
+      '<dt>日時</dt><dd><span class="nw">' + slot + '〜</span><span class="nw">（約60分）</span></dd>' +
+      '<dt>方法</dt><dd>オンライン</dd>' +
+      '<dt>費用</dt><dd>0円</dd>' +
+      (summary ? '<dt>回答</dt><dd style="font-weight:500">' + summary + '</dd>' : '') +
+      '</dl><button type="button" class="btn js-book">この日時で予約する<small>試作のため送信されません</small></button>' +
+      '<button type="button" class="sub-btn js-back">日時を選び直す</button></div>';
+  }
+
+  function choose(slot, silent){
+    if (booked) {
+      add('<div class="done-msg">すでに日時を選んで予約済みです（試作のため送信していません）。<br>選び直す場合は「最初からやり直す」を押してください。</div>', 'bot');
+      return;
+    }
+    chosen = slot;
+    add(esc(slot), 'me');
+    const summary = ans.map(a => tail(esc(a.t))).join('<br>');
+    const row = add(confirmBox(slot, summary), 'bot', 'wide');
+    opts.innerHTML = '';
+    setSteps(4);
+    setFix('選んだ日時で予約する', esc(slot) + '・試作のため送信されません', () => { row.scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block:'center'}); row.querySelector('.js-book').focus({preventScroll:true}); });
+    row.querySelector('.js-book').onclick = () => {
+      lock(row); booked = true; document.querySelectorAll('.slot').forEach(b => b.disabled = true); updateFix();
+      add('<div class="done-msg"><b>試作のため、ここで終わりです（送信していません）。</b><br>本番では、このあとお名前とメールアドレスを入力して予約が確定します。</div>', 'bot');
+      log.lastElementChild.scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block:'center'});
+    };
+    row.querySelector('.js-back').onclick = () => {
+      if (booked) return;
+      lock(row);
+      add('<span class="q">別の日時を選んでください</span>', 'bot');
+      opts.innerHTML = ''; opts.appendChild(slotGrid(s => choose(s))); setSteps(3);
+      setFix('日時を選ぶ', 'オンライン・約60分・0円', goSlots);
+      focusFirst(log.lastElementChild);
+    };
+    if (!silent && !demo) { row.querySelector('.js-book').focus({preventScroll:true}); row.scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block:'start'}); }
+  }
+
+  function restart(){
+    log.innerHTML = ''; opts.innerHTML = ''; ans = []; step = 0; chosen = null; booked = false; resetBtn.hidden = true;
+    document.querySelectorAll('.slot').forEach(b => { b.disabled = false; b.setAttribute('aria-pressed','false'); });
+    $('#direct-confirm').innerHTML = '';
+    $('#chat-title').innerHTML = '3つの質問で予約<span class="h-sub">（約1分）</span>';
+    $('#about-d').open = true; $('#about-title').innerHTML = '無料カウンセリングで<br>やること<br><span class="small">オンライン・約60分・0円</span>';
+    document.querySelectorAll('.vc').forEach(c => c.hidden = false);
+    $('#voices-title').textContent = '受講者の声（公式YouTube）';
+    updateFix();
+    ask();
+  }
+  resetBtn.onclick = () => { restart(); focusFirst($('#chat')); };
+
+  // 「質問に答えて予約する」→ 会話へ移り、最初の選択肢にフォーカス
+  $('#fix-btn').addEventListener('click', e => { if (fixGo) { e.preventDefault(); e.stopImmediatePropagation(); fixGo(); } });
+  [$('#start'), $('#fix-btn')].forEach(a => a.addEventListener('click', e => {
+    e.preventDefault();
+    const b = opts.querySelector('button');
+    $('#chat').scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block:'start'});
+    if (b) b.focus({preventScroll:true});
+  }));
+
+  // 質問なしの直接予約
+  const dc = $('#direct-confirm');
+  $('#direct-slots').appendChild(slotGrid(slot => {
+    if (booked) return;
+    dc.innerHTML = confirmBox(slot, '');
+    setFix('選んだ日時で予約する', esc(slot) + '・試作のため送信されません', () => { dc.scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block:'center'}); dc.querySelector('.js-book').focus({preventScroll:true}); });
+    dc.querySelector('.js-book').onclick = () => { lock(dc); booked = true; document.querySelectorAll('.slot').forEach(b => b.disabled = true); updateFix(); dc.insertAdjacentHTML('beforeend', '<div class="done-msg" style="margin-top:12px"><b>試作のため、ここで終わりです（送信していません）。</b><br>本番では、このあとお名前とメールアドレスを入力して予約が確定します。</div>'); };
+    dc.querySelector('.js-back').onclick = () => { if (booked) return; dc.innerHTML = ''; $('#direct-slots').querySelectorAll('.slot').forEach(b => { b.classList.remove('on'); b.setAttribute('aria-pressed','false'); }); $('#direct-slots .slot').focus(); };
+    dc.querySelector('.js-book').focus({preventScroll:true});
+  }));
+
+  // 試験用：?demo=done で回答済み（日時を選んで確認の手前まで）を描画
+  const params = new URLSearchParams(location.search);
+  const demo = params.get('demo');
+  ask();
+  if (demo) {
+    const map = {done:['work','word','flat'], nishi:['life','zero','quit'], m:['life','zero','what'], murakami:['work','daily','flat'], t:['work','job','busy']};
+    const keys = map[demo] || map.done;
+    keys.forEach((k,i) => pick(Q[i].a.find(a => a.k === k), true));
+    choose('12/17(木) 20:00', true);
+  }
+
+  // 文節改行（word-break:auto-phrase）が効かないブラウザ（iPhoneのSafari等）では、
+  // 段落の最後の数文字を折らないようにして、1〜2文字だけの行を防ぐ
+  const noPhrase = !CSS.supports('word-break', 'auto-phrase') || params.has('nophrase');
+  function guard(root){
+    if (!noPhrase) return;
+    root.querySelectorAll('p,li,dd,dt,figcaption,h1,h2,.opt,.q,.small,.lbl,.fee,.note,.cta-note,.done-msg,.mock,.ok > span,.price div > span,.btn small,.row.me .msg').forEach(el => {
+      if (el.dataset.g) return; el.dataset.g = '1';
+      const d = getComputedStyle(el).display;
+      if (d.includes('flex') || d.includes('grid')) {   // flexの中で文字を分けると別々の箱になるので、先に1つにまとめる
+        if (el.querySelector(':scope > *:not(span):not(b):not(br)')) return;
+        const wrap = document.createElement('span'); while (el.firstChild) wrap.appendChild(el.firstChild); el.appendChild(wrap); el = wrap;
+      }
+      const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT); let last = null, n;
+      while ((n = w.nextNode())) if (n.data.trim()) last = n;
+      if (!last || last.parentElement.closest('.nw,.sr')) return;
+      const t = last.data.replace(/\s+$/, ''); if (t.length < 4) return;
+      const k = Math.min(5, t.length - 2), sp = document.createElement('span');
+      sp.className = 'nw'; sp.textContent = t.slice(-k); last.data = t.slice(0, -k); last.parentNode.insertBefore(sp, last.nextSibling);
+    });
+  }
+  function phrase(root){
+    if (!noPhrase || !seg) return;
+    const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), list = [];
+    let n; while ((n = w.nextNode())) {
+      const p = n.parentElement;
+      if (!n.data.trim() || !/[\u3040-\u30ff\u4e00-\u9fff]/.test(n.data) || p.closest('script,style,title,.sr,.nw,[data-ph]')) continue;
+      list.push(n);
+    }
+    list.forEach(n => {
+      let p = n.parentElement;
+      const d = getComputedStyle(p).display;
+      const box = document.createElement('span'); box.dataset.ph = '1';
+      chunks(n.data).forEach(c => {
+        if (c.length <= 12 && !/^\s+$/.test(c)) { const sp = document.createElement('span'); sp.className = 'nw'; sp.textContent = c; box.appendChild(sp); }
+        else box.appendChild(document.createTextNode(c));
+      });
+      p.replaceChild(box, n);   // flex・gridの中でも1つの箱になるよう、まとめて入れ替える
+    });
+  }
+  phrase(document.body); guard(document.body);
+  if (noPhrase) new MutationObserver(() => { phrase(document.body); guard(document.body); }).observe(document.body, {childList:true, subtree:true});
+
+  // 固定CTA：FVのボタン・会話・予約欄が見えている間は隠す（ボタンが重ならないように）
+  const fix = $('#fix'), hero = $('#start'), chat = $('#chat'), reserve = $('#reserve');
+  function updateFix(){
+    const h = innerHeight;
+    const inView = el => { if (!el) return false; const r = el.getBoundingClientRect(); return r.height > 0 && r.bottom > 0 && r.top < h - 70; };
+    const hr = hero.getBoundingClientRect();
+    const heroFull = hr.top >= 0 && hr.bottom <= h;                 // FVのボタンが下端まで見えている時だけ隠す
+    const openBook = [...document.querySelectorAll('.js-book')].find(b => !b.disabled);
+    const off = booked || heroFull
+      || (opts.children.length > 0 && inView(opts))                   // 今押すべき選択肢・日時が見えている
+      || inView(openBook)                                             // 予約ボタンが見えている
+      || inView($('#direct-slots'));                                  // 直接予約の日時が見えている
+    fix.classList.toggle('off', off);
+    fix.setAttribute('aria-hidden', off ? 'true' : 'false');
+    $('#fix-btn').tabIndex = off ? -1 : 0;
+  }
+  addEventListener('scroll', updateFix, {passive:true});
+  addEventListener('resize', updateFix);
+  fixReady = true;
+  updateFix();
+})();
+</script>
+</body>
+</html>
