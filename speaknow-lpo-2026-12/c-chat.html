@@ -280,6 +280,13 @@ footer .small{color:#DCE8FA}
 .stat{background:none;border-bottom:1px solid var(--line);padding:10px 6px 12px}
 .team{background:none;border-top:2px solid var(--blue);padding:14px 0 0;margin-top:20px}
 .take-title{font-size:19px}
+.cform{margin:14px 0 4px;text-align:left}
+.who-t{font-weight:700;font-size:16px;color:var(--ink);margin-bottom:6px}
+.cform label{display:block;font-size:15px;color:var(--text);margin-top:10px}
+.cform input{display:block;width:100%;margin-top:4px;font:inherit;font-size:17px;padding:12px;border:1px solid #94A3B8;border-radius:6px;background:#fff;color:var(--ink)}
+.cform input:focus{outline:2px solid var(--blue);border-color:var(--blue)}
+.who-n{font-size:14px;color:#566078;margin-top:8px}
+.who-e{font-size:15px;color:#C2410C;font-weight:700;margin-top:6px}
 </style>
 </head>
 <body>
@@ -595,8 +602,19 @@ footer .small{color:#DCE8FA}
       '<dt>方法</dt><dd>オンライン</dd>' +
       '<dt>費用</dt><dd>0円</dd>' +
       (summary ? '<dt>回答</dt><dd style="font-weight:500">' + summary + '</dd>' : '') +
-      '</dl><button type="button" class="btn js-book">この日時で予約する<small>試作のため送信されません</small></button>' +
+      '</dl><div class="cform"><p class="who-t">ご連絡先（3項目）</p>' +
+      '<label>お名前<input type="text" name="name" autocomplete="name" placeholder="山田 太郎"></label>' +
+      '<label>電話番号<input type="tel" name="tel" autocomplete="tel" inputmode="tel" placeholder="09012345678"></label>' +
+      '<label>メールアドレス<input type="email" name="email" autocomplete="email" inputmode="email" placeholder="example@mail.com"></label>' +
+      '<p class="who-n">予約の確認とオンラインURLのご案内だけに使います</p><p class="who-e" role="alert" hidden>3項目をご入力ください</p></div>' +
+      '<button type="button" class="btn js-book">この日時で予約する<small>試作のため送信されません</small></button>' +
       '<button type="button" class="sub-btn js-back">日時を選び直す</button></div>';
+  }
+
+  function filled(root){
+    const ins = [...root.querySelectorAll('.cform input')]; const bad = ins.find(i => !i.value.trim() || (i.type === 'email' && !/.+@.+\..+/.test(i.value)) || (i.type === 'tel' && i.value.replace(/\D/g,'').length < 10));
+    const e = root.querySelector('.who-e'); if (e) e.hidden = !bad;
+    if (bad) { bad.focus(); return false; } return true;
   }
 
   function choose(slot, silent){
@@ -612,8 +630,8 @@ footer .small{color:#DCE8FA}
     setSteps(4);
     setFix('選んだ日時で予約する', esc(slot) + '・試作のため送信されません', () => { row.scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block:'center'}); row.querySelector('.js-book').focus({preventScroll:true}); });
     row.querySelector('.js-book').onclick = () => {
-      lock(row); booked = true; document.querySelectorAll('.slot').forEach(b => b.disabled = true); updateFix();
-      add('<div class="done-msg"><b>試作のため、ここで終わりです（送信していません）。</b><br>本番では、このあとお名前とメールアドレスを入力して予約が確定します。</div>', 'bot');
+      if (!filled(row)) return; lock(row); booked = true; document.querySelectorAll('.slot').forEach(b => b.disabled = true); updateFix();
+      add('<div class="done-msg"><b>試作のため、ここで終わりです（送信していません）。</b><br>本番では、ここで予約が確定し、確認メールが届きます。</div>', 'bot');
       log.lastElementChild.scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block:'center'});
     };
     row.querySelector('.js-back').onclick = () => {
@@ -655,7 +673,7 @@ footer .small{color:#DCE8FA}
     if (booked) return;
     dc.innerHTML = confirmBox(slot, '');
     setFix('選んだ日時で予約する', esc(slot) + '・試作のため送信されません', () => { dc.scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block:'center'}); dc.querySelector('.js-book').focus({preventScroll:true}); });
-    dc.querySelector('.js-book').onclick = () => { lock(dc); booked = true; document.querySelectorAll('.slot').forEach(b => b.disabled = true); updateFix(); dc.insertAdjacentHTML('beforeend', '<div class="done-msg" style="margin-top:12px"><b>試作のため、ここで終わりです（送信していません）。</b><br>本番では、このあとお名前とメールアドレスを入力して予約が確定します。</div>'); };
+    dc.querySelector('.js-book').onclick = () => { if (!filled(dc)) return; lock(dc); booked = true; document.querySelectorAll('.slot').forEach(b => b.disabled = true); updateFix(); dc.insertAdjacentHTML('beforeend', '<div class="done-msg" style="margin-top:12px"><b>試作のため、ここで終わりです（送信していません）。</b><br>本番では、ここで予約が確定し、確認メールが届きます。</div>'); };
     dc.querySelector('.js-back').onclick = () => { if (booked) return; dc.innerHTML = ''; $('#direct-slots').querySelectorAll('.slot').forEach(b => { b.classList.remove('on'); b.setAttribute('aria-pressed','false'); }); $('#direct-slots .slot').focus(); };
     dc.querySelector('.js-book').focus({preventScroll:true});
   }));
