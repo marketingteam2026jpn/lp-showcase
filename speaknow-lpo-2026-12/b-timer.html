@@ -340,6 +340,17 @@ body{background:var(--bg)}
 .stat,.alt .stat{background:none;border-bottom:1px solid var(--line)}
 .mock-reset{font-size:14px;line-height:1.6;color:#566078;background:#F1F5F9;padding:6px 10px;margin:8px 0 2px}
 .mock-reset a{color:var(--blue);font-weight:700;text-decoration:underline}
+/* 固定バーは上に出す：左に残り時間、右に予約ボタン */
+.bar{top:0;bottom:auto;padding:8px 12px;border-top:0;border-bottom:1px solid var(--line);box-shadow:0 4px 14px rgba(13,51,120,.12);background:#fff;opacity:1}
+.bar.hide{transform:translateY(-120%)}
+.bar .in{display:flex;align-items:center;justify-content:space-between;gap:10px;max-width:560px}
+.bar .t{margin:0;text-align:left;line-height:1.25;color:var(--ink);flex:1;min-width:0}
+.bar .t .tl{display:block;font-size:14px;font-weight:700;color:var(--ink)}
+.bar .t .tr{display:block;font-size:14px;color:#566078}
+.bar .t b{font-family:var(--min);font-size:24px;line-height:1.1;color:#D9480F;margin-left:6px;font-variant-numeric:tabular-nums}
+.st-active .bar.notime .t[data-show~="active"],.st-expired .bar.notime .t[data-show~="expired"],.st-none .bar.notime .t[data-show~="none"]{display:block!important}
+.bar .btn{flex:none;width:auto;margin:0;font-size:16px;padding:11px 42px 10px 18px;white-space:nowrap}
+@media (max-width:380px){.bar .btn{font-size:15px;padding-left:14px}}
 </style>
 </head>
 <body class="st-active">
@@ -588,8 +599,9 @@ body{background:var(--bg)}
 
 <div class="bar hide" id="bar">
   <div class="in">
-    <p class="t" data-show="active"><span class="nb">学習計画書（PDF）つきは</span><span class="nb"><b data-until>--時--分</b>までの予約確定</span><span class="nb">（参加が条件）</span></p>
-    <a class="btn" href="#reserve">無料カウンセリングの日時を選ぶ</a>
+    <p class="t" data-show="active"><span class="tl">学習計画書（PDF）つき</span><span class="tr" role="timer" aria-label="予約確定までの残り時間">残り<b data-left>10:00</b></span></p>
+    <p class="t e" data-show="expired none"><span class="tl">無料カウンセリング</span><span class="tr">約60分・0円</span></p>
+    <a class="btn" href="#reserve">日時を選ぶ</a>
   </div>
 </div>
 
