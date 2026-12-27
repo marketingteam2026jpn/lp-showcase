@@ -15,7 +15,7 @@
   root.className = 'snb';
   root.innerHTML =
     '<p class="snb-demo" data-r="demo" hidden>見本の表示です（予約サーバーにつながっていないため、空き枠は見本で、予約は記録されません）</p>' +
-    '<ol class="snb-steps" aria-label="予約の流れ"><li data-s="1">1 日時</li><li data-s="2">2 ご連絡先</li><li data-s="3">3 完了</li></ol>' +
+    '<div class="snb-steps" role="list" aria-label="予約の流れ"><span role="listitem" data-s="1">1 日時</span><span role="listitem" data-s="2">2 ご連絡先</span><span role="listitem" data-s="3">3 完了</span></div>' +
     '<section data-v="1">' +
       '<div class="snb-early" data-r="early" hidden><p>いちばん早い空き</p><b data-r="early-l"></b><button class="snb-link" data-r="early-b" type="button">この日時で進む</button></div>' +
       '<h3>日にち</h3><div class="snb-days" data-r="days" role="group" aria-label="日にち"></div>' +
