@@ -352,6 +352,30 @@ body{background:var(--bg)}
 .bar .btn{flex:none;width:auto;margin:0;font-size:16px;padding:11px 42px 10px 18px;white-space:nowrap}
 @media (max-width:380px){.bar .btn{font-size:15px;padding-left:14px}}
 
+/* ===== 本家トップから足した欄（画像は本家の物） ===== */
+.gift .gimg{height:auto;max-width:440px}
+.xres{display:grid;gap:10px;margin:0 0 26px}
+.xres img,.xr img,.xdiff img{display:block;width:100%;height:auto}
+.xh3{font-family:var(--min);font-weight:600;font-size:20px;line-height:1.5;color:#000;text-align:center;margin:0 0 12px}
+.xr{padding:22px 0;border-top:1px solid var(--line)}
+.xr.first{border-top:0;padding-top:0}
+.xr .xn{font-family:Roboto,sans-serif;font-weight:600;font-size:15px;letter-spacing:.12em;color:var(--blue)}
+.xr h3{font-family:var(--min);font-weight:600;font-size:21px;line-height:1.5;color:#000;margin:2px 0 12px}
+.xr p.xt{font-size:17px;line-height:1.8;color:var(--ink);margin-top:12px}
+.xr .xl{margin-top:8px}
+.xr .xl span{display:block;position:relative;font-size:16px;line-height:1.7;color:var(--ink);padding-left:18px}
+.xr .xl span::before{content:"";position:absolute;left:2px;top:.72em;width:7px;height:7px;border-radius:50%;background:var(--blue)}
+.xdiff{margin-top:30px}
+.xsc{font-size:15px;color:var(--blue);font-weight:700;text-align:right;margin-bottom:6px}
+.xscroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 -20px;padding:0 20px}
+.xscroll img{width:560px!important;max-width:none}
+@media (min-width:600px){.xsc{display:none}.xscroll{margin:0;padding:0;overflow:visible}.xscroll img{width:100%!important}}
+.xfaq dt{font-weight:700;font-size:17px;line-height:1.6;color:#000;padding:16px 0 0 30px;position:relative;border-top:1px solid var(--line);margin-top:16px}
+.xfaq dt.first{border-top:0;margin-top:0;padding-top:0}
+.xfaq dt::before{content:"Q";position:absolute;left:0;font-family:Roboto,sans-serif;font-weight:600;font-size:20px;line-height:1.35;color:var(--blue)}
+.xfaq dd{font-size:16px;line-height:1.8;color:var(--ink);padding:6px 0 0 30px}
+@media (min-width:600px){.xres{grid-template-columns:1fr 1fr}}
+
 /* ===== 比較用3：予約欄は本番と同じ TimeRex ===== */
 .rsv .state{margin-top:24px}
 .rsv .state .st1{display:block;font-weight:700}
@@ -415,7 +439,7 @@ body{background:var(--bg)}
   <div class="gift">
     <h3>無料カウンセリング<span class="em">限定特典</span></h3>
     <p class="gs">8大学習特典</p>
-    <img class="gimg" src="sn/booking_fv.png" width="528" height="187" loading="lazy" alt="">
+    <img class="gimg" src="sn/gifts_8_2x.png" width="1056" height="374" loading="lazy" alt="8大学習特典のPDF 8冊">
     <ol>
       <li>レベル別 英語学習ロードマップ</li>
       <li>多忙な社会人の学習時間捻出術</li>
@@ -430,8 +454,46 @@ body{background:var(--bg)}
   <div class="cta-wrap"><a class="btn" href="#reserve">無料カウンセリングの日時を選ぶ</a></div>
 </section>
 
-<section aria-labelledby="h-voice">
-  <h2 id="h-voice">何から始めるか迷っていた人、<br>伸び悩んでいた人の今</h2>
+<section aria-labelledby="h-svc">
+  <h2 id="h-svc">SpeakNowが選ばれる<br>3つの理由</h2>
+  <div class="xr first">
+    <p class="xn">01</p>
+    <h3>あなただけの完全オーダーメイド<br>学習プラン・勉強法を提案</h3>
+    <img src="sn/r1_crop.png" width="624" height="205" loading="lazy" alt="オンライン面談でコーチと受講生が話している画面">
+    <p class="xt">趣味や好きなことから学習内容をつくるので、楽しく続けられます。洋楽が好きなら歌詞を、映画が好きならスクリプトをもとにします。</p>
+    <div class="xl"><span>現状のヒアリングから、あなた専用のカリキュラムを作成</span><span>学習の進み方を見ながら、勉強法を見直します</span></div>
+  </div>
+  <div class="xr">
+    <p class="xn">02</p>
+    <h3>日本人コーチがマンツーマンで<br>徹底サポート</h3>
+    <img src="sn/r2.jpg" width="1024" height="576" loading="lazy" alt="SpeakNowの日本人コーチ3名">
+    <p class="xt">日本の教育課程を経て英語が話せるようになった日本人コーチが、あなたの性格・考え方・癖に合う勉強法を提案します。</p>
+    <div class="xl"><span>週1回のオンライン面談</span><span>チャットでいつでも相談・質問</span><span>合わない時は担当コーチを変更できます</span></div>
+  </div>
+  <div class="xr">
+    <p class="xn">03</p>
+    <h3>オリジナルアプリで<br>ネイティブ講師が英語を添削</h3>
+    <img src="sn/correct.png" width="604" height="362" loading="lazy" alt="添削実績60,000件突破">
+    <p class="xt">英語をアプリに録音して送ると、ネイティブ講師が文法や発音のミス、自然な言い回しを録音で返します。訂正を聞いて、もう一度挑戦します。</p>
+  </div>
+  <div class="xdiff">
+    <h3 class="xh3">一般的な英語コーチングとの違い</h3>
+    <p class="xsc">横にスクロールできます →</p>
+    <div class="xscroll"><img src="sn/diff.png" width="1563" height="1708" loading="lazy" alt="SpeakNowは面談マンツーマン、講師は日本人とネイティブ、入会金無料、月額29,800円〜、カリキュラムは100%カスタマイズ、振替・日程変更可。一般的な英語コーチングは入会金5万円〜、月額約10万〜25万円。安価な英語コーチングはグループ形式で入会金3万円〜、月額約1万〜3万円"></div>
+  </div>
+  <p class="src">出典：SpeakNow公式サイト <a href="https://speaknow.me/" target="_blank" rel="noopener">https://speaknow.me/</a><span class="nb">（2026年12月27日時点の掲載。画像も公式サイトの物）</span></p>
+  <div class="cta-wrap"><a class="btn" href="#reserve">無料カウンセリングの日時を選ぶ</a></div>
+</section>
+
+<section class="alt" aria-labelledby="h-voice">
+  <h2 id="h-voice">初級者の方も、挫折した方も<br>成果をあげています</h2>
+  <div class="xres">
+    <img src="sn/res_1.png" width="1024" height="384" loading="lazy" alt="TOEIC 500点から800点へ。竹平春奈さん（40代・女性・会社員）">
+    <img src="sn/res_2.png" width="1024" height="384" loading="lazy" alt="VERSANT 33点から44点へ。T・Yさん（40代・女性・プロジェクトマネージャー）">
+    <img src="sn/res_3.png" width="900" height="338" loading="lazy" alt="英語学習の習慣化。自分に合う英語の学習方法を習得。K・Sさん（20代・男性・会社員）">
+    <img src="sn/res_4.png" width="900" height="338" loading="lazy" alt="仕事での英語活用。会議で迷わない、仕事に効く英語力に。T・Jさん（30代・男性・会社員）">
+  </div>
+  <h3 class="xh3">卒業生インタビュー</h3>
 
   <div class="vc">
     <a class="th" href="https://www.youtube.com/watch?v=hIfh5Lutjtc" target="_blank" rel="noopener">
@@ -471,7 +533,7 @@ body{background:var(--bg)}
   <div class="cta-wrap"><a class="btn" href="#reserve">無料カウンセリングを予約する</a></div>
 </section>
 
-<section class="alt" aria-labelledby="h-team">
+<section aria-labelledby="h-team">
   <h2 id="h-team">日本人コーチが<br>続けるところまで伴走</h2>
   <div class="team">
     <div><b>日本人コーチ（採用倍率1%台）</b><span>日本の教育課程で育った人だけを採用。学習の設計と習慣づくりを担当</span></div>
@@ -492,7 +554,7 @@ body{background:var(--bg)}
   <p class="src">出典：SpeakNow公式YouTubeの卒業生インタビュー</p>
 </section>
 
-<section aria-labelledby="h-num">
+<section class="alt" aria-labelledby="h-num">
   <h2 id="h-num">続けられて、<br>点数にも出ています</h2>
   <div class="stats">
     <div class="stat wide"><p class="k">受講6か月以上の継続率<br>（2025年8月〜2026年1月入会者・n=147）</p><p class="v">90.5<small>%</small></p></div>
@@ -514,7 +576,7 @@ body{background:var(--bg)}
   <p class="src">出典：SpeakNow公式サイト <a href="https://speaknow.me/" target="_blank" rel="noopener">https://speaknow.me/</a><span class="nb">（2026年12月14日時点の掲載）</span></p>
 </section>
 
-<section class="alt" aria-labelledby="h-fee">
+<section aria-labelledby="h-fee">
   <h2 id="h-fee">費用と、相談のあとのこと</h2>
   <ul class="dots">
     <li>受講料は <b class="price">月額29,800円〜</b></li>
@@ -523,6 +585,21 @@ body{background:var(--bg)}
     <li>無理な勧誘は一切ございません</li>
   </ul>
   <div class="cta-wrap"><a class="btn" href="#reserve">無料カウンセリングの日時を選ぶ</a></div>
+</section>
+
+<section class="alt" aria-labelledby="h-faq">
+  <h2 id="h-faq">無料カウンセリングの<br>よくある質問</h2>
+  <dl class="xfaq">
+    <dt class="first">無料カウンセリングでは何をするのですか？</dt>
+    <dd>専任カウンセラーが、英語学習の目的・現在の課題・ライフスタイルをお伺いします。そのうえで簡単な英語力チェックを行い、学習プランや目標設定をご提案します。ご希望の方は、聞き取りトレーニングも体験できます。</dd>
+    <dt>英語力が全くなくても受けられますか？</dt>
+    <dd>はい、問題ありません。英語が初めての方でも学べるよう、基礎からサポートします。「英語が話せない」「苦手意識がある」という方も多く参加されています。</dd>
+    <dt>用意しておくものはありますか？</dt>
+    <dd>特別な準備は必要ありません。これまでの学習経験や「英語を使いたい場面」「学習に使える時間」を整理しておくと、より具体的にご提案できます。安定した通信環境をご用意ください。</dd>
+    <dt>カウンセリングの後、必ず入会が必要ですか？</dt>
+    <dd>いいえ。無料カウンセリングは、サービス内容を知っていただくための機会です。無理な勧誘は一切ありません。ご自身のペースでご検討いただけます。</dd>
+  </dl>
+  <p class="src">出典：SpeakNow公式の予約ページ「無料カウンセリングに関するFAQ」</p>
 </section>
 
 <section id="reserve" class="rsv" aria-labelledby="h-rsv">
