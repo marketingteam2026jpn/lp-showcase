@@ -368,13 +368,14 @@ body{background:var(--bg)}
 .xdiff{margin-top:30px}
 .xsc{font-size:15px;color:var(--blue);font-weight:700;text-align:right;margin-bottom:6px}
 .xscroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 -20px;padding:0 20px}
-.xscroll img{width:560px!important;max-width:none}
+.xscroll img{width:500px!important;max-width:none}
 @media (min-width:600px){.xsc{display:none}.xscroll{margin:0;padding:0;overflow:visible}.xscroll img{width:100%!important}}
 .xfaq dt{font-weight:700;font-size:17px;line-height:1.6;color:#000;padding:16px 0 0 30px;position:relative;border-top:1px solid var(--line);margin-top:16px}
 .xfaq dt.first{border-top:0;margin-top:0;padding-top:0}
 .xfaq dt::before{content:"Q";position:absolute;left:0;font-family:Roboto,sans-serif;font-weight:600;font-size:20px;line-height:1.35;color:var(--blue)}
 .xfaq dd{font-size:16px;line-height:1.8;color:var(--ink);padding:6px 0 0 30px}
-@media (min-width:600px){.xres{grid-template-columns:1fr 1fr}}
+.xstats{margin:0 0 30px}
+.xr .xpad{margin:8px 0 4px}
 
 /* ===== 比較用3：予約欄は本番と同じ TimeRex ===== */
 .rsv .state{margin-top:24px}
@@ -473,7 +474,7 @@ body{background:var(--bg)}
   <div class="xr">
     <p class="xn">03</p>
     <h3>オリジナルアプリで<br>ネイティブ講師が英語を添削</h3>
-    <img src="sn/correct.png" width="604" height="362" loading="lazy" alt="添削実績60,000件突破">
+    <img class="xpad" src="sn/correct.png" width="604" height="362" loading="lazy" alt="添削実績60,000件突破">
     <p class="xt">英語をアプリに録音して送ると、ネイティブ講師が文法や発音のミス、自然な言い回しを録音で返します。訂正を聞いて、もう一度挑戦します。</p>
   </div>
   <div class="xdiff">
@@ -490,8 +491,26 @@ body{background:var(--bg)}
   <div class="xres">
     <img src="sn/res_1.png" width="1024" height="384" loading="lazy" alt="TOEIC 500点から800点へ。竹平春奈さん（40代・女性・会社員）">
     <img src="sn/res_2.png" width="1024" height="384" loading="lazy" alt="VERSANT 33点から44点へ。T・Yさん（40代・女性・プロジェクトマネージャー）">
-    <img src="sn/res_3.png" width="900" height="338" loading="lazy" alt="英語学習の習慣化。自分に合う英語の学習方法を習得。K・Sさん（20代・男性・会社員）">
-    <img src="sn/res_4.png" width="900" height="338" loading="lazy" alt="仕事での英語活用。会議で迷わない、仕事に効く英語力に。T・Jさん（30代・男性・会社員）">
+  </div>
+  <div class="xstats">
+  <div class="stats">
+    <div class="stat wide"><p class="k">受講6か月以上の継続率<br>（2025年8月〜2026年1月入会者・n=147）</p><p class="v">90.5<small>%</small></p></div>
+    <div class="stat wide">
+      <p class="k">平均TOEICスコアの伸び</p>
+      <div class="pair">
+        <div>開始時<br>400〜695点の方<b>+193点</b></div>
+        <div>開始時<br>700〜990点の方<b>+105点</b></div>
+      </div>
+    </div>
+    <div class="stat wide">
+      <p class="k">平均VERSANTスコアの伸び</p>
+      <div class="pair">
+        <div>開始時<br>20〜35点の方<b>+10点</b></div>
+        <div>開始時<br>43〜59点の方<b>+5点</b></div>
+      </div>
+    </div>
+  </div>
+  <p class="src">出典：SpeakNow公式サイト <a href="https://speaknow.me/" target="_blank" rel="noopener">https://speaknow.me/</a><span class="nb">（2026年12月14日時点の掲載）</span></p>
   </div>
   <h3 class="xh3">卒業生インタビュー</h3>
 
@@ -531,49 +550,6 @@ body{background:var(--bg)}
 
   <p class="src">出典：SpeakNow公式YouTube「英会話練習チャンネル SpeakNow」の卒業生インタビュー。発言は動画の字幕から<span class="nb">読みやすく整えています。</span></p>
   <div class="cta-wrap"><a class="btn" href="#reserve">無料カウンセリングを予約する</a></div>
-</section>
-
-<section aria-labelledby="h-team">
-  <h2 id="h-team">日本人コーチが<br>続けるところまで伴走</h2>
-  <div class="team">
-    <div><b>日本人コーチ（採用倍率1%台）</b><span>日本の教育課程で育った人だけを採用。学習の設計と習慣づくりを担当</span></div>
-    <div><b>ネイティブ講師</b><span>オリジナルアプリで英語を添削</span></div>
-  </div>
-  <p class="src">出典：SpeakNow公式サイト<span class="nb">（2026年12月14日時点の掲載）</span></p>
-  <h3 class="cvh">受講した人が話す、コーチの伴走</h3>
-  <div class="cv">
-    <p class="cw"><span class="nb">西さん（受講6か月）が</span><span class="nb">教わったコーチの言葉　<a href="https://www.youtube.com/watch?v=k3uFhhnVFP8" target="_blank" rel="noopener">動画</a></span></p>
-    <p class="cq">「無理に頑張らなくていい」<br>「0の日を作らない」</p>
-    <p class="cs"><span class="nb">続けた先に、</span><span class="nb">覚えた単語でNetflixのドラマが</span><span class="nb">分かるようになりました</span></p>
-  </div>
-  <div class="cv">
-    <p class="cw">Tさん（外資系勤務・TOEIC950達成）　<a href="https://www.youtube.com/watch?v=aswixX8WYy8" target="_blank" rel="noopener">動画</a></p>
-    <p class="cq">「漠然と思ってるのを落とし込んで、二人三脚で駆け抜けてくださる」</p>
-    <p class="cs"><span class="nb">体調が悪い時や忙しい時も、</span><span class="nb">コーチが後押ししてくれたそうです</span></p>
-  </div>
-  <p class="src">出典：SpeakNow公式YouTubeの卒業生インタビュー</p>
-</section>
-
-<section class="alt" aria-labelledby="h-num">
-  <h2 id="h-num">続けられて、<br>点数にも出ています</h2>
-  <div class="stats">
-    <div class="stat wide"><p class="k">受講6か月以上の継続率<br>（2025年8月〜2026年1月入会者・n=147）</p><p class="v">90.5<small>%</small></p></div>
-    <div class="stat wide">
-      <p class="k">平均TOEICスコアの伸び</p>
-      <div class="pair">
-        <div>開始時<br>400〜695点の方<b>+193点</b></div>
-        <div>開始時<br>700〜990点の方<b>+105点</b></div>
-      </div>
-    </div>
-    <div class="stat wide">
-      <p class="k">平均VERSANTスコアの伸び</p>
-      <div class="pair">
-        <div>開始時<br>20〜35点の方<b>+10点</b></div>
-        <div>開始時<br>43〜59点の方<b>+5点</b></div>
-      </div>
-    </div>
-  </div>
-  <p class="src">出典：SpeakNow公式サイト <a href="https://speaknow.me/" target="_blank" rel="noopener">https://speaknow.me/</a><span class="nb">（2026年12月14日時点の掲載）</span></p>
 </section>
 
 <section aria-labelledby="h-fee">
