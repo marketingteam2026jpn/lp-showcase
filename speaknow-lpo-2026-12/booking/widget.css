@@ -1,0 +1,49 @@
+/* SpeakNow 独自予約の部品（試作）。色と書体は speaknow.me に合わせた */
+.snb{--blue:#046BD2;--navy:#0D3378;--pale:#F1F8FF;--ink:#1E293B;--text:#334155;--line:#D6E3F3;--sub:#566078;
+  font-family:"Noto Sans JP",system-ui,sans-serif;color:var(--text);font-size:17px;line-height:1.75;text-align:left;
+  max-width:520px;margin:0 auto;background:#fff;padding:18px 16px 26px;border:1px solid var(--line);border-radius:10px;box-sizing:border-box}
+.snb *{box-sizing:border-box;margin:0;padding:0}
+.snb [hidden]{display:none!important}
+.snb-demo{background:#FFF7E6;border:1px solid #F0C36D;color:#6B4A00;font-size:14px;line-height:1.6;padding:8px 10px;margin-bottom:12px;border-radius:6px}
+.snb-steps{display:flex;gap:6px;margin:0 0 6px;list-style:none}
+.snb-steps li{flex:1;text-align:center;font-size:14px;font-weight:700;color:#66758C;border-bottom:3px solid var(--line);padding-bottom:6px;list-style:none}
+.snb-steps li.on{color:var(--blue);border-color:var(--blue)}
+.snb-steps li.done{color:var(--ink);border-color:#9DB9DE}
+.snb-early{margin-top:14px;background:var(--pale);border-left:4px solid var(--blue);padding:12px 14px}
+.snb-early p{font-size:14px;color:var(--sub);line-height:1.4}
+.snb-early b{display:block;font-family:"Shippori Mincho","游明朝","Yu Mincho",serif;font-size:22px;color:var(--ink);line-height:1.4}
+.snb h3{font-size:17px;font-weight:700;color:var(--ink);margin:20px 0 8px;font-family:inherit;line-height:1.5}
+.snb-days{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;-webkit-overflow-scrolling:touch}
+.snb-days button{flex:none;min-width:68px;border:1px solid var(--line);background:#fff;border-radius:8px;padding:8px 6px;font:inherit;color:var(--ink);line-height:1.3;cursor:pointer}
+.snb-days button small{display:block;font-size:13px;color:var(--sub)}
+.snb-days button b{font-size:18px}
+.snb-days .sat small{color:#046BD2}.snb-days .sun small{color:#C2410C}
+.snb-days button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.snb-days button[aria-pressed=true] small{color:#fff}
+.snb-times{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.snb-times button{border:1px solid #9DB9DE;background:#fff;border-radius:8px;padding:12px 0;font:inherit;font-size:18px;font-weight:700;color:var(--navy);cursor:pointer;min-height:52px}
+.snb-times button:hover{background:var(--pale)}
+.snb-times button small{display:block;font-size:13px;font-weight:500;color:#C2410C;line-height:1.2}
+.snb-none{font-size:15px;color:var(--sub);padding:14px 0}
+.snb-msg{font-size:15px;color:#C2410C;font-weight:700;margin:4px 0}
+.snb-note{font-size:14px;color:var(--sub);margin-top:10px;line-height:1.6}
+.snb-pick{background:var(--pale);padding:14px;margin-top:10px;text-align:center}
+.snb-pick p{font-size:14px;color:var(--sub)}
+.snb-pick b{display:block;font-family:"Shippori Mincho","游明朝","Yu Mincho",serif;font-size:22px;color:var(--ink);line-height:1.5}
+.snb label{display:block;font-size:15px;color:var(--text);margin-top:14px;font-weight:500;line-height:1.6}
+.snb-req,.snb-opt{display:inline-block;font-size:12px;font-weight:700;line-height:1;padding:3px 6px;border-radius:3px;margin-left:8px;vertical-align:2px}
+.snb-req{background:#C2410C;color:#fff}.snb-opt{background:#E5EAF2;color:#475569}
+.snb input,.snb textarea{display:block;width:100%;margin-top:4px;font:inherit;font-size:17px;padding:13px 12px;border:1px solid #94A3B8;border-radius:6px;color:var(--ink);background:#fff;line-height:1.5}
+.snb textarea{resize:vertical;min-height:68px}
+.snb input:focus,.snb textarea:focus{outline:2px solid var(--blue);border-color:var(--blue)}
+.snb-sv{margin-top:24px;padding-top:16px;border-top:1px solid var(--line);font-size:17px;font-weight:700;color:var(--ink)}
+.snb-err{font-size:15px;color:#C2410C;font-weight:700;margin-top:12px}
+.snb-btn{display:block;width:100%;margin-top:18px;border:0;border-radius:32px;background:linear-gradient(180deg,#FD983B,#FD720C);box-shadow:0 4px 0 #A54501;color:#fff;font:inherit;font-size:19px;font-weight:700;padding:15px 12px;cursor:pointer}
+.snb-btn[disabled]{opacity:.6;cursor:default}
+.snb-link{border:0;background:none;font:inherit;font-size:15px;color:var(--blue);text-decoration:underline;cursor:pointer;padding:6px 0;margin-top:4px}
+.snb-done{text-align:center;padding-top:10px}
+.snb-done .snb-link{display:block;margin:6px auto 0}
+.snb-ok{font-family:"Shippori Mincho","游明朝","Yu Mincho",serif;font-size:24px;color:#000;line-height:1.5}
+.snb-done dl{margin:16px 0;border-top:1px solid var(--line)}
+.snb-done dt{font-size:14px;color:var(--sub);padding-top:10px}
+.snb-done dd{font-size:18px;font-weight:700;color:var(--ink);padding-bottom:10px;border-bottom:1px solid var(--line)}
