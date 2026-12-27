@@ -40,6 +40,12 @@
 .snb-err{font-size:15px;color:#C2410C;font-weight:700;margin-top:12px}
 .snb-btn{display:block;width:100%;margin-top:18px;border:0;border-radius:32px;background:linear-gradient(180deg,#FD983B,#FD720C);box-shadow:0 4px 0 #A54501;color:#fff;font:inherit;font-size:19px;font-weight:700;padding:15px 12px;cursor:pointer}
 .snb-btn[disabled]{opacity:.6;cursor:default}
+/* 埋め込み先のテーマがボタンに付ける影・背景を打ち消す */
+.snb .snb-link,.snb .snb-link:hover,.snb .snb-link:focus{background:none;box-shadow:none;border-radius:0;color:var(--blue)}
+.snb .snb-days button:hover,.snb .snb-days button:focus{color:var(--ink)}
+.snb .snb-days button[aria-pressed=true]:hover,.snb .snb-days button[aria-pressed=true]:focus{color:#fff;background:var(--blue)}
+.snb .snb-times button:hover,.snb .snb-times button:focus{color:var(--navy);background:var(--pale)}
+.snb .snb-btn:hover,.snb .snb-btn:focus{color:#fff;background:linear-gradient(180deg,#FD983B,#FD720C)}
 .snb-link{border:0;background:none;font:inherit;font-size:15px;color:var(--blue);text-decoration:underline;cursor:pointer;padding:6px 0;margin-top:4px}
 .snb-done{text-align:center;padding-top:10px}
 .snb-done .snb-link{display:block;margin:6px auto 0}
