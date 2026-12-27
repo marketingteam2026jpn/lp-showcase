@@ -354,6 +354,10 @@ body{background:var(--bg)}
 
 /* ===== 比較用3：予約欄は本番と同じ TimeRex ===== */
 .rsv .state{margin-top:24px}
+.rsv .state .st1{display:block;font-weight:700}
+.rsv .state .st1 b{font-size:22px;color:#D9480F;font-variant-numeric:tabular-nums}
+/* PC：TimeRexは幅550px以上で描かれるので、予約欄の白い箱を帯いっぱいに広げる */
+@media (min-width:600px){.trx{margin-left:-28px;margin-right:-28px}}
 .terms details,.inote details{margin-top:6px}
 .terms summary,.inote summary{font-size:15px;color:var(--blue);cursor:pointer;padding:6px 0}
 .inote summary{color:inherit;font-weight:700}
@@ -525,7 +529,7 @@ body{background:var(--bg)}
   <h2 id="h-rsv">日時を選んで予約</h2>
   <p class="rs-lead">オンライン・約60分・無料</p>
   <p class="small">下のカレンダーで日時を選び、<br>お名前などを入れると予約が確定します</p>
-  <p class="state a" data-show="active"><span class="nb"><b data-until>--時--分</b>までに</span><span class="nb">（残り <span data-left>10:00</span>）</span><span class="nb">予約を確定し、</span><span class="nb">参加された方に</span><span class="nb">学習計画書（PDF）をお送りします</span></p>
+  <p class="state a" data-show="active"><span class="st1">残り <b data-left>10:00</b><span class="nb">（<span data-until>--時--分</span>まで）</span></span><span class="nb">予約を確定し、</span><span class="nb">参加された方に</span><span class="nb">学習計画書（PDF）をお送りします</span></p>
   <p class="state e" data-show="expired none"><span class="nb">無料カウンセリングと</span><span class="nb">8大学習特典を</span><span class="nb">受けられます</span></p>
 
   <div class="trx">
