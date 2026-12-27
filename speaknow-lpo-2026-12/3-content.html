@@ -353,6 +353,10 @@ body{background:var(--bg)}
 @media (max-width:380px){.bar .btn{font-size:15px;padding-left:14px}}
 
 /* ===== 比較用3：予約欄は本番と同じ TimeRex ===== */
+.rsv .state{margin-top:24px}
+.terms details,.inote details{margin-top:6px}
+.terms summary,.inote summary{font-size:15px;color:var(--blue);cursor:pointer;padding:6px 0}
+.inote summary{color:inherit;font-weight:700}
 .fv-safe{font-size:15px;line-height:1.6;color:#566078;text-align:center;margin:14px 20px 0}
 .trx{background:#fff;border-radius:6px;overflow:hidden;margin-top:6px}
 /* 高さの指定は今のLPと同じ（TimeRexの画面が途中で切れないようにする） */
@@ -363,7 +367,7 @@ body{background:var(--bg)}
 <body class="st-active">
 <div class="w" id="page">
 
-<div class="mock"><span class="nb">比較用の試作 3：予約はTimeRexのまま、特典とカウントダウンを足した版</span><span class="nb">予約カレンダーは本番と同じ物です。試しの予約は入れないでください</span><span class="nb">特典条件はSpeakNow社の確認前（<a href="#inote">詳細は末尾</a>）</span></div>
+<div class="mock"><span class="nb">比較用3：予約はTimeRexのまま中身を変えた版</span><span class="nb">予約は本番につながります・特典は承認前（<a href="#inote">詳細</a>）</span></div>
 
 <header class="sn-head"><img class="lg" src="sn/logo.png" width="300" height="90" alt="SpeakNow"><a href="#reserve"><img class="hb" src="sn/header_btn.png" width="350" height="80" alt="無料カウンセリングを予約する（満足度95%）"></a></header>
 <header class="hero">
@@ -521,7 +525,7 @@ body{background:var(--bg)}
   <h2 id="h-rsv">日時を選んで予約</h2>
   <p class="rs-lead">オンライン・約60分・無料</p>
   <p class="small">下のカレンダーで日時を選び、<br>お名前などを入れると予約が確定します</p>
-  <p class="state a" data-show="active"><span class="nb"><b data-until>--時--分</b>までに</span><span class="nb">（<span data-min>あと約10分</span>）</span><span class="nb">予約を確定し、</span><span class="nb">参加された方に</span><span class="nb">学習計画書（PDF）をお送りします</span></p>
+  <p class="state a" data-show="active"><span class="nb"><b data-until>--時--分</b>までに</span><span class="nb">（残り <span data-left>10:00</span>）</span><span class="nb">予約を確定し、</span><span class="nb">参加された方に</span><span class="nb">学習計画書（PDF）をお送りします</span></p>
   <p class="state e" data-show="expired none"><span class="nb">無料カウンセリングと</span><span class="nb">8大学習特典を</span><span class="nb">受けられます</span></p>
 
   <div class="trx">
@@ -544,17 +548,20 @@ body{background:var(--bg)}
       <li>対象は、このページを開いてから10分以内に、このページのカレンダーで予約を確定し、カウンセリングに参加された方です。締め切りの時刻は、タイマーの横に出ています</li>
       <li>判定は、予約を確定した時刻で行います</li>
       <li>10分は同じ端末・ブラウザで最初に開いた時から数えます。別の端末やブラウザでは新しく数えます</li>
+      <li data-show="expired">このページを開いてから10分が過ぎました。今からのご予約は、学習計画書（PDF）の対象外です</li>
+    </ul>
+    <details><summary>そのほかの条件を見る</summary><ul>
       <li>お渡しは、カウンセリング当日の終了後に<span class="nb">メールでお送りします</span><span class="nb">（お1人1回）</span></li>
       <li>学習計画書は、カウンセリングでご提案する学習計画を、<span class="nb">担当者がPDFにまとめたものです</span></li>
       <li>10分を過ぎても、無料カウンセリング（英語力診断・学習計画のご提案）と8大学習特典の内容は変わりません</li>
-      <li data-show="expired">このページを開いてから10分が過ぎました。今からのご予約は、学習計画書（PDF）の対象外です</li>
-    </ul>
+    </ul></details>
+    <ul hidden></ul>
   </div>
 </section>
 
 <footer class="foot">
   掲載している数字は、SpeakNow公式サイト（<a href="https://speaknow.me/" target="_blank" rel="noopener">https://speaknow.me/</a>）の<span class="nb">2026年12月14日時点</span>の掲載によります。受講者の声は、SpeakNow公式YouTubeの卒業生インタビューからの引用です。
-  <div class="inote" id="inote">
+  <div class="inote" id="inote"><details><summary>【社内向け】特典の判定のしかたと、承認前の確認リスト</summary>
     <p><b>【社内向け】特典の判定のしかた（SpeakNow社の承認前は公開しない）</b></p>
     <ul class="ilist">
       <li>予約は今のLPと同じTimeRexの埋め込み。予約が完了すると、このページ側で完了の合図を受け取れる（今のLPがサンクスページへ移るのに使っている仕組み）</li>
@@ -570,7 +577,7 @@ body{background:var(--bg)}
       <li>確かめること：TimeRexへ渡した特典コードが、予約台帳に残るか</li>
       <li>確かめること：担当者が学習計画書をPDFにまとめて送る運用が回るか</li>
     </ul>
-  </div>
+  </details></div>
 </footer>
 </div>
 <script id="timerex_embed" src="https://asset.timerex.net/js/embed.js"></script>

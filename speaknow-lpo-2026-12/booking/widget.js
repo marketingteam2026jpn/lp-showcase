@@ -17,7 +17,7 @@
     '<p class="snb-demo" data-r="demo" hidden>見本の表示です（予約サーバーにつながっていないため、空き枠は見本で、予約は記録されません）</p>' +
     '<div class="snb-steps" role="list" aria-label="予約の流れ"><span role="listitem" data-s="1">1 日時</span><span role="listitem" data-s="2">2 ご連絡先</span><span role="listitem" data-s="3">3 完了</span></div>' +
     '<section data-v="1">' +
-      '<div class="snb-early" data-r="early" hidden><p>いちばん早い空き</p><b data-r="early-l"></b><button class="snb-link" data-r="early-b" type="button">この日時で進む</button></div>' +
+      '<div class="snb-early" data-r="early" hidden><p>いちばん早い空き</p><b data-r="early-l"></b><button class="snb-btn snb-btn-s" data-r="early-b" type="button">この日時で進む</button></div>' +
       '<h3>日にち</h3><div class="snb-days" data-r="days" role="group" aria-label="日にち"></div>' +
       '<h3 data-r="times-h">時間</h3><p class="snb-msg" data-r="msg" role="alert" hidden></p><div class="snb-times" data-r="times"></div>' +
       '<p class="snb-none" data-r="load">空き枠を読み込んでいます…</p>' +
@@ -79,7 +79,7 @@
         var t = new Date(d.getFullYear(), d.getMonth(), d.getDate(), Math.floor(h), h % 1 ? 30 : 0);
         var seed = (d.getDate() * 7 + h * 2 * 13) % 10;
         if (t.getTime() >= first && t.getTime() <= limit && seed < 4)
-          slots.push({start: t.toISOString(), time: ('0' + t.getHours()).slice(-2) + ':' + ('0' + t.getMinutes()).slice(-2), free: seed === 0 ? 1 : 2});
+          slots.push({start: t.toISOString(), time: ('0' + t.getHours()).slice(-2) + ':' + ('0' + t.getMinutes()).slice(-2), free: 2});
       }
       if (slots.length) days.push({date: d.getFullYear() + '-' + ('0' + (d.getMonth()+1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2),
         label: (d.getMonth()+1) + '/' + d.getDate() + '（' + WD[d.getDay()] + '）', slots: slots});
@@ -118,7 +118,7 @@
     $('times-h').hidden = false; $('times-h').textContent = d.label + ' の時間';
     d.slots.forEach(function(s){
       var b = document.createElement('button'); b.type = 'button';
-      b.innerHTML = s.time + (s.free === 1 ? '<small>残り1枠</small>' : '');
+      b.innerHTML = '<span>' + s.time + '</span>' + (s.free === 1 ? '<small>残り1枠</small>' : '');
       b.onclick = function(){ pick(s.start, d.label + s.time); };
       box.appendChild(b);
     });
